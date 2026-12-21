@@ -32,7 +32,7 @@ Proyek 2 (Intelligent Learning Assistant) untuk UAS mata kuliah *Artificial Inte
 | Item | Keterangan |
 | --- | --- |
 | Nama | DebugBuddy |
-| Jenis | Aplikasi web satu halaman (React 18 + Vite 6, JSX), tanpa login |
+| Jenis | Aplikasi web satu halaman (React 18 + Vite 6, JSX, Tailwind CSS v4, lucide-react), tanpa login; tema terang/gelap dan efek suara dapat diatur |
 | Sasaran | Siswa kelas X SMA/SMK (Fase E), mata pelajaran Informatika |
 | Pengguna kedua | Guru Informatika (dashboard pemantauan) |
 | Topik | Python dasar: `input`/`print`, variabel, `if-elif-else`, `for`, `while`, `range`, list sederhana; ditambah latihan C++ dasar (`iostream`, `cin`, `cout`, `if`, `for`, `while`) |
@@ -136,23 +136,32 @@ debugbuddy/
 ├─ docs/
 │  └─ panduan-guru.md             kunci jawaban + cara membantu siswa (khusus guru)
 ├─ public/
-│  └─ py-worker.js                Web Worker: muat Pyodide, jalankan kode Python
+│  ├─ py-worker.js                Web Worker: muat Pyodide, jalankan kode Python
+│  └─ fonts/                      Plus Jakarta Sans + Caveat (dimuat lokal, tanpa CDN)
 ├─ apps-script/
 │  └─ Code.gs                     Web App Apps Script: hint, feedback, log, quiz, stats
 ├─ src/
 │  ├─ main.jsx                    createRoot(...).render(<App />)
-│  ├─ App.jsx                     state utama, tab, alur jalankan/petunjuk/tanya
+│  ├─ App.jsx                     state utama, tab, tema, suara, alur jalankan/petunjuk/tanya
 │  ├─ api.js                      call() ke Apps Script, catat() log, bacaLog(), sesi
-│  ├─ styles.css                  gaya global (light/dark via prefers-color-scheme)
+│  ├─ audio.js                    efek suara Web Audio API (benar, salah, petunjuk, klik)
+│  ├─ styles.css                  Tailwind v4 + token warna tema terang/gelap + animasi
 │  ├─ components/
 │  │  ├─ CodeRunner.jsx           useRunner() (Python worker) + runCpp() (Wandbox)
+│  │  ├─ CodeEditor.jsx          editor kode bertema Dracula (textarea + overlay highlight)
 │  │  ├─ TutorChat.jsx            panel chat tutor + tombol Minta petunjuk
 │  │  ├─ Quiz.jsx                 kuis pilihan ganda berurutan
 │  │  ├─ TeacherDashboard.jsx     grafik dari localStorage + ekspor CSV
-│  │  └─ Panduan.jsx              panduan awal 4 langkah (bisa ditutup/dibuka)
+│  │  ├─ Panduan.jsx              panduan awal 4 langkah (bisa ditutup/dibuka)
+│  │  ├─ Hero.jsx                 halaman pembuka: judul, tombol mulai/guru, contoh kode
+│  │  ├─ Adsa.jsx                 tokoh Adsa (SVG, 4 ekspresi) untuk hero & chat tutor
+│  │  ├─ Gita.jsx                 tokoh Gita (SVG, 4 ekspresi) untuk hero, panduan, kuis, materi
+│  │  └─ Ikon.jsx                 ikon SVG inline (tema, suara)
 │  ├─ logic/
 │  │  ├─ classifyError.js         klasifikasi error Python & C++
 │  │  ├─ hintLadder.js            nextHint, mintaJawaban, bocor
+│  │  ├─ tanya.js                 rencanaTanya & balasanTutor (validasi pertanyaan, bocor, error AI)
+│  │  ├─ highlight.js             tokenizer pewarnaan sintaks Python/C++ untuk CodeEditor
 │  │  └─ adaptRules.js            awal, salah (A3), benar (A4), remedial (A5)
 │  └─ data/
 │     ├─ soal.json                10 soal latihan (6 Python S*, 4 C++ C*)

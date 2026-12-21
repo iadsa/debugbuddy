@@ -1,17 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
 export function useRunner() {
-  const w = useRef(), [status, set] = useState('memuat')
+  const w = useRef(), tunggu = useRef(null), antre = useRef(Promise.resolve()), [status, set] = useState('memuat')
   const buat = () => {
     set('memuat'); w.current = new Worker('/py-worker.js')
-    w.current.onmessage = e => set(e.data.gagal ? 'gagal' : 'siap')
+    w.current.onmessage = e => {
+      if (e.data.siap) set('siap')
+      else if (e.data.gagal) set('gagal')
+      else tunggu.current?.(e.data)
+    }
     w.current.onerror = () => set('gagal')
   }
   useEffect(() => { buat(); return () => w.current.terminate() }, [])
-  const run = (kode, stdin) => new Promise(res => {
-    const t = setTimeout(() => { w.current.terminate(); buat(); res({ timeout: true, output: '', error: 'Waktu eksekusi habis (5 detik). Perulangan mungkin tidak berhenti.' }) }, 5000)
-    w.current.onmessage = e => { clearTimeout(t); res(e.data) }
-    w.current.postMessage({ kode, stdin })
-  })
+  // Kasus uji dijalankan berurutan pada satu worker agar balasan tidak tertukar.
+  const run = (kode, stdin) => {
+    const kerja = () => new Promise(res => {
+      const t = setTimeout(() => {
+        tunggu.current = null
+        w.current.terminate(); buat()
+        res({ timeout: true, output: '', error: 'Waktu eksekusi habis (5 detik). Perulangan mungkin tidak berhenti.' })
+      }, 5000)
+      tunggu.current = data => { clearTimeout(t); res(data) }
+      w.current.postMessage({ kode, stdin })
+    })
+    const hasil = antre.current.then(kerja)
+    antre.current = hasil.catch(() => {})
+    return hasil
+  }
   return { status, run }
 }
 // C++ tidak punya compiler ringan di browser, jadi dikompilasi lewat API publik Wandbox.

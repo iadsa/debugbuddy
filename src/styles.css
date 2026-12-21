@@ -1,12 +1,194 @@
-:root{--bg:#f7f9f9;--fg:#16211f;--line:#c5cfcd;--aks:#0b6b5d;--kotak:#fff;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#111817;--fg:#e5eeec;--line:#394745;--aks:#5cc4b0;--kotak:#19221f}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
-main{max-width:1100px;margin:auto;padding:16px}h1{font-size:1.4rem;margin:0}h2{font-size:1.1rem}
-header,nav,.baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
-.kolom{display:grid;grid-template-columns:3fr 2fr;gap:24px}@media(max-width:760px){.kolom{grid-template-columns:1fr}}
-button,select,input,textarea{font:inherit;color:inherit;background:var(--kotak);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
-button{cursor:pointer;border-color:var(--aks)}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true]{background:var(--aks);color:var(--bg)}
-textarea{width:100%;min-height:220px;font-family:ui-monospace,monospace;margin-bottom:8px}pre{background:var(--kotak);padding:12px;overflow:auto;border:1px solid var(--line)}
-.chat p{padding:8px 12px;border-radius:8px;background:var(--kotak)}.chat .siswa{margin-left:40px;border:1px solid var(--aks)}
-.baris{margin-top:8px}.baris input{flex:1;min-width:0}.kecil{font-size:.85rem;opacity:.75}.materi{border:2px solid var(--aks);padding:12px}.opsi{display:block;margin:8px 0}
-.batang{display:flex;gap:8px;align-items:center;margin:4px 0}.batang span{width:35%}.batang i{height:14px;background:var(--aks)}
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/pjs.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/pjs-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("/fonts/caveat.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-latar: var(--bg);
+  --color-kartu: var(--surface);
+  --color-kartu2: var(--surface-2);
+  --color-teks: var(--fg);
+  --color-redup: var(--muted);
+  --color-garis: var(--line);
+  --color-aksen: var(--accent);
+  --color-aksenTeks: var(--accent-fg);
+  --color-aksenLembut: var(--accent-soft);
+  --color-kuning: var(--amber);
+  --color-kuningTeks: var(--amber-fg);
+  --color-kuningLembut: var(--amber-soft);
+  --color-bahaya: var(--danger);
+  --color-bahayaLembut: var(--danger-soft);
+  --color-ok: var(--ok);
+  --color-okLembut: var(--ok-soft);
+  --color-kode: var(--code-bg);
+  --color-kodeTeks: var(--code-fg);
+  --color-kodeGaris: var(--code-line);
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-skrip: "Caveat", "Segoe Script", cursive;
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f7faf7;
+  --surface: #ffffff;
+  --surface-2: #eaf4ed;
+  --fg: #12241b;
+  --muted: #546a5e;
+  --line: #dbe8df;
+  --accent: #1c5c3f;
+  --accent-fg: #ffffff;
+  --accent-soft: #dff2e6;
+  --amber: #e0a33a;
+  --amber-fg: #2f2108;
+  --amber-soft: #fbf1da;
+  --danger: #c0392b;
+  --danger-soft: #fdebe7;
+  --ok: #1e7a4c;
+  --ok-soft: #dcf2e4;
+  --code-bg: #10241b;
+  --code-fg: #eaf5ee;
+  --code-line: #24402f;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0a1410;
+  --surface: #11201a;
+  --surface-2: #182e25;
+  --fg: #eef6f1;
+  --muted: #a3bcaf;
+  --line: #243d30;
+  --accent: #7fd6a6;
+  --accent-fg: #082015;
+  --accent-soft: #16382a;
+  --amber: #f0bd62;
+  --amber-fg: #2a1d04;
+  --amber-soft: #3a2e17;
+  --danger: #ff9384;
+  --danger-soft: #3c1f1a;
+  --ok: #7fd6a6;
+  --ok-soft: #123526;
+  --code-bg: #07110c;
+  --code-fg: #eef6f1;
+  --code-line: #1f3a2c;
+}
+
+@layer base {
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .kartu { @apply rounded-3xl border border-garis bg-kartu; box-shadow: 0 1px 2px 0 rgb(0 0 0 / .04), 0 16px 36px -26px rgb(18 36 27 / .35); }
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-garis bg-kartu px-4 py-2 text-sm font-semibold text-teks transition duration-150 hover:border-aksen hover:text-aksen active:scale-[.97] disabled:pointer-events-none disabled:opacity-50; }
+  .btn-utama { @apply border-transparent bg-aksen text-aksenTeks hover:border-transparent hover:bg-aksen hover:text-aksenTeks hover:brightness-110; box-shadow: 0 10px 22px -12px var(--accent); }
+  .btn-kuning { @apply border-transparent bg-kuning text-kuningTeks hover:border-transparent hover:bg-kuning hover:text-kuningTeks hover:brightness-105; box-shadow: 0 10px 22px -14px rgb(180 120 20 / .55); }
+  .btn-ikon { @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-garis bg-kartu text-redup transition duration-150 hover:border-aksen hover:text-aksen active:scale-90; }
+  .pilih { @apply min-h-10 w-full rounded-full border border-garis bg-kartu px-4 py-2 text-sm text-teks transition hover:border-aksen focus:border-aksen; }
+  .tab { @apply inline-flex min-h-10 flex-1 items-center justify-center rounded-full px-4 py-2 text-sm font-semibold text-redup transition duration-200 hover:text-teks sm:flex-none; }
+  .tab-aktif { @apply bg-aksen text-aksenTeks hover:text-aksenTeks; box-shadow: 0 8px 18px -12px var(--accent); }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+}
+
+/* Tema Dracula untuk editor kode yang diketik siswa. */
+.editor-kode { background: #282a36; border-color: #44475a; color: #f8f8f2; }
+.editor-kode textarea { color: transparent; caret-color: #f8f8f2; scrollbar-width: none; }
+.editor-kode textarea::-webkit-scrollbar { display: none; }
+.editor-kode textarea::selection { background: rgb(68 71 90 / .95); color: transparent; }
+.editor-kode textarea::placeholder { color: #6272a4; }
+.tok-komentar { color: #6272a4; font-style: italic; }
+.tok-teks { color: #f1fa8c; }
+.tok-angka { color: #bd93f9; }
+.tok-kata { color: #ff79c6; }
+.tok-bawaan { color: #8be9fd; font-style: italic; }
+.tok-fungsi { color: #50fa7b; }
+.tok-operator { color: #ff79c6; }
+.tok-prepro { color: #ff79c6; }
+.tok-header { color: #f1fa8c; }
+
+@keyframes naik {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes goyang {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@keyframes batang {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes heroMasuk {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes chatMasuk {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tokohMengambang {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes tokohKedip {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(.12); }
+}
+@keyframes tokohLambai {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+@keyframes tokohLompat {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-11px); }
+  70% { transform: translateY(0); }
+}
+.anim-naik { animation: naik .28s cubic-bezier(.2, .8, .2, 1) both; }
+.anim-pop { animation: pop .22s cubic-bezier(.2, .8, .2, 1) both; }
+.anim-goyang { animation: goyang .3s ease-in-out; }
+.anim-batang { animation: batang .7s cubic-bezier(.2, .8, .2, 1) both; transform-origin: left center; }
+.anim-hero { animation: heroMasuk .5s cubic-bezier(.2, .8, .2, 1) both; }
+.anim-chat { animation: chatMasuk .24s cubic-bezier(.2, .8, .2, 1) both; }
+.tokoh { animation: tokohMengambang 3.4s ease-in-out infinite; }
+.tokoh-lompat { animation: tokohMengambang 3.4s ease-in-out infinite, tokohLompat .55s cubic-bezier(.3, .7, .3, 1) 2; }
+.tokoh-kedip { transform-box: fill-box; transform-origin: center; animation: tokohKedip 4.4s ease-in-out infinite; }
+.tokoh-lambai { transform-box: view-box; transform-origin: 148px 122px; animation: tokohLambai 1.3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

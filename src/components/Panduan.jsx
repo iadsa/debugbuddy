@@ -1,17 +1,27 @@
 import { useState } from 'react'
+import Gita from './Gita'
+const langkah = [
+  <>Pilih soal di daftar <b>Soal</b>.</>,
+  <>Tekan <b>Jalankan</b> untuk melihat hasil kodemu.</>,
+  <>Bingung? Tekan <b>Minta petunjuk</b>.</>,
+  <>Perbaiki kode, lalu tekan <b>Jalankan</b> lagi sampai muncul <b>Lolos</b>.</>,
+]
 export default function Panduan() {
   const [buka, setBuka] = useState(true)
-  if (!buka) return <p><button onClick={() => setBuka(true)}>Buka panduan</button></p>
-  return (<section className="materi" aria-label="Panduan awal">
-    <div className="baris" style={{ justifyContent: 'space-between' }}>
-      <h2>Cara memakai DebugBuddy</h2>
-      <button onClick={() => setBuka(false)}>Tutup panduan</button>
+  if (!buka) return <div className="mb-5"><button className="btn" onClick={() => setBuka(true)}>Buka panduan</button></div>
+  return (<section className="kartu anim-naik mb-5 border-aksen/15 bg-aksenLembut/50 p-4 sm:p-5" aria-label="Panduan awal">
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-center gap-2.5">
+        <Gita ekspresi="menyapa" ukuran={52} className="shrink-0" />
+        <h2 className="text-base font-bold">Cara memakai <span className="font-skrip text-2xl font-bold text-aksen">DebugBuddy</span></h2>
+      </div>
+      <button className="btn px-3.5 py-1.5 text-xs" onClick={() => setBuka(false)}>Tutup panduan</button>
     </div>
-    <ol>
-      <li>Pilih soal di daftar <b>Soal</b>.</li>
-      <li>Tekan <b>Jalankan</b> untuk melihat hasil kodemu.</li>
-      <li>Bingung? Tekan <b>Minta petunjuk</b>.</li>
-      <li>Perbaiki kode, lalu tekan <b>Jalankan</b> lagi sampai muncul <b>Lolos</b>.</li>
+    <ol className="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
+      {langkah.map((l, i) => <li key={i} className="flex gap-2.5 rounded-2xl border border-garis bg-kartu p-3 transition duration-200 hover:-translate-y-0.5 hover:border-aksen">
+        <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full font-mono text-xs font-bold ${i % 2 ? 'bg-kuning text-kuningTeks' : 'bg-aksen text-aksenTeks'}`}>{i + 1}</span>
+        <span>{l}</span>
+      </li>)}
     </ol>
   </section>)
 }
