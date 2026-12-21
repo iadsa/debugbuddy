@@ -1,0 +1,10 @@
+{"struktur_blok":"Blok seperti gerbang dan halaman: baris if, for, while ditutup titik dua, isinya menjorok 4 spasi.",
+"variabel_belum_dibuat":"Variabel seperti kotak berlabel: buat dan isi dulu sebelum dibuka. Huruf besar dan kecil dianggap beda.",
+"input_teks":"input() selalu memberi teks. \"15\" adalah tulisan, bukan bilangan. Ubah dengan int() sebelum berhitung.",
+"assign_vs_banding":"Satu tanda = menyimpan nilai. Dua tanda == bertanya apakah nilainya sama.",
+"batas_range":"range(a, b) berhenti sebelum b. range(1, 4) memberi 1, 2, 3.",
+"while_tanpa_pembaruan":"while mengulang selama syaratnya benar. Nilai pada syarat harus berubah di dalam perulangan.",
+"percabangan":"Python memeriksa if, lalu elif dari atas, dan berhenti pada syarat benar pertama.",
+"perulangan":"Telusuri nilai tiap variabel pada setiap putaran, tulis dalam tabel kecil.",
+"dasar":"Baca pesan error dari baris paling bawah: jenisnya, lalu nomor barisnya.",
+"list":"Indeks list mulai dari 0; elemen terakhir ada di len(data) - 1."}

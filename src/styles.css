@@ -1,0 +1,12 @@
+:root{--bg:#f7f9f9;--fg:#16211f;--line:#c5cfcd;--aks:#0b6b5d;--kotak:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#111817;--fg:#e5eeec;--line:#394745;--aks:#5cc4b0;--kotak:#19221f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px}h1{font-size:1.4rem;margin:0}h2{font-size:1.1rem}
+header,nav,.baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
+.kolom{display:grid;grid-template-columns:3fr 2fr;gap:24px}@media(max-width:760px){.kolom{grid-template-columns:1fr}}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--kotak);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+button{cursor:pointer;border-color:var(--aks)}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true]{background:var(--aks);color:var(--bg)}
+textarea{width:100%;min-height:220px;font-family:ui-monospace,monospace;margin-bottom:8px}pre{background:var(--kotak);padding:12px;overflow:auto;border:1px solid var(--line)}
+.chat p{padding:8px 12px;border-radius:8px;background:var(--kotak)}.chat .siswa{margin-left:40px;border:1px solid var(--aks)}
+.baris{margin-top:8px}.baris input{flex:1;min-width:0}.kecil{font-size:.85rem;opacity:.75}.materi{border:2px solid var(--aks);padding:12px}.opsi{display:block;margin:8px 0}
+.batang{display:flex;gap:8px;align-items:center;margin:4px 0}.batang span{width:35%}.batang i{height:14px;background:var(--aks)}

@@ -1,0 +1,5 @@
+[{"id":"K1","konsep":"dasar","soal":"a = input()  (diisi 4). Hasil print(a + a)?","opsi":[["44",null],["8","input_teks"],["Error","input_teks"]],"kunci":0},
+{"id":"K2","konsep":"percabangan","soal":"Syarat yang memeriksa x sama dengan 10?","opsi":[["if x = 10:","assign_vs_banding"],["if x == 10:",null],["if x == 10","struktur_blok"]],"kunci":1},
+{"id":"K3","konsep":"perulangan","soal":"Angka dari range(2, 5)?","opsi":[["2 3 4 5","batas_range"],["3 4 5","batas_range"],["2 3 4",null]],"kunci":2},
+{"id":"K4","konsep":"perulangan","soal":"i = 1; while i < 3: print(i). Apa yang terjadi?","opsi":[["Mencetak 1 terus-menerus",null],["Mencetak 1 2","while_tanpa_pembaruan"],["Mencetak 1 2 3","while_tanpa_pembaruan"]],"kunci":0},
+{"id":"K5","konsep":"list","soal":"d = [5, 6, 7]. Nilai d[1]?","opsi":[["5","list"],["6",null],["7","list"]],"kunci":1}]
