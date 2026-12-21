@@ -1,0 +1,144 @@
+{
+ "format": "taste-look/1",
+ "kind": "dashboard",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 17,
+   "firstBytes": 345442,
+   "assetBytes": 345442,
+   "samples": 39,
+   "shape": {
+    "heading": [
+     15,
+     1,
+     11,
+     5
+    ],
+    "media": null,
+    "action": [
+     35,
+     59,
+     13,
+     5
+    ],
+    "rhythm": [
+     92
+    ],
+    "tones": [
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     4,
+     6,
+     4,
+     4,
+     4,
+     3,
+     4,
+     4,
+     3,
+     4,
+     4,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2
+    ],
+    "accent": null
+   },
+   "controls": 10,
+   "findings": [
+    {
+     "level": "review",
+     "code": "offline",
+     "where": "browser",
+     "what": "Blocked remote requests or writes during input. Use local data."
+    }
+   ],
+   "counts": {},
+   "inspectMs": 1345,
+   "image": "desktop.jpg",
+   "frames": [
+    0
+   ],
+   "task": {
+    "steps": 5,
+    "completed": 5,
+    "checkpoints": [
+     2,
+     3,
+     5
+    ]
+   },
+   "elapsedMs": 2377
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 581,
+   "firstBytes": 345433,
+   "assetBytes": 345433,
+   "samples": 34,
+   "shape": {
+    "heading": [
+     17,
+     1,
+     41,
+     5
+    ],
+    "media": null,
+    "action": [
+     4,
+     65,
+     49,
+     6
+    ],
+    "rhythm": [
+     145
+    ]
+   },
+   "controls": 10,
+   "findings": [
+    {
+     "level": "review",
+     "code": "offline",
+     "where": "browser",
+     "what": "Blocked remote requests or writes during input. Use local data."
+    }
+   ],
+   "counts": {},
+   "inspectMs": 1250,
+   "image": "phone.jpg",
+   "frames": [
+    0
+   ],
+   "task": {
+    "steps": 5,
+    "completed": 5,
+    "checkpoints": [
+     2,
+     3,
+     5
+    ]
+   },
+   "elapsedMs": 2133
+  }
+ ],
+ "readyMs": 423,
+ "sampledMs": 5158,
+ "elapsedMs": 5550,
+ "overview": "overview.jpg",
+ "taskSheets": [
+  "story.jpg"
+ ]
+}

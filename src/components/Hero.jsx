@@ -1,6 +1,8 @@
-import { Lightbulb } from 'lucide-react'
+import { useState } from 'react'
+import { BookOpen, Lightbulb } from 'lucide-react'
 import Adsa from './Adsa'
 import Gita from './Gita'
+import BukuPanduan from './BukuPanduan'
 
 const langkah = [
   ['Jalankan kode', 'Lihat keluaran dan pesan error yang muncul.'],
@@ -9,6 +11,7 @@ const langkah = [
 ]
 
 export default function Hero({ onMulai, onGuru }) {
+  const [buku, setBuku] = useState(false)
   return (<section aria-label="Halaman pembuka" className="mx-auto flex min-h-[calc(100svh-126px)] max-w-6xl flex-col justify-center px-4 py-10 sm:min-h-[calc(100svh-73px)] sm:py-12">
     <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
       <div>
@@ -21,6 +24,7 @@ export default function Hero({ onMulai, onGuru }) {
         </p>
         <div className="anim-hero mt-7 flex flex-wrap gap-3 [animation-delay:240ms]">
           <button type="button" className="btn btn-utama min-h-12 px-6 text-[15px]" onClick={onMulai}>Mulai latihan</button>
+          <button type="button" className="btn min-h-12 px-6 text-[15px]" onClick={() => setBuku(true)}><BookOpen size={18} aria-hidden="true" /> Buku panduan</button>
           <button type="button" className="btn min-h-12 px-6 text-[15px]" onClick={onGuru}>Masuk sebagai guru</button>
         </div>
         <p className="anim-hero mt-4 text-xs text-redup [animation-delay:300ms]">Tutor memakai AI dan bisa keliru.</p>
@@ -76,5 +80,6 @@ export default function Hero({ onMulai, onGuru }) {
         </div>
       </li>)}
     </ol>
+    <BukuPanduan buka={buku} onTutup={() => setBuku(false)} />
   </section>)
 }

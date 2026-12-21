@@ -153,7 +153,8 @@ debugbuddy/
 │  │  ├─ Quiz.jsx                 kuis pilihan ganda berurutan
 │  │  ├─ TeacherDashboard.jsx     grafik dari localStorage + ekspor CSV
 │  │  ├─ Panduan.jsx              panduan awal 4 langkah (bisa ditutup/dibuka)
-│  │  ├─ Hero.jsx                 halaman pembuka: judul, tombol mulai/guru, contoh kode
+│  │  ├─ Hero.jsx                 halaman pembuka: judul, tombol mulai/buku panduan/guru, contoh kode
+│  │  ├─ BukuPanduan.jsx          dialog buku panduan siswa dari halaman pembuka
 │  │  ├─ Adsa.jsx                 tokoh Adsa (SVG, 4 ekspresi) untuk hero & chat tutor
 │  │  ├─ Gita.jsx                 tokoh Gita (SVG, 4 ekspresi) untuk hero, panduan, kuis, materi
 │  │  └─ Ikon.jsx                 ikon SVG inline (tema, suara)

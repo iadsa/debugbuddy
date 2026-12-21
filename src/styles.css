@@ -131,6 +131,8 @@
 .tok-prepro { color: #ff79c6; }
 .tok-header { color: #f1fa8c; }
 
+.buku-panduan::backdrop { background: rgb(6 16 11 / .6); backdrop-filter: blur(3px); }
+
 @keyframes naik {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
