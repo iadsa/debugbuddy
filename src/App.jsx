@@ -4,6 +4,7 @@ import materi from './data/misconceptions.json'
 import { useRunner, runCpp } from './components/CodeRunner'
 import TutorChat from './components/TutorChat'
 import CodeEditor from './components/CodeEditor'
+import Pilih from './components/Pilih'
 import Quiz from './components/Quiz'
 import Panduan from './components/Panduan'
 import Hero from './components/Hero'
@@ -115,10 +116,14 @@ export default function App() {
           {[['Latihan', Code2], ['Kuis', ListChecks], ['Guru', GraduationCap]].map(([t, Ikon]) => <button key={t} aria-pressed={!hero && tab === t} className={`tab gap-1.5 ${!hero && tab === t ? 'tab-aktif' : ''}`} onClick={() => pindahTab(t)}><Ikon size={16} aria-hidden="true" />{t}</button>)}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <label className="flex items-center gap-2 text-xs text-redup">
-            <span className="hidden sm:inline">Profil uji</span>
-            <select aria-label="Profil uji" className="pilih min-h-10 w-auto py-1.5" value={profil} onChange={e => { setProfil(e.target.value); setAd(awal); buka(soal[0].id) }}>{[1, 2, 3, 4, 5, 6].map(n => <option key={n}>P{n}</option>)}</select>
-          </label>
+          <Pilih
+            label="Profil uji"
+            labelClassName="hidden text-xs text-redup sm:inline"
+            mode="popover"
+            nilai={profil}
+            opsi={[1, 2, 3, 4, 5, 6].map(n => ({ nilai: `P${n}`, teks: `P${n}` }))}
+            onPilih={v => { setProfil(v); setAd(awal); buka(soal[0].id) }}
+          />
           <button type="button" className="btn-ikon" aria-label={tema === 'gelap' ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'} title={tema === 'gelap' ? 'Tema terang' : 'Tema gelap'} aria-pressed={tema === 'gelap'} onClick={gantiTema}>{tema === 'gelap' ? <IkonMatahari /> : <IkonBulan />}</button>
           <button type="button" className="btn-ikon" aria-label={bunyi ? 'Matikan suara' : 'Nyalakan suara'} title={bunyi ? 'Suara nyala' : 'Suara mati'} aria-pressed={bunyi} onClick={gantiBunyi}>{bunyi ? <IkonSuara /> : <IkonBisu />}</button>
         </div>
@@ -129,12 +134,16 @@ export default function App() {
       {hero ? <Hero onMulai={() => pindahTab('Latihan')} onGuru={() => pindahTab('Guru')} /> : tab === 'Kuis' ? <Quiz key={profil} profil={profil} /> : tab === 'Guru' ? <TeacherDashboard /> : <>
         <Panduan />
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-          <section className="kartu anim-naik p-4 sm:p-5">
+          <section className="kartu anim-naik min-w-0 p-4 sm:p-5">
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <label className="flex w-full items-center gap-2 text-sm text-redup sm:w-auto">
-                <span className="shrink-0 font-medium text-teks">Soal</span>
-                <select className="pilih w-auto min-w-0 flex-1 sm:flex-none" value={s.id} disabled={sibuk} onChange={e => buka(e.target.value)}>{soal.map(q => <option key={q.id} value={q.id}>Level {q.level}{q.bahasa === 'cpp' ? ' C++' : ''}: {q.judul}</option>)}</select>
-              </label>
+              <Pilih
+                label="Soal"
+                labelClassName="shrink-0 text-sm font-medium text-teks"
+                nilai={s.id}
+                disabled={sibuk}
+                opsi={soal.map(q => ({ nilai: q.id, teks: q.judul, level: q.level, bahasa: q.bahasa }))}
+                onPilih={buka}
+              />
               <span className="chip shrink-0 bg-kuning text-kuningTeks">Level kamu: {ad.level}</span>
               {cpp && <span className="chip bg-kartu2 text-redup">C++</span>}
             </div>

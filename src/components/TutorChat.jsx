@@ -5,7 +5,7 @@ import { BATAS_TANYA } from '../logic/tanya'
 export default function TutorChat({ pesan, onHint, onTanya, sibuk, memuat, aktif, ekspresi = 'menyapa' }) {
   const [t, setT] = useState('')
   const kirim = () => { if (t.trim() && !memuat) { onTanya(t); setT('') } }
-  return (<section className="kartu anim-naik flex flex-col p-4 sm:p-5" aria-label="Tutor">
+  return (<section className="kartu anim-naik flex min-w-0 flex-col p-4 sm:p-5" aria-label="Tutor">
     <div className="mb-2 flex items-center gap-3">
       <Adsa ekspresi={ekspresi} ukuran={64} className="shrink-0" />
       <div className="min-w-0">
