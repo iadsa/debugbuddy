@@ -381,7 +381,7 @@ Produk harus aman bagi data siswa, jujur tentang batas AI, dan tetap berada di b
 
 | Isu | Penanganan |
 | --- | --- |
-| Privasi data siswa | Nama dan email hanya di sheet `pengguna`; log dan kemajuan memakai `user_id` acak; tidak mengirim identitas ke Gemini |
+| Privasi data siswa | Nama dan email hanya di sheet `pengguna`; log dan kemajuan memakai `user_id` acak; allowlist `susunPayloadGemini` di front-end dan `Code.gs` memastikan identitas tidak pernah dikirim ke Gemini |
 | Siswa di bawah 18 tahun | Sebaiknya memakai akun sekolah atau mendapat izin sekolah; ada kartu persetujuan singkat saat login pertama |
 | Kebijakan data Gemini tier gratis | Dicatat sebagai keterbatasan; hanya kode, keluaran eksekusi, dan data teknis yang dikirim |
 | Halusinasi AI | Penjelasan dibatasi pada keluaran eksekusi nyata; bank soal diverifikasi manual; kunci jawaban diperiksa di JavaScript |

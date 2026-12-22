@@ -20,11 +20,20 @@ Rancangan v2 mengubah arah produk: C menjadi bahasa utama (sesuai Bab 2 buku Inf
 | --- | --- | --- |
 | 0 | Ikon browser, warna kuning, teks hero dari data bahasa | Selesai |
 | 1 | Kurikulum, materi, 72 soal, runner C, gerbang kualitas | Selesai |
-| 2 | Login Google, peran siswa/guru/dev, kemajuan Sheets, CSV rapi | Belum |
+| 2 | Login Google, peran siswa/guru/dev, kemajuan Sheets, CSV rapi | Selesai |
 | 3 | Latihan interaktif, penanda baris error, opsional telusur kode | Belum |
 | 4 | BGM dan SFX, hero carousel bahasa | Belum |
 
-Fase 0 dan 1 sudah selesai di kode (72 soal: C 39, Python 33; materi per topik; alur kelas, bahasa, topik, materi, latihan; `runC` di Wandbox; `tests/soal.test.js`). Seluruh 72 soal tetap wajib ditinjau guru sebelum dipakai di kelas. Hal yang perlu dilakukan manual di luar kode: jadikan repo GitHub private, pindahkan `docs/panduan-guru.md` ke Google Docs privat, dan pastikan `apps-script/Code.gs` tidak memuat kunci API.
+Fase 0, 1, dan 2 sudah selesai di kode (72 soal: C 39, Python 33; materi per topik; `runC`; login Google Identity Services dengan mode demo bila `VITE_GOOGLE_CLIENT_ID` kosong; peran siswa/guru/dev dari server; kemajuan lintas perangkat di Sheets; dashboard guru dari Sheets; 3 unduhan CSV rapi). Seluruh 72 soal tetap wajib ditinjau guru sebelum dipakai di kelas. Hal yang perlu dilakukan manual di luar kode: jadikan repo GitHub private, pindahkan `docs/panduan-guru.md` ke Google Docs privat, dan pastikan `apps-script/Code.gs` tidak memuat kunci API.
+
+### Pengaturan Login Google dan Peran (Fase 2)
+
+1. **Google Cloud Console:** buat OAuth 2.0 Client ID bertipe *Web application*. Tambahkan *Authorized JavaScript origins*: `http://localhost:5173` dan domain Netlify aplikasi.
+2. **OAuth consent screen:** isi info dasar aplikasi (scope `openid`, `email`, `profile`), lalu ubah status dari *Testing* ke **Production** sebelum dipakai siswa agar semua akun Google bisa masuk.
+3. **Variabel lingkungan front-end (`.env` / Netlify):** isi `VITE_GAS_URL` (URL Web App Apps Script berakhiran `/exec`) dan `VITE_GOOGLE_CLIENT_ID` (OAuth Client ID web). Bila salah satu kosong, aplikasi otomatis berjalan dalam mode demo tanpa login.
+4. **Script Properties Apps Script:** selain `GEMINI_KEY`, `SHEET_ID`, dan `GEMINI_MODEL`, tambahkan `GOOGLE_CLIENT_ID` (harus sama persis dengan front-end) dan opsional `DOMAIN_DIIZINKAN` (mis. `sekolah.sch.id`).
+5. **Sheet awal:** jalankan fungsi `setup()` sekali di editor Apps Script agar sheet `pengguna`, `kelas`, `kemajuan`, `log_interaksi`, `log_kuis`, dan `bank_soal` dibuat otomatis. Deploy ulang Web App (*Execute as: Me*, *Who has access: Anyone*).
+6. **Menambah akun guru dan kode kelas (khusus dev):** buka Google Sheets → sheet `kelas`, tambahkan baris `kode_kelas`, `nama_kelas`, `email_guru`. Di sheet `pengguna`, tambahkan atau ubah baris dengan `email` guru tersebut menjadi `peran = guru` (dan akun Anda menjadi `peran = dev` bila ingin memakai Mode uji `P1`–`P6`). Tidak ada endpoint untuk mengubah peran dari browser.
 
 ## Daftar isi
 

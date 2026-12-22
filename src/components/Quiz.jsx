@@ -4,7 +4,8 @@ import kuis from '../data/kuis.json'
 import materi from '../data/misconceptions.json'
 import { remedial } from '../logic/adaptRules'
 import { catat } from '../api'
-export default function Quiz({ profil }) {
+import { idLogUji } from '../logic/privasi'
+export default function Quiz({ profil, modeUji = false }) {
   const [hasil, set] = useState([])
   const q = kuis[hasil.length]
   if (!q) {
@@ -25,7 +26,7 @@ export default function Quiz({ profil }) {
   }
   const pilih = i => {
     const [jawaban, mis] = q.opsi[i], benar = i === q.kunci
-    catat('log_kuis', { profil_id: profil, soal_id: q.id, jawaban, benar, miskonsepsi_terpetakan: mis || '' })
+    catat('log_kuis', { ...(modeUji ? { uji_id: idLogUji(profil), user_id: idLogUji(profil) } : { profil_id: profil }), soal_id: q.id, jawaban, benar, miskonsepsi_terpetakan: mis || '' })
     set([...hasil, { id: q.id, konsep: q.konsep, benar, mis }])
   }
   return (<section className="kartu anim-naik mx-auto max-w-2xl p-5 sm:p-6">
