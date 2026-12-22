@@ -1,0 +1,116 @@
+{
+  "id": "c4",
+  "bahasa": "c",
+  "kelas": "X",
+  "urutan": 4,
+  "judul": "Operator relasional dan logika",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B.2, Tabel 2.10, hlm. 51",
+  "materi": {
+    "tujuan": [
+      "Membandingkan nilai memakai operator relasional dan kesamaan.",
+      "Menggabungkan beberapa syarat dengan operator logika."
+    ],
+    "penjelasan": [
+      "Operator relasional membandingkan dua nilai: >, <, >=, dan <=. Hasilnya benar (tidak nol) atau salah (nol).",
+      "Operator kesamaan ditulis ==, sedangkan = adalah penugasan yang menyimpan nilai.",
+      "Operator logika && berarti dan, || berarti atau, dan ! berarti bukan.",
+      "Tanda ! membalik nilai kebenaran. Tulis kurung bila menggabungkannya dengan perbandingan."
+    ],
+    "contoh": [
+      {
+        "judul": "Memeriksa rentang umur",
+        "kode": "#include <stdio.h>\n\nint main() {\n    int umur = 16;\n    if (umur >= 13 && umur <= 17)\n        printf(\"Remaja\\n\");\n    else\n        printf(\"Bukan remaja\\n\");\n    return 0;\n}",
+        "catatan": "Kedua syarat harus benar, jadi dipakai &&."
+      }
+    ],
+    "salahUmum": ["assign_vs_banding", "operator_logika", "operator_relasional"],
+    "cekPaham": [
+      {
+        "soal": "Ekspresi (5 > 3) && (2 > 4) bernilai ...",
+        "opsi": ["Benar", "Salah"],
+        "kunci": 1,
+        "penjelasan": "2 > 4 salah, sehingga gabungan dengan && juga salah."
+      },
+      {
+        "soal": "Apa perbedaan = dan == di C?",
+        "opsi": ["Keduanya sama saja", "= menyimpan nilai, == membandingkan nilai", "= membandingkan, == menyimpan"],
+        "kunci": 1,
+        "penjelasan": "= adalah operator penugasan, sedangkan == adalah operator kesamaan."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "c4-01",
+      "level": 1,
+      "judul": "Sama dengan delapan puluh",
+      "tugas": "Baca nilai. Cetak Pas bila nilainya sama dengan 80, selain itu Beda.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Pas atau Beda.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int nilai;\n    scanf(\"%d\", &nilai);\n    if (nilai = 80)\n        printf(\"Pas\\n\");\n    else\n        printf(\"Beda\\n\");\n    return 0;\n}",
+      "kasus": [["80", "Pas"], ["70", "Beda"]],
+      "barisSalah": [6],
+      "konsep": "assign_vs_banding",
+      "petunjuk": [
+        "Untuk masukan 70, program tetap mencetak Pas. Apa yang terjadi pada syarat if?",
+        "Satu tanda sama dengan menyimpan nilai, bukan membandingkan.",
+        "Ganti operator di dalam kurung if menjadi operator kesamaan dua tanda sama dengan.",
+        "Contoh serupa: if (nilai == 80)."
+      ]
+    },
+    {
+      "id": "c4-02",
+      "level": 1,
+      "judul": "Antara satu dan sepuluh",
+      "tugas": "Baca bilangan bulat x. Cetak Ya bila x berada di antara 1 dan 10 (termasuk batasnya), selain itu Tidak.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Ya atau Tidak.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int x;\n    scanf(\"%d\", &x);\n    if (x >= 1 || x <= 10)\n        printf(\"Ya\\n\");\n    else\n        printf(\"Tidak\\n\");\n    return 0;\n}",
+      "kasus": [["5", "Ya"], ["15", "Tidak"], ["0", "Tidak"]],
+      "barisSalah": [6],
+      "konsep": "operator_logika",
+      "petunjuk": [
+        "Untuk masukan 15, program mencetak Ya. Mengapa syaratnya selalu benar?",
+        "Dengan atau, cukup salah satu syarat benar. 15 memang lebih besar dari 1.",
+        "Kedua syarat harus benar sekaligus, jadi gunakan operator dan.",
+        "Contoh serupa: x >= 1 && x <= 10."
+      ]
+    },
+    {
+      "id": "c4-03",
+      "level": 2,
+      "judul": "Tidak positif",
+      "tugas": "Baca bilangan bulat x. Cetak Ya bila x tidak positif (nol atau negatif), selain itu Tidak.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Ya atau Tidak.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int x;\n    scanf(\"%d\", &x);\n    if (!x > 0)\n        printf(\"Ya\\n\");\n    else\n        printf(\"Tidak\\n\");\n    return 0;\n}",
+      "kasus": [["-5", "Ya"], ["0", "Ya"], ["3", "Tidak"]],
+      "barisSalah": [6],
+      "konsep": "operator_logika",
+      "petunjuk": [
+        "Untuk x = -5, program mencetak Tidak. Bagaimana tanda ! dihitung di sini?",
+        "Tanda ! mengikat lebih kuat daripada >, jadi yang dinegasikan hanya x.",
+        "Beri kurung pada perbandingan setelah tanda ! agar hasil perbandingannya yang dibalik.",
+        "Contoh serupa: if (!(x > 0)) atau if (x <= 0)."
+      ]
+    },
+    {
+      "id": "c4-04",
+      "level": 1,
+      "judul": "Nilai minimal",
+      "tugas": "Baca nilai ujian. Cetak Lulus bila nilainya minimal 75, selain itu Remedial.",
+      "formatMasukan": "Satu bilangan bulat nilai 0 sampai 100.",
+      "formatKeluaran": "Lulus atau Remedial.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int nilai;\n    scanf(\"%d\", &nilai);\n    if (nilai > 75)\n        printf(\"Lulus\\n\");\n    else\n        printf(\"Remedial\\n\");\n    return 0;\n}",
+      "kasus": [["75", "Lulus"], ["74", "Remedial"], ["90", "Lulus"]],
+      "barisSalah": [6],
+      "konsep": "operator_relasional",
+      "petunjuk": [
+        "Nilai 75 seharusnya Lulus, tetapi program mencetak Remedial. Mengapa?",
+        "Tanda > tidak memasukkan angka batasnya.",
+        "Kata minimal berarti angka 75 ikut dihitung, jadi tambahkan tanda sama dengan setelah >.",
+        "Contoh serupa: if (nilai >= 75)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "c1",
+  "bahasa": "c",
+  "kelas": "X",
+  "urutan": 1,
+  "judul": "Struktur program dan printf",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B, contoh program C, hlm. 55-56",
+  "materi": {
+    "tujuan": [
+      "Mengenali bagian dasar program C: include, main, dan return 0.",
+      "Menulis pernyataan printf dengan tanda kutip dan titik koma yang benar."
+    ],
+    "penjelasan": [
+      "Program C dimulai dari fungsi main. Sebelum main, tulis #include <stdio.h> agar printf dan scanf dikenali.",
+      "Setiap pernyataan diakhiri titik koma. Teks yang dicetak ditulis di dalam tanda kutip ganda.",
+      "Simbol \\n di dalam teks berarti pindah ke baris berikutnya.",
+      "Pernyataan return 0 menandakan program selesai dengan baik dan mengembalikan kendali ke sistem operasi."
+    ],
+    "contoh": [
+      {
+        "judul": "Mencetak sapaan",
+        "kode": "#include <stdio.h>\n\nint main() {\n    printf(\"Halo, C!\\n\");\n    return 0;\n}",
+        "catatan": "Perhatikan titik koma setelah printf dan tanda kutip ganda yang berpasangan."
+      }
+    ],
+    "salahUmum": ["titik_koma", "include_stdio", "kutip_teks"],
+    "cekPaham": [
+      {
+        "soal": "Bagian mana yang membuat printf dikenali oleh compiler?",
+        "opsi": ["#include <stdio.h>", "return 0;", "Tanda kurung kurawal"],
+        "kunci": 0,
+        "penjelasan": "stdio.h adalah header pustaka standar tempat printf dan scanf dideklarasikan."
+      },
+      {
+        "soal": "Apa yang mengakhiri setiap pernyataan di dalam main?",
+        "opsi": ["Titik dua", "Titik koma", "Koma"],
+        "kunci": 1,
+        "penjelasan": "Compiler membaca titik koma sebagai akhir pernyataan. Tanpa itu, muncul pesan expected ';'."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "c1-01",
+      "level": 0,
+      "judul": "Sapaan pertama",
+      "tugas": "Cetak teks Halo, DebugBuddy pada satu baris.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi Halo, DebugBuddy.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    printf(\"Halo, DebugBuddy\\n\")\n    return 0;\n}",
+      "kasus": [["", "Halo, DebugBuddy"]],
+      "barisSalah": [4],
+      "konsep": "titik_koma",
+      "petunjuk": [
+        "Baca pesan compiler. Baris mana yang disebut dan apa yang diminta compiler?",
+        "Periksa akhir baris pernyataan di dalam main.",
+        "Setiap pernyataan C ditutup titik koma, termasuk pernyataan cetak.",
+        "Contoh serupa: return 0; juga diakhiri titik koma."
+      ]
+    },
+    {
+      "id": "c1-02",
+      "level": 1,
+      "judul": "Pesan pembuka",
+      "tugas": "Cetak teks Selamat belajar C pada satu baris.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi Selamat belajar C.",
+      "kode": "#include stdio.h>\n\nint main() {\n    printf(\"Selamat belajar C\\n\");\n    return 0;\n}",
+      "kasus": [["", "Selamat belajar C"]],
+      "barisSalah": [1],
+      "konsep": "include_stdio",
+      "petunjuk": [
+        "Lihat baris pertama. Bagaimana cara menulis nama file header di C?",
+        "Nama header diapit tanda kurung sudut, bukan hanya satu sisi.",
+        "Tulis include dengan nama file di antara tanda < dan >.",
+        "Bentuk yang benar: #include <stdio.h>."
+      ]
+    },
+    {
+      "id": "c1-03",
+      "level": 1,
+      "judul": "Kutip yang hilang",
+      "tugas": "Cetak teks Halo teman pada satu baris.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi Halo teman.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    printf(\"Halo teman);\n    return 0;\n}",
+      "kasus": [["", "Halo teman"]],
+      "barisSalah": [4],
+      "konsep": "kutip_teks",
+      "petunjuk": [
+        "Compiler mengeluh tentang tanda kutip. Hitung jumlah tanda kutip pada baris cetak.",
+        "Teks di dalam printf harus diapit dua tanda kutip ganda yang lengkap.",
+        "Tanda kutip penutup harus ada sebelum tanda kurung tutup dan titik koma.",
+        "Contoh serupa: printf(\"Halo\\n\"); memakai dua tanda kutip ganda."
+      ]
+    },
+    {
+      "id": "c1-04",
+      "level": 2,
+      "judul": "Dua baris keluaran",
+      "tugas": "Cetak Baris pertama lalu Baris kedua, masing-masing pada baris sendiri.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Dua baris: Baris pertama kemudian Baris kedua.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    printf(\"Baris pertama\\n\");\n    return 0;\n    printf(\"Baris kedua\\n\");\n}",
+      "kasus": [["", "Baris pertama\nBaris kedua"]],
+      "barisSalah": [5],
+      "konsep": "urutan_program",
+      "petunjuk": [
+        "Kodemu berhasil dikompilasi, tetapi keluarannya kurang satu baris. Mengapa?",
+        "Telusuri urutan pernyataan di dalam main dari atas ke bawah.",
+        "Pernyataan setelah return tidak pernah dijalankan. Pindahkan return ke akhir main.",
+        "Letakkan kedua pernyataan cetak sebelum return 0."
+      ]
+    }
+  ]
+}

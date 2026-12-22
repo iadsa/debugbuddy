@@ -88,7 +88,6 @@ export default function Pilih({ label, labelClassName = '', nilai, opsi, onPilih
           >
             {o.level && <span className="w-14 shrink-0 text-xs font-semibold text-redup">Level {o.level}</span>}
             <span className={popover ? '' : 'min-w-0 flex-1 truncate'}>{o.teks}</span>
-            {o.bahasa === 'cpp' && <span className="chip shrink-0 bg-kartu2 text-redup">C++</span>}
             {dipilih && <Check size={popover ? 13 : 16} aria-hidden="true" className="shrink-0 text-aksen" />}
           </div>
         )
@@ -100,7 +99,6 @@ export default function Pilih({ label, labelClassName = '', nilai, opsi, onPilih
     <>
       {terpilih?.level && <span className="chip shrink-0 bg-aksenLembut text-aksen">Level {terpilih.level}</span>}
       <span className={`min-w-0 truncate ${popover ? 'font-semibold' : 'flex-1 text-left'}`}>{teksAktif}</span>
-      {terpilih?.bahasa === 'cpp' && <span className="chip shrink-0 bg-kartu2 text-redup">C++</span>}
       <ChevronDown size={16} aria-hidden="true" className={`shrink-0 text-redup transition-transform duration-200 ${buka ? 'rotate-180' : ''}`} />
     </>
   )

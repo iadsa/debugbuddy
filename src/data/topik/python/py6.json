@@ -1,0 +1,122 @@
+{
+  "id": "py6",
+  "bahasa": "python",
+  "kelas": "X",
+  "urutan": 6,
+  "judul": "Fungsi",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B.5 (padanan C), hlm. 73-78",
+  "materi": {
+    "tujuan": [
+      "Membuat dan memanggil fungsi dengan parameter dan nilai kembali.",
+      "Memahami variabel lokal dan urutan argumen fungsi."
+    ],
+    "penjelasan": [
+      "Fungsi dibuat dengan kata kunci def, diikuti nama, parameter dalam kurung, dan titik dua.",
+      "Kata kunci return mengirim nilai kembali ke pemanggil. Tanpa return, fungsi menghasilkan None.",
+      "Untuk memanggil fungsi, tulis namanya diikuti tanda kurung, walaupun tidak ada parameter.",
+      "Urutan nilai yang dikirim saat memanggil harus sama dengan urutan parameter fungsi.",
+      "Variabel yang dibuat di dalam fungsi bersifat lokal dan tidak bisa dibaca dari luar fungsi."
+    ],
+    "contoh": [
+      {
+        "judul": "Fungsi luas persegi panjang",
+        "kode": "def luas(panjang, lebar):\n    return panjang * lebar\n\nprint(luas(6, 4))",
+        "catatan": "Fungsi mengembalikan nilai, lalu nilai itu dicetak oleh pemanggil."
+      },
+      {
+        "judul": "Fungsi tanpa nilai kembali",
+        "kode": "def sapa():\n    print(\"Halo dari fungsi\")\n\nsapa()",
+        "catatan": "Fungsi tanpa return dipanggil dengan tanda kurung."
+      }
+    ],
+    "salahUmum": ["fungsi_return", "urutan_argumen", "kurung_panggil", "scope_lokal"],
+    "cekPaham": [
+      {
+        "soal": "Apa yang dihasilkan fungsi Python yang tidak memiliki pernyataan return?",
+        "opsi": ["0", "None", "String kosong"],
+        "kunci": 1,
+        "penjelasan": "Fungsi tanpa return mengembalikan None."
+      },
+      {
+        "soal": "Mengapa variabel hasil di dalam fungsi tidak bisa dibaca di luar fungsi?",
+        "opsi": ["Karena variabel itu lokal milik fungsi", "Karena namanya terlalu pendek", "Karena fungsi tidak dipanggil"],
+        "kunci": 0,
+        "penjelasan": "Variabel yang dibuat di dalam fungsi hanya hidup di dalam fungsi tersebut."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "py6-01",
+      "level": 1,
+      "judul": "Fungsi kuadrat",
+      "tugas": "Buat fungsi kuadrat(x) yang mengembalikan x dikali x. Baca bilangan bulat n, lalu cetak kuadrat(n).",
+      "formatMasukan": "Satu bilangan bulat n.",
+      "formatKeluaran": "Satu bilangan bulat hasil kuadrat n.",
+      "kode": "def kuadrat(x):\n    hasil = x * x\n\nn = int(input())\nprint(kuadrat(n))",
+      "kasus": [["5", "25"], ["3", "9"]],
+      "barisSalah": [2],
+      "konsep": "fungsi_return",
+      "petunjuk": [
+        "Program mencetak None. Apa yang dikembalikan fungsi kuadrat?",
+        "Fungsi hanya menyimpan hasil ke variabel lokal tanpa mengirimnya ke pemanggil.",
+        "Gunakan return untuk mengirim hasil perkalian ke pemanggil.",
+        "Contoh serupa: return x * x."
+      ]
+    },
+    {
+      "id": "py6-02",
+      "level": 2,
+      "judul": "Selisih dua bilangan",
+      "tugas": "Buat fungsi kurang(a, b) yang mengembalikan a - b. Baca dua bilangan bulat a dan b, panggil fungsi itu, lalu cetak hasilnya.",
+      "formatMasukan": "Dua baris, masing-masing satu bilangan bulat.",
+      "formatKeluaran": "Satu bilangan bulat hasil a - b.",
+      "kode": "def kurang(a, b):\n    return a - b\n\na = int(input())\nb = int(input())\nprint(kurang(b, a))",
+      "kasus": [["10\n3", "7"], ["5\n9", "-4"]],
+      "barisSalah": [7],
+      "konsep": "urutan_argumen",
+      "petunjuk": [
+        "Untuk 10 dan 3, keluaranmu -7. Seharusnya 10 - 3 = 7.",
+        "Perhatikan urutan nilai yang dikirim saat memanggil fungsi kurang.",
+        "Parameter pertama fungsi adalah a dan kedua b. Kirim a lebih dulu, lalu b.",
+        "Contoh serupa: kurang(a, b)."
+      ]
+    },
+    {
+      "id": "py6-03",
+      "level": 1,
+      "judul": "Memanggil fungsi",
+      "tugas": "Buat fungsi sapa() yang mencetak Halo, lalu panggil fungsi itu.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi Halo.",
+      "kode": "def sapa():\n    print(\"Halo\")\n\nsapa",
+      "kasus": [["", "Halo"]],
+      "barisSalah": [4],
+      "konsep": "kurung_panggil",
+      "petunjuk": [
+        "Program berjalan tanpa error, tetapi tidak mencetak apa pun. Apakah fungsi sapa benar-benar dipanggil?",
+        "Menulis nama fungsi saja hanya menyebut fungsi itu, belum menjalankannya.",
+        "Tambahkan tanda kurung setelah nama fungsi saat memanggil.",
+        "Contoh serupa: sapa()."
+      ]
+    },
+    {
+      "id": "py6-04",
+      "level": 2,
+      "judul": "Luas dari fungsi",
+      "tugas": "Buat fungsi luas(p, l) yang mengembalikan p * l. Baca p dan l, panggil fungsi itu, lalu cetak hasilnya.",
+      "formatMasukan": "Dua baris, masing-masing satu bilangan bulat.",
+      "formatKeluaran": "Satu bilangan bulat hasil p * l.",
+      "kode": "def luas(p, l):\n    hasil = p * l\n\np = int(input())\nl = int(input())\nluas(p, l)\nprint(hasil)",
+      "kasus": [["4\n5", "20"], ["7\n3", "21"]],
+      "barisSalah": [6],
+      "konsep": "scope_lokal",
+      "petunjuk": [
+        "Program memberi NameError untuk variabel hasil. Di mana variabel itu dibuat?",
+        "Variabel hasil dibuat di dalam fungsi, jadi hanya bisa dibaca di dalam fungsi itu.",
+        "Kembalikan hasil dari fungsi dengan return, lalu simpan atau cetak nilai kembaliannya.",
+        "Contoh serupa: return p * l di fungsi, lalu print(luas(p, l))."
+      ]
+    }
+  ]
+}

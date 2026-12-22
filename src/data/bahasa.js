@@ -1,4 +1,6 @@
-export const DAFTAR_BAHASA = ['C', 'Python']
+import kurikulum from './kurikulum.json' with { type: 'json' }
+
+export const DAFTAR_BAHASA = kurikulum.bahasa.map(b => b.nama)
 
 export function gabungBahasa(daftar) {
   if (daftar.length <= 1) return daftar[0] ?? ''

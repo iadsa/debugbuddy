@@ -1,0 +1,104 @@
+{
+  "id": "py7",
+  "bahasa": "python",
+  "kelas": "X",
+  "urutan": 7,
+  "judul": "List sederhana (pengayaan)",
+  "rujukan": "Pengayaan; padanan Bab 2 B.2 dan B.4, hlm. 47-51, 62-72",
+  "materi": {
+    "tujuan": [
+      "Mengakses elemen list memakai indeks yang dimulai dari 0.",
+      "Menambahkan elemen ke list dan mengolah isinya dengan perulangan."
+    ],
+    "penjelasan": [
+      "List menyimpan banyak nilai dalam satu variabel. Elemennya ditulis di dalam tanda kurung siku dan dipisahkan koma.",
+      "Indeks list dimulai dari 0. Elemen pertama ada di indeks 0, elemen kedua di indeks 1, dan seterusnya.",
+      "Indeks terakhir adalah jumlah elemen dikurangi satu. Indeks di luar rentang menghasilkan IndexError.",
+      "Metode append menambahkan elemen baru ke akhir list.",
+      "List bisa ditelusuri dengan for untuk memeriksa atau mengolah setiap elemennya."
+    ],
+    "contoh": [
+      {
+        "judul": "Mengakses elemen list",
+        "kode": "nilai = [70, 85, 90]\nprint(nilai[0])\nprint(nilai[2])",
+        "catatan": "Indeks 0 adalah elemen pertama, indeks 2 adalah elemen ketiga."
+      },
+      {
+        "judul": "Menambah dan menjumlahkan list",
+        "kode": "data = []\ndata.append(4)\ndata.append(6)\nprint(sum(data))",
+        "catatan": "Append menambahkan elemen ke akhir list, lalu sum menjumlahkan isinya."
+      }
+    ],
+    "salahUmum": ["list", "list_append"],
+    "cekPaham": [
+      {
+        "soal": "Pada list [10, 20, 30], elemen 20 berada di indeks ...",
+        "opsi": ["0", "1", "2"],
+        "kunci": 1,
+        "penjelasan": "Indeks dimulai dari 0, sehingga elemen kedua (20) berada di indeks 1."
+      },
+      {
+        "soal": "Apa fungsi append pada list?",
+        "opsi": ["Menghapus elemen terakhir", "Menambahkan elemen ke akhir list", "Mengurutkan list"],
+        "kunci": 1,
+        "penjelasan": "append menambahkan satu elemen baru di akhir list."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "py7-01",
+      "level": 1,
+      "judul": "Elemen pertama",
+      "tugas": "Diberikan list nilai = [10, 20, 30]. Cetak elemen pertamanya.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi 10.",
+      "kode": "nilai = [10, 20, 30]\nprint(nilai[1])",
+      "kasus": [["", "10"]],
+      "barisSalah": [2],
+      "konsep": "list",
+      "petunjuk": [
+        "Keluaranmu 20, padahal yang diminta elemen pertama. Indeks berapa yang kamu pakai?",
+        "Indeks list dimulai dari 0, bukan 1.",
+        "Gunakan indeks 0 untuk mengambil elemen pertama.",
+        "Contoh serupa: print(nilai[0])."
+      ]
+    },
+    {
+      "id": "py7-02",
+      "level": 2,
+      "judul": "Saring nilai",
+      "tugas": "Diberikan list data = [60, 75, 90]. Cetak setiap nilai yang minimal 75.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Baris berisi 75 lalu 90.",
+      "kode": "data = [60, 75, 90]\nfor x in data:\n    if x > 75:\n        print(x)",
+      "kasus": [["", "75\n90"]],
+      "barisSalah": [3],
+      "konsep": "list",
+      "petunjuk": [
+        "Nilai 75 tidak tercetak. Apakah 75 memenuhi syarat minimal 75?",
+        "Tanda > tidak memasukkan angka batasnya.",
+        "Kata minimal berarti angka 75 ikut dihitung. Tambahkan tanda sama dengan setelah >.",
+        "Contoh serupa: if x >= 75:"
+      ]
+    },
+    {
+      "id": "py7-03",
+      "level": 2,
+      "judul": "Jumlah isi list",
+      "tugas": "Baca 3 bilangan bulat, simpan ke dalam list, lalu cetak jumlah seluruh isi list.",
+      "formatMasukan": "Tiga baris, masing-masing satu bilangan bulat.",
+      "formatKeluaran": "Satu bilangan bulat berisi jumlahnya.",
+      "kode": "data = []\nfor i in range(3):\n    angka = int(input())\nprint(sum(data))",
+      "kasus": [["2\n4\n6", "12"], ["1\n2\n3", "6"]],
+      "barisSalah": [3],
+      "konsep": "list_append",
+      "petunjuk": [
+        "Keluaranmu 0 walaupun ada tiga bilangan yang dibaca. Apa isi list data?",
+        "Bilangan angka sudah dibaca, tetapi tidak pernah dimasukkan ke list.",
+        "Tambahkan angka ke list data memakai append di dalam perulangan.",
+        "Contoh serupa: data.append(angka) setelah membaca angka."
+      ]
+    }
+  ]
+}

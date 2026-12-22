@@ -1,0 +1,121 @@
+{
+  "id": "py1",
+  "bahasa": "python",
+  "kelas": "X",
+  "urutan": 1,
+  "judul": "Print dan error dasar",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 1 B, Aktivitas 10.1-03-P, hlm. 9-10",
+  "materi": {
+    "tujuan": [
+      "Menulis perintah print dengan tanda kurung dan tanda kutip yang benar.",
+      "Membaca pesan error dasar seperti SyntaxError dan NameError."
+    ],
+    "penjelasan": [
+      "Perintah print menampilkan teks ke layar. Teks ditulis di dalam tanda kutip dan diapit tanda kurung.",
+      "Tanda kutip dan tanda kurung harus berpasangan. Bila ada yang hilang, Python memberi SyntaxError.",
+      "Python membedakan huruf besar dan kecil. Print dengan P besar bukan perintah print.",
+      "Bila nama perintah salah ketik, Python memberi NameError dan menyebut nama yang tidak dikenalnya."
+    ],
+    "contoh": [
+      {
+        "judul": "Mencetak satu baris",
+        "kode": "print(\"Halo, Python!\")",
+        "catatan": "Coba ubah teks di dalam tanda kutip lalu jalankan lagi."
+      },
+      {
+        "judul": "Mencetak dua baris",
+        "kode": "print(\"Baris pertama\")\nprint(\"Baris kedua\")",
+        "catatan": "Setiap perintah print berada di barisnya sendiri."
+      }
+    ],
+    "salahUmum": ["kutip_python", "salah_ketik", "kurung_panggil", "huruf_besar"],
+    "cekPaham": [
+      {
+        "soal": "Apa yang terjadi bila tanda kutip penutup pada print lupa ditulis?",
+        "opsi": ["Teks tercetak sebagian", "Python memberi SyntaxError", "Teks tercetak tanpa spasi"],
+        "kunci": 1,
+        "penjelasan": "Tanda kutip yang tidak berpasangan membuat Python tidak bisa membaca teks dan memberi SyntaxError."
+      },
+      {
+        "soal": "Mengapa Print(\"Halo\") menghasilkan NameError?",
+        "opsi": ["Karena teks terlalu pendek", "Karena Python membedakan huruf besar dan kecil", "Karena tidak ada titik koma"],
+        "kunci": 1,
+        "penjelasan": "Perintah cetak di Python ditulis print dengan huruf kecil semua."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "py1-01",
+      "level": 0,
+      "judul": "Sapaan Python",
+      "tugas": "Cetak teks Halo, Python pada satu baris.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi Halo, Python.",
+      "kode": "print(\"Halo, Python)",
+      "kasus": [["", "Halo, Python"]],
+      "barisSalah": [1],
+      "konsep": "kutip_python",
+      "petunjuk": [
+        "Baca pesan error. Python menyebut masalah pada tanda kutip di baris 1.",
+        "Teks harus diapit dua tanda kutip yang berpasangan.",
+        "Tambahkan tanda kutip ganda penutup sebelum tanda kurung tutup.",
+        "Contoh serupa: print(\"Halo\") memakai dua tanda kutip ganda."
+      ]
+    },
+    {
+      "id": "py1-02",
+      "level": 0,
+      "judul": "Salah ketik perintah",
+      "tugas": "Cetak teks Halo pada satu baris.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi Halo.",
+      "kode": "pritn(\"Halo\")",
+      "kasus": [["", "Halo"]],
+      "barisSalah": [1],
+      "konsep": "salah_ketik",
+      "petunjuk": [
+        "Baca NameError. Nama apa yang tidak dikenal oleh Python?",
+        "Bandingkan ejaan perintah cetak dengan yang biasa kamu pakai.",
+        "Perintah cetak di Python ditulis print, bukan pritn.",
+        "Contoh serupa: print(\"Halo\")."
+      ]
+    },
+    {
+      "id": "py1-03",
+      "level": 1,
+      "judul": "Kurung yang belum ditutup",
+      "tugas": "Cetak teks Halo pada satu baris.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi Halo.",
+      "kode": "print(\"Halo\"",
+      "kasus": [["", "Halo"]],
+      "barisSalah": [1],
+      "konsep": "kurung_panggil",
+      "petunjuk": [
+        "Python mengeluh tentang tanda kurung yang belum ditutup.",
+        "Setiap tanda kurung buka harus punya pasangan tutup.",
+        "Tambahkan tanda kurung tutup di akhir baris.",
+        "Contoh serupa: print(\"Halo\") diakhiri tanda kurung tutup."
+      ]
+    },
+    {
+      "id": "py1-04",
+      "level": 1,
+      "judul": "Huruf besar dan kecil",
+      "tugas": "Cetak teks Belajar Python pada satu baris.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi Belajar Python.",
+      "kode": "Print(\"Belajar Python\")",
+      "kasus": [["", "Belajar Python"]],
+      "barisSalah": [1],
+      "konsep": "huruf_besar",
+      "petunjuk": [
+        "Python memberi NameError untuk Print. Apakah huruf besar dan kecil dibedakan?",
+        "Perintah cetak di Python ditulis dengan huruf kecil semua.",
+        "Ubah huruf P menjadi p kecil.",
+        "Contoh serupa: print(\"Belajar Python\")."
+      ]
+    }
+  ]
+}

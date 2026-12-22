@@ -1,0 +1,116 @@
+{
+  "id": "c6",
+  "bahasa": "c",
+  "kelas": "X",
+  "urutan": 6,
+  "judul": "Switch-case dan percabangan bersarang",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B.3 b dan c, hlm. 57-58",
+  "materi": {
+    "tujuan": [
+      "Memakai switch-case untuk memilih banyak kemungkinan nilai.",
+      "Menulis percabangan bersarang dengan kurung kurawal yang tepat."
+    ],
+    "penjelasan": [
+      "Switch-case memeriksa satu ekspresi lalu mencocokkannya dengan nilai pada setiap case.",
+      "Setiap case perlu break. Tanpa break, program melanjutkan ke case berikutnya walaupun nilainya tidak cocok.",
+      "Bagian default dijalankan bila tidak ada case yang cocok.",
+      "Percabangan bersarang adalah if di dalam if. Bila ada else, kurung kurawal menentukan if mana yang memiliki else tersebut."
+    ],
+    "contoh": [
+      {
+        "judul": "Kode hari",
+        "kode": "#include <stdio.h>\n\nint main() {\n    int kode = 2;\n    switch (kode) {\n        case 1: printf(\"Senin\\n\"); break;\n        case 2: printf(\"Selasa\\n\"); break;\n        default: printf(\"Hari lain\\n\"); break;\n    }\n    return 0;\n}",
+        "catatan": "Coba ganti kode menjadi 5 dan perhatikan bagian default."
+      }
+    ],
+    "salahUmum": ["switch_break", "switch_case", "kurung_kurawal"],
+    "cekPaham": [
+      {
+        "soal": "Apa yang terjadi bila break dihilangkan di akhir sebuah case?",
+        "opsi": ["Program berhenti", "Program lanjut ke case berikutnya", "Compiler selalu menolak"],
+        "kunci": 1,
+        "penjelasan": "Tanpa break, eksekusi berlanjut ke case berikutnya walaupun nilainya tidak cocok."
+      },
+      {
+        "soal": "Bagian switch yang dijalankan saat tidak ada case yang cocok disebut ...",
+        "opsi": ["else", "default", "return"],
+        "kunci": 1,
+        "penjelasan": "Default menangani nilai yang tidak tercakup case mana pun."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "c6-01",
+      "level": 1,
+      "judul": "Kode satu dua tiga",
+      "tugas": "Baca kode 1, 2, atau 3. Cetak Satu untuk 1, Dua untuk 2, dan Tiga untuk 3.",
+      "formatMasukan": "Satu bilangan bulat kode.",
+      "formatKeluaran": "Satu baris: Satu, Dua, atau Tiga.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int kode;\n    scanf(\"%d\", &kode);\n    switch (kode) {\n        case 1: printf(\"Satu\\n\");\n        case 2: printf(\"Dua\\n\"); break;\n        case 3: printf(\"Tiga\\n\"); break;\n    }\n    return 0;\n}",
+      "kasus": [["1", "Satu"], ["2", "Dua"], ["3", "Tiga"]],
+      "barisSalah": [7],
+      "konsep": "switch_break",
+      "petunjuk": [
+        "Untuk kode 1, program mencetak Satu lalu Dua. Mengapa eksekusi berlanjut?",
+        "Case pertama tidak punya perintah untuk menghentikan switch.",
+        "Tambahkan break setelah pernyataan cetak pada case 1.",
+        "Contoh serupa: case 2 sudah diakhiri break sebelum case 3."
+      ]
+    },
+    {
+      "id": "c6-02",
+      "level": 2,
+      "judul": "Nama bulan",
+      "tugas": "Baca kode bulan 1 sampai 4. Cetak Januari, Februari, Maret, atau April. Untuk kode lain cetak Tidak dikenal.",
+      "formatMasukan": "Satu bilangan bulat kode bulan.",
+      "formatKeluaran": "Nama bulan atau Tidak dikenal.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int kode;\n    scanf(\"%d\", &kode);\n    switch (kode) {\n        case 1: printf(\"Januari\\n\"); break;\n        case 2: printf(\"Februari\\n\"); break;\n        case 3: printf(\"April\\n\"); break;\n        case 4: printf(\"Maret\\n\"); break;\n        default: printf(\"Tidak dikenal\\n\"); break;\n    }\n    return 0;\n}",
+      "kasus": [["1", "Januari"], ["3", "Maret"], ["4", "April"], ["9", "Tidak dikenal"]],
+      "barisSalah": [8, 9],
+      "konsep": "switch_case",
+      "petunjuk": [
+        "Untuk kode 3, program mencetak April. Bulan keempat dalam urutan adalah Maret.",
+        "Periksa pasangan case 3 dan case 4. Keluaran keduanya tertukar.",
+        "Tukar teks Maret dan April sehingga case 3 mencetak Maret dan case 4 mencetak April.",
+        "Urutan bulan: Januari, Februari, Maret, April."
+      ]
+    },
+    {
+      "id": "c6-03",
+      "level": 1,
+      "judul": "Menu warung",
+      "tugas": "Baca kode menu 1 atau 2. Cetak Nasi untuk 1, Mie untuk 2. Untuk kode lain cetak Menu tidak ada.",
+      "formatMasukan": "Satu bilangan bulat kode menu.",
+      "formatKeluaran": "Nasi, Mie, atau Menu tidak ada.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int kode;\n    scanf(\"%d\", &kode);\n    switch (kode) {\n        case 1: printf(\"Nasi\\n\"); break;\n        case 2: printf(\"Mie\\n\"); break;\n    }\n    return 0;\n}",
+      "kasus": [["1", "Nasi"], ["2", "Mie"], ["5", "Menu tidak ada"]],
+      "barisSalah": [9],
+      "konsep": "switch_case",
+      "petunjuk": [
+        "Untuk kode 5, program tidak mencetak apa pun. Bagaimana menangani kode di luar 1 dan 2?",
+        "Switch punya bagian khusus untuk nilai yang tidak cocok dengan case mana pun.",
+        "Tambahkan bagian default sebelum penutup switch.",
+        "Contoh serupa: default: printf(\"Menu tidak ada\\n\"); break;"
+      ]
+    },
+    {
+      "id": "c6-04",
+      "level": 2,
+      "judul": "Pembagian bersyarat",
+      "tugas": "Baca dua bilangan bulat a dan b. Cetak Besar bila b tidak nol dan hasil a dibagi b lebih dari 10. Selain itu, termasuk saat b nol, cetak Kecil.",
+      "formatMasukan": "Dua bilangan bulat a dan b, dipisahkan spasi.",
+      "formatKeluaran": "Besar atau Kecil.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    if (b != 0)\n        if (a / b > 10)\n            printf(\"Besar\\n\");\n    else\n        printf(\"Kecil\\n\");\n    return 0;\n}",
+      "kasus": [["1000 10", "Besar"], ["20 10", "Kecil"], ["10 0", "Kecil"]],
+      "barisSalah": [7],
+      "konsep": "kurung_kurawal",
+      "petunjuk": [
+        "Untuk b = 0, program tidak mencetak apa pun. If terakhir milik siapa?",
+        "Tanpa kurung kurawal, else menempel pada if yang paling dekat di atasnya, yaitu if bagian dalam.",
+        "Bungkus if bagian dalam beserta else-nya dengan kurung kurawal, atau gabungkan kedua syarat.",
+        "Contoh serupa: if (b != 0 && a / b > 10) lalu else."
+      ]
+    }
+  ]
+}

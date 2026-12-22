@@ -1,0 +1,158 @@
+{
+  "id": "c7",
+  "bahasa": "c",
+  "kelas": "X",
+  "urutan": 7,
+  "judul": "Perulangan",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B.4, hlm. 62-72",
+  "materi": {
+    "tujuan": [
+      "Menulis perulangan for dan while untuk memproses data berulang.",
+      "Menentukan batas perulangan dan memperbarui variabel pengulang."
+    ],
+    "penjelasan": [
+      "Struktur kontrol perulangan menjalankan pernyataan yang sama berkali-kali selama kondisi terpenuhi.",
+      "For memiliki tiga bagian: nilai awal, kondisi, dan pembaruan, dipisahkan titik koma.",
+      "While memeriksa kondisi sebelum setiap putaran. Nilai yang dipakai pada kondisi harus berubah di dalam perulangan agar tidak berulang selamanya.",
+      "Perhatikan tanda < dan <=. Tanda <= ikut memproses angka batasnya.",
+      "Jangan menaruh titik koma tepat setelah for (...). Titik koma itu membuat badan perulangan kosong."
+    ],
+    "contoh": [
+      {
+        "judul": "Mencetak angka 1 sampai 4",
+        "kode": "#include <stdio.h>\n\nint main() {\n    int i;\n    for (i = 1; i <= 4; i++)\n        printf(\"%d\\n\", i);\n    return 0;\n}",
+        "catatan": "Ubah batas menjadi 6 lalu jalankan lagi."
+      },
+      {
+        "judul": "While dengan pembaruan",
+        "kode": "#include <stdio.h>\n\nint main() {\n    int n = 3;\n    while (n >= 1) {\n        printf(\"%d\\n\", n);\n        n = n - 1;\n    }\n    return 0;\n}",
+        "catatan": "Baris n = n - 1 membuat kondisi akhirnya menjadi salah sehingga perulangan berhenti."
+      }
+    ],
+    "salahUmum": ["for_titik_koma", "batas_for", "while_tanpa_pembaruan", "inisialisasi"],
+    "cekPaham": [
+      {
+        "soal": "Berapa kali pernyataan dijalankan oleh for (i = 1; i <= 3; i++)?",
+        "opsi": ["2 kali", "3 kali", "4 kali"],
+        "kunci": 1,
+        "penjelasan": "i bernilai 1, 2, dan 3, sehingga badan perulangan dijalankan 3 kali."
+      },
+      {
+        "soal": "Mengapa while (n > 0) { printf(\"%d\", n); } bisa berulang selamanya?",
+        "opsi": ["Karena n tidak pernah berubah", "Karena printf tidak boleh di dalam while", "Karena tidak ada titik koma"],
+        "kunci": 0,
+        "penjelasan": "Tanpa perubahan nilai n, kondisi n > 0 selalu benar."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "c7-01",
+      "level": 0,
+      "judul": "Mencetak satu sampai n",
+      "tugas": "Baca bilangan bulat n. Cetak 1 sampai n, masing-masing pada baris sendiri.",
+      "formatMasukan": "Satu bilangan bulat n positif.",
+      "formatKeluaran": "Baris berisi 1, 2, ..., n.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int n, i;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n i++)\n        printf(\"%d\\n\", i);\n    return 0;\n}",
+      "kasus": [["3", "1\n2\n3"], ["1", "1"]],
+      "barisSalah": [6],
+      "konsep": "for_titik_koma",
+      "petunjuk": [
+        "Compiler menyebut masalah pada baris for. Bagian mana yang belum dipisahkan?",
+        "Di dalam kurung for ada tiga bagian: nilai awal, kondisi, dan pembaruan.",
+        "Ketiga bagian itu dipisahkan oleh titik koma.",
+        "Contoh serupa: for (i = 1; i <= n; i++)."
+      ]
+    },
+    {
+      "id": "c7-02",
+      "level": 1,
+      "judul": "Jumlah satu sampai n",
+      "tugas": "Baca bilangan bulat n. Cetak jumlah 1 + 2 + ... + n.",
+      "formatMasukan": "Satu bilangan bulat n positif.",
+      "formatKeluaran": "Satu bilangan bulat berisi jumlahnya.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int n, i;\n    int total = 0;\n    scanf(\"%d\", &n);\n    for (i = 1; i < n; i++)\n        total += i;\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+      "kasus": [["5", "15"], ["3", "6"], ["1", "1"]],
+      "barisSalah": [7],
+      "konsep": "batas_for",
+      "petunjuk": [
+        "Untuk n = 5, keluaranmu 10, padahal seharusnya 15. Angka mana yang tidak ikut dijumlahkan?",
+        "Lihat kondisi perulangan. Perulangan berhenti sebelum angka n.",
+        "Ubah tanda < pada kondisi menjadi <= agar n ikut diproses.",
+        "Contoh serupa: for (i = 1; i <= n; i++)."
+      ]
+    },
+    {
+      "id": "c7-03",
+      "level": 2,
+      "judul": "Nilai terbesar",
+      "tugas": "Baca n lalu n bilangan bulat. Cetak bilangan terbesar di antaranya. Bilangan boleh negatif.",
+      "formatMasukan": "Baris pertama n, baris kedua berisi n bilangan bulat dipisahkan spasi.",
+      "formatKeluaran": "Satu bilangan bulat terbesar.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int n, i, x, max = 0;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        if (x > max)\n            max = x;\n    }\n    printf(\"%d\\n\", max);\n    return 0;\n}",
+      "kasus": [["5\n3 9 2 8 1", "9"], ["3\n-5 -2 -8", "-2"]],
+      "barisSalah": [4],
+      "konsep": "inisialisasi",
+      "petunjuk": [
+        "Untuk data yang semuanya negatif, program mencetak 0. Mengapa 0 muncul padahal tidak ada di data?",
+        "Nilai awal max adalah 0, dan tidak ada bilangan negatif yang lebih besar dari 0.",
+        "Mulai max dari bilangan pertama yang dibaca, lalu bandingkan sisanya.",
+        "Contoh: baca bilangan pertama ke max sebelum perulangan, lalu ulangi untuk sisa bilangan."
+      ]
+    },
+    {
+      "id": "c7-04",
+      "level": 1,
+      "judul": "Kelipatan tiga",
+      "tugas": "Cetak kelipatan 3 dari 3 sampai 15, masing-masing pada baris sendiri.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Baris berisi 3, 6, 9, 12, 15.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int i;\n    for (i = 3; i < 15; i += 3)\n        printf(\"%d\\n\", i);\n    return 0;\n}",
+      "kasus": [["", "3\n6\n9\n12\n15"]],
+      "barisSalah": [5],
+      "konsep": "batas_for",
+      "petunjuk": [
+        "Keluaranmu berhenti di 12. Angka terakhir yang diminta adalah 15.",
+        "Periksa kondisi for. Tanda < tidak memasukkan angka batas.",
+        "Ganti tanda < menjadi <= agar 15 ikut dicetak.",
+        "Contoh serupa: for (i = 3; i <= 15; i += 3)."
+      ]
+    },
+    {
+      "id": "c7-05",
+      "level": 2,
+      "judul": "Halo sebanyak n",
+      "tugas": "Baca bilangan bulat n. Cetak Halo sebanyak n kali, masing-masing satu baris.",
+      "formatMasukan": "Satu bilangan bulat n positif.",
+      "formatKeluaran": "n baris berisi Halo.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int n, i;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++);\n    {\n        printf(\"Halo\\n\");\n    }\n    return 0;\n}",
+      "kasus": [["3", "Halo\nHalo\nHalo"], ["1", "Halo"]],
+      "barisSalah": [6],
+      "konsep": "for_titik_koma",
+      "petunjuk": [
+        "Untuk n = 3, program hanya mencetak satu Halo. Bagaimana badan perulangannya?",
+        "Ada titik koma setelah kurung for. Itu menjadi badan perulangan yang kosong.",
+        "Hapus titik koma setelah for, lalu jadikan blok cetak sebagai badan perulangan.",
+        "Contoh serupa: for (i = 0; i < n; i++) { printf(\"Halo\\n\"); }"
+      ]
+    },
+    {
+      "id": "c7-06",
+      "level": 2,
+      "judul": "Hitung mundur dengan while",
+      "tugas": "Baca bilangan bulat n. Cetak n, n-1, ..., 1 masing-masing pada baris sendiri memakai while.",
+      "formatMasukan": "Satu bilangan bulat n positif.",
+      "formatKeluaran": "Baris berisi n sampai 1.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    while (n >= 1) {\n        printf(\"%d\\n\", n);\n    }\n    return 0;\n}",
+      "kasus": [["3", "3\n2\n1"]],
+      "barisSalah": [7],
+      "konsep": "while_tanpa_pembaruan",
+      "petunjuk": [
+        "Program tidak berhenti dan waktu eksekusinya habis. Mengapa kondisi while selalu benar?",
+        "Nilai n tidak pernah berubah di dalam badan perulangan.",
+        "Kurangi n dengan 1 di dalam while setelah mencetaknya.",
+        "Contoh serupa: n = n - 1; atau n--; di akhir badan while."
+      ]
+    }
+  ]
+}

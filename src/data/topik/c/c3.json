@@ -1,0 +1,141 @@
+{
+  "id": "c3",
+  "bahasa": "c",
+  "kelas": "X",
+  "urutan": 3,
+  "judul": "Masukan dengan scanf",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B.2 dan Aktivitas 10.2-04-U, hlm. 51-52, 56",
+  "materi": {
+    "tujuan": [
+      "Membaca masukan bilangan bulat dan bilangan riil memakai scanf.",
+      "Mencetak hasil perhitungan dengan format yang diminta soal."
+    ],
+    "penjelasan": [
+      "scanf membaca masukan dari pengguna sesuai kode format. %d untuk int dan %f untuk float.",
+      "Setiap variabel yang diisi scanf harus didahului tanda &, karena scanf membutuhkan alamat variabelnya.",
+      "Bila ada beberapa masukan, tulis kode formatnya berurutan dan pisahkan dengan spasi sesuai masukan.",
+      "Perhatikan tipe variabel: membaca bilangan desimal ke variabel int akan memotong bagian desimalnya."
+    ],
+    "contoh": [
+      {
+        "judul": "Membaca satu bilangan bulat",
+        "kode": "#include <stdio.h>\n\nint main() {\n    int angka;\n    scanf(\"%d\", &angka);\n    printf(\"Kamu mengetik %d\\n\", angka);\n    return 0;\n}",
+        "masukan": "42",
+        "catatan": "Coba ubah angka masukan untuk melihat bahwa program membaca nilai yang berbeda."
+      },
+      {
+        "judul": "Menjumlahkan dua bilangan",
+        "kode": "#include <stdio.h>\n\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"Jumlah: %d\\n\", a + b);\n    return 0;\n}",
+        "masukan": "3 4",
+        "catatan": "Dua kode %d dipisahkan spasi, dan masing-masing variabel memakai tanda &."
+      }
+    ],
+    "salahUmum": ["scanf_ampersand", "scanf_format", "pembagian_bulat", "modulo"],
+    "cekPaham": [
+      {
+        "soal": "Mengapa scanf membutuhkan tanda & sebelum nama variabel?",
+        "opsi": ["Agar variabel dibaca sebagai teks", "Agar scanf tahu alamat memori variabel yang diisi", "Agar hasilnya bertipe float"],
+        "kunci": 1,
+        "penjelasan": "scanf perlu tahu di alamat mana nilai masukan harus disimpan."
+      },
+      {
+        "soal": "Kode format apa yang dipakai untuk membaca bilangan riil ke variabel float?",
+        "opsi": ["%d", "%f", "%s"],
+        "kunci": 1,
+        "penjelasan": "%f membaca bilangan riil, sedangkan %d untuk bilangan bulat."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "c3-01",
+      "level": 0,
+      "judul": "Baca lalu cetak",
+      "tugas": "Baca satu bilangan bulat lalu cetak bilangan itu.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Bilangan yang sama pada satu baris.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int angka;\n    scanf(\"%d\", angka);\n    printf(\"%d\\n\", angka);\n    return 0;\n}",
+      "kasus": [["42", "42"], ["7", "7"]],
+      "barisSalah": [5],
+      "konsep": "scanf_ampersand",
+      "petunjuk": [
+        "Compiler memberi peringatan pada baris scanf. Tipe apa yang diminta scanf untuk %d?",
+        "scanf tidak menerima nilai variabel, melainkan alamat variabelnya.",
+        "Tambahkan tanda & tepat sebelum nama variabel pada scanf.",
+        "Contoh serupa: scanf(\"%d\", &nilai);"
+      ]
+    },
+    {
+      "id": "c3-02",
+      "level": 1,
+      "judul": "Bilangan desimal",
+      "tugas": "Baca bilangan 3.75 lalu cetak dengan dua angka desimal.",
+      "formatMasukan": "Satu bilangan riil, misalnya 3.75.",
+      "formatKeluaran": "Bilangan yang sama dengan dua angka desimal.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int x;\n    scanf(\"%d\", &x);\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+      "kasus": [["3.75", "3.75"], ["2.5", "2.50"]],
+      "barisSalah": [4, 5, 6],
+      "konsep": "scanf_format",
+      "petunjuk": [
+        "Masukanmu 3.75, tetapi yang tercetak 3. Bagian desimalnya hilang di mana?",
+        "Variabel int tidak bisa menyimpan bilangan desimal, dan %d berhenti di titik desimal.",
+        "Gunakan tipe float, kode format %f untuk membaca, dan %.2f untuk mencetak.",
+        "Contoh serupa: float x; scanf(\"%f\", &x); lalu printf(\"%.2f\\n\", x);"
+      ]
+    },
+    {
+      "id": "c3-03",
+      "level": 2,
+      "judul": "Luas segitiga siku-siku",
+      "tugas": "Baca alas dan tinggi segitiga siku-siku, lalu cetak luasnya dengan dua angka desimal.",
+      "formatMasukan": "Dua bilangan bulat alas dan tinggi, dipisahkan spasi.",
+      "formatKeluaran": "Satu bilangan riil dengan dua angka desimal.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int alas, tinggi;\n    scanf(\"%d %d\", &alas, &tinggi);\n    float luas = alas * tinggi / 2;\n    printf(\"%.2f\\n\", luas);\n    return 0;\n}",
+      "kasus": [["5 3", "7.50"], ["20 40", "400.00"]],
+      "barisSalah": [6],
+      "konsep": "pembagian_bulat",
+      "petunjuk": [
+        "Untuk alas 5 dan tinggi 3, keluaranmu 7.00, padahal seharusnya 7.50. Mengapa?",
+        "Hasil kali alas dan tinggi bertipe int, sehingga dibagi 2 juga sebagai pembagian bulat.",
+        "Bagi dengan 2.0 atau ubah salah satu operand menjadi float sebelum dibagi.",
+        "Contoh serupa: (float) alas * tinggi / 2."
+      ]
+    },
+    {
+      "id": "c3-04",
+      "level": 2,
+      "judul": "Hasil bagi dan sisa",
+      "tugas": "Baca dua bilangan bulat positif a dan b. Cetak hasil bagi bulat a dibagi b, lalu sisa pembagiannya, masing-masing satu baris.",
+      "formatMasukan": "Dua bilangan bulat positif a dan b, dipisahkan spasi.",
+      "formatKeluaran": "Dua baris: hasil bagi bulat lalu sisa pembagian.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", a / b);\n    printf(\"%d\\n\", a / b);\n    return 0;\n}",
+      "kasus": [["1000 3", "333\n1"], ["17 5", "3\n2"]],
+      "barisSalah": [7],
+      "konsep": "modulo",
+      "petunjuk": [
+        "Kedua baris keluaranmu sama. Operasi apa yang menghasilkan sisa pembagian?",
+        "Garis miring menghasilkan hasil bagi. Ada operator lain untuk sisa.",
+        "Ganti operator pada baris kedua dengan tanda persen.",
+        "Contoh serupa: 17 % 5 menghasilkan 2."
+      ]
+    },
+    {
+      "id": "c3-05",
+      "level": 1,
+      "judul": "Luas persegi",
+      "tugas": "Baca panjang sisi persegi (bilangan riil), lalu cetak luasnya dengan dua angka desimal.",
+      "formatMasukan": "Satu bilangan riil panjang sisi.",
+      "formatKeluaran": "Satu bilangan riil dengan dua angka desimal.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    float sisi;\n    scanf(\"%f\", &sisi);\n    float luas = sisi * 2;\n    printf(\"%.2f\\n\", luas);\n    return 0;\n}",
+      "kasus": [["2.5", "6.25"], ["4", "16.00"]],
+      "barisSalah": [6],
+      "konsep": "rumus",
+      "petunjuk": [
+        "Untuk sisi 2.5, keluaranmu 5.00, padahal luas persegi 6.25. Rumus apa yang sedang dihitung?",
+        "Sisi dikali 2 adalah keliling, bukan luas.",
+        "Luas persegi adalah sisi dikali sisi.",
+        "Contoh serupa: luas = sisi * sisi;"
+      ]
+    }
+  ]
+}

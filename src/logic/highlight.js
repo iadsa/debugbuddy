@@ -1,19 +1,19 @@
 // shortcut: tokenizer regex sederhana untuk pewarnaan sintaks, upgrade ke CodeMirror/Prism bila butuh f-string/heredoc/template literal.
 const KATA = {
   python: new Set('and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield'.split(' ')),
-  cpp: new Set('auto bool break case catch char class const constexpr continue default delete do double else enum explicit extern false float for friend goto if inline int long namespace new noexcept nullptr operator private protected public return short signed sizeof static struct switch template this throw true try typedef typename union unsigned using virtual void volatile while'.split(' ')),
+  c: new Set('auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while'.split(' ')),
 }
 const BAWAAN = {
   python: new Set('abs bool dict enumerate float input int len list max min print range reversed round set sorted str sum tuple type zip'.split(' ')),
-  cpp: new Set('std string vector cin cout cerr endl'.split(' ')),
+  c: new Set('printf scanf puts getchar putchar'.split(' ')),
 }
 const POLA = {
   python: /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)|([+\-*/%=<>!&|^~]+)/g,
-  cpp: /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#[ \t]*\w+)|(<[A-Za-z_][\w./]*>)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)|([+\-*/%=<>!&|^~]+)/gm,
+  c: /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#[ \t]*\w+)|(<[A-Za-z_][\w./]*>)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)|([+\-*/%=<>!&|^~]+)/gm,
 }
 
 export function tokenKode(kode, bahasa = 'python') {
-  const bhs = bahasa === 'cpp' ? 'cpp' : 'python'
+  const bhs = bahasa === 'c' ? 'c' : 'python'
   const teks = String(kode ?? '')
   const pola = new RegExp(POLA[bhs].source, POLA[bhs].flags)
   const hasil = []

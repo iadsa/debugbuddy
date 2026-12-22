@@ -22,8 +22,9 @@ Sumber kebenaran visual. Semua kerja UI membaca file ini bersama skill
 ## Arah visual
 
 - Hijau tenang di atas kertas putih: latar hijau-putih `#f7faf7`, kartu putih
-  `rounded-3xl` bergaris tipis, aksen hijau tua `#1c5c3f`, amber `#e0a33a`
-  untuk sorotan sekunder. Dark mode memakai `.dark` (hijau gelap, bukan hitam pekat).
+  `rounded-3xl` bergaris tipis, aksen hijau tua `#1c5c3f`, kuning mentega
+  `#F5D77A` untuk sorotan sekunder (lihat bagian Kuning di bawah). Dark mode
+  memakai `.dark` (hijau gelap, bukan hitam pekat).
 - Tipografi: **Plus Jakarta Sans** untuk UI, **Caveat** hanya untuk aksen tulisan
   tangan (judul maskot/catatan kecil, jangan untuk isi), mono sistem untuk kode.
 - Bentuk: pil (`rounded-full`) untuk tombol, tab, input; sudut besar untuk kartu.
@@ -95,11 +96,15 @@ Tangkapan layar: `docs/tangkapan-layar/fase0-sebelum.png` dan
 - `.chip` — label status kecil; warna mengikuti token semantik (ok/kuning/bahaya).
 - Fokus keyboard: `:focus-visible` outline 2px `--accent`, offset 2px (sudah global).
 
+Komponen yang sudah ditambahkan di fase 1:
+
+- Halaman materi per topik (`Materi.jsx`): tujuan, penjelasan singkat, contoh
+  yang bisa dijalankan dan diubah, kesalahan umum, dan dua soal cek paham.
+- Alur pilih kelas, bahasa, dan topik (`Belajar.jsx`): kartu topik berurutan
+  dengan bar kemajuan dan daftar soal beserta level dan status.
+
 Komponen baru yang ditambahkan bertahap (detail final menyusul di fase terkait):
 
-- Halaman materi per topik: tujuan, penjelasan singkat, contoh yang bisa
-  dijalankan, kesalahan umum, dan dua soal cek paham.
-- Alur pilih kelas, bahasa, dan topik dengan kartu topik berisi bar kemajuan.
 - Carousel contoh soal di hero (slide C dan Python untuk soal yang sama), dengan
   panah, titik penanda, geser, panah keyboard, dan berhenti saat hover atau fokus.
 - Panel audio dari ikon speaker: slider Volume utama, Musik latar, Efek, dan

@@ -1,0 +1,158 @@
+{
+  "id": "c2",
+  "bahasa": "c",
+  "kelas": "X",
+  "urutan": 2,
+  "judul": "Variabel, tipe data, dan ekspresi",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B.2, hlm. 47-51",
+  "materi": {
+    "tujuan": [
+      "Mendeklarasikan variabel int dan float lalu mengisi nilainya.",
+      "Menghitung ekspresi dengan urutan operator yang benar dan mencetaknya sesuai tipe."
+    ],
+    "penjelasan": [
+      "Variabel harus dideklarasikan dengan tipe sebelum dipakai. int untuk bilangan bulat dan float untuk bilangan riil.",
+      "Operator penugasan = menyimpan nilai ke variabel. Operator aritmatika meliputi +, -, *, /, dan %.",
+      "Perkalian dan pembagian dihitung sebelum penjumlahan. Tanda kurung mengubah urutan itu.",
+      "Pembagian dua bilangan int di C menghasilkan int. Untuk hasil desimal, salah satu operand harus float.",
+      "Operator ++ menambah satu. Letak sebelum atau sesudah variabel memengaruhi nilai yang dipakai di ekspresi."
+    ],
+    "contoh": [
+      {
+        "judul": "Menghitung luas persegi panjang",
+        "kode": "#include <stdio.h>\n\nint main() {\n    int panjang = 8;\n    int lebar = 5;\n    int luas = panjang * lebar;\n    printf(\"Luas: %d\\n\", luas);\n    return 0;\n}",
+        "catatan": "Kedua variabel bertipe int, jadi hasilnya dicetak dengan %d."
+      },
+      {
+        "judul": "Rata-rata dengan hasil desimal",
+        "kode": "#include <stdio.h>\n\nint main() {\n    int a = 7;\n    int b = 2;\n    float hasil = (float) a / b;\n    printf(\"Hasil: %.2f\\n\", hasil);\n    return 0;\n}",
+        "catatan": "Cast (float) membuat pembagian berlangsung dalam bilangan riil."
+      }
+    ],
+    "salahUmum": ["variabel_belum_dibuat", "printf_format", "pembagian_bulat", "urutan_operator", "penugasan_majemuk"],
+    "cekPaham": [
+      {
+        "soal": "Hasil dari 7 / 2 bila kedua bilangan bertipe int adalah ...",
+        "opsi": ["3.5", "3", "4"],
+        "kunci": 1,
+        "penjelasan": "Pembagian dua int membuang bagian desimal, sehingga hasilnya 3."
+      },
+      {
+        "soal": "Setelah int x = 5; int y = x++; berapa nilai y?",
+        "opsi": ["5", "6", "7"],
+        "kunci": 0,
+        "penjelasan": "Postfix x++ memakai nilai lama (5) untuk y, baru setelah itu x bertambah menjadi 6."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "c2-01",
+      "level": 0,
+      "judul": "Umur di kartu",
+      "tugas": "Cetak bilangan 16 pada satu baris.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi 16.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    umur = 16;\n    printf(\"%d\\n\", umur);\n    return 0;\n}",
+      "kasus": [["", "16"]],
+      "barisSalah": [4],
+      "konsep": "variabel_belum_dibuat",
+      "petunjuk": [
+        "Compiler menyebut variabel umur belum dikenali. Apa yang belum ditulis sebelum variabel dipakai?",
+        "Di C, setiap variabel perlu dideklarasikan beserta tipenya.",
+        "Karena nilainya bilangan bulat, tulis tipe int di depan nama variabel saat pertama dibuat.",
+        "Contoh serupa: int nilai = 10; mendeklarasikan sekaligus mengisi nilai."
+      ]
+    },
+    {
+      "id": "c2-02",
+      "level": 1,
+      "judul": "Nilai dan rata-rata",
+      "tugas": "Cetak baris Nilai: 85 lalu Rata: 85.50.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Dua baris: Nilai: 85 dan Rata: 85.50.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int nilai = 85;\n    float rata = 85.5;\n    printf(\"Nilai: %d\\n\", nilai);\n    printf(\"Rata: %d\\n\", rata);\n    return 0;\n}",
+      "kasus": [["", "Nilai: 85\nRata: 85.50"]],
+      "barisSalah": [7],
+      "konsep": "printf_format",
+      "petunjuk": [
+        "Baris kedua mencetak angka yang salah. Perhatikan tipe variabel rata dan kode format yang dipakai.",
+        "Variabel float tidak cocok dicetak dengan kode format bilangan bulat.",
+        "Untuk float pakai kode format f, dan tambahkan .2 agar ada dua angka di belakang koma.",
+        "Contoh serupa: printf(\"%.2f\\n\", rata);"
+      ]
+    },
+    {
+      "id": "c2-03",
+      "level": 2,
+      "judul": "Setengah dari tujuh",
+      "tugas": "Cetak hasil 7 dibagi 2 dengan dua angka desimal, yaitu 3.50.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi 3.50.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int a = 7;\n    int b = 2;\n    float hasil = a / b;\n    printf(\"%.2f\\n\", hasil);\n    return 0;\n}",
+      "kasus": [["", "3.50"]],
+      "barisSalah": [6],
+      "konsep": "pembagian_bulat",
+      "petunjuk": [
+        "Keluaranmu 3.00, padahal seharusnya 3.50. Di bagian mana angka 0.5 hilang?",
+        "Pembagian dua variabel int dihitung sebagai pembagian bulat sebelum disimpan ke float.",
+        "Ubah salah satu operand menjadi float agar pembagian berlangsung desimal.",
+        "Contoh serupa: (float) a / b atau a / 2.0."
+      ]
+    },
+    {
+      "id": "c2-04",
+      "level": 2,
+      "judul": "Dua kali jumlah",
+      "tugas": "Dengan a = 3 dan b = 4, cetak hasil dari (a + b) dikali 2, yaitu 14.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi 14.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int a = 3;\n    int b = 4;\n    int hasil = a + b * 2;\n    printf(\"%d\\n\", hasil);\n    return 0;\n}",
+      "kasus": [["", "14"]],
+      "barisSalah": [6],
+      "konsep": "urutan_operator",
+      "petunjuk": [
+        "Hasilmu 11, bukan 14. Operasi mana yang dihitung lebih dulu?",
+        "Perkalian dijalankan sebelum penjumlahan.",
+        "Tambahkan tanda kurung di sekitar penjumlahan agar dihitung lebih dulu.",
+        "Contoh serupa: (a + b) * 2."
+      ]
+    },
+    {
+      "id": "c2-05",
+      "level": 2,
+      "judul": "Naik satu dulu",
+      "tugas": "Mulai dari x = 5, tambah x satu, lalu simpan nilai barunya ke y dan cetak y.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi 6.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int y = x++;\n    printf(\"%d\\n\", y);\n    return 0;\n}",
+      "kasus": [["", "6"]],
+      "barisSalah": [5],
+      "konsep": "operator_inc",
+      "petunjuk": [
+        "y bernilai 5, padahal kamu ingin nilai x setelah ditambah satu.",
+        "Postfix x++ memakai nilai lama dulu, baru menambah. Prefix ++x menambah dulu.",
+        "Pindahkan tanda ++ ke depan x saat menyimpan ke y.",
+        "Contoh serupa: int y = ++x;"
+      ]
+    },
+    {
+      "id": "c2-06",
+      "level": 1,
+      "judul": "Saldo bertambah",
+      "tugas": "Saldo awal 100000. Tambahkan 25000 lalu cetak saldo akhir, yaitu 125000.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi 125000.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int saldo = 100000;\n    saldo =+ 25000;\n    printf(\"%d\\n\", saldo);\n    return 0;\n}",
+      "kasus": [["", "125000"]],
+      "barisSalah": [5],
+      "konsep": "penugasan_majemuk",
+      "petunjuk": [
+        "Saldo akhirmu 25000, bukan 125000. Apa arti tanda =+ yang kamu tulis?",
+        "Urutan tanda sama dengan dan plus berpengaruh. =+ berarti memberi nilai positif.",
+        "Operator penugasan majemuk menuliskan tanda plus lebih dulu, baru sama dengan.",
+        "Contoh serupa: saldo += 25000;"
+      ]
+    }
+  ]
+}

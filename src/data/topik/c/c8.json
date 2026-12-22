@@ -1,0 +1,122 @@
+{
+  "id": "c8",
+  "bahasa": "c",
+  "kelas": "X",
+  "urutan": 8,
+  "judul": "Fungsi",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B.5, hlm. 73-78",
+  "materi": {
+    "tujuan": [
+      "Membuat fungsi dengan nama, parameter, dan tipe nilai kembali.",
+      "Memanggil fungsi dari main dan memahami variabel lokal."
+    ],
+    "penjelasan": [
+      "Fungsi adalah kumpulan pernyataan dengan tujuan tertentu yang bisa dipakai berulang kali.",
+      "Prototipe fungsi menyebutkan nama, tipe parameter, dan tipe nilai yang dikembalikan. Fungsi yang ditulis setelah main perlu prototipe di atas main.",
+      "Kata kunci return mengakhiri fungsi dan mengirim nilai kembali ke pemanggil.",
+      "Variabel yang dibuat di dalam fungsi bersifat lokal. Variabel itu hanya dapat diakses di dalam fungsi tersebut.",
+      "Fungsi bertipe void tidak mengembalikan nilai, jadi dipanggil sebagai pernyataan biasa."
+    ],
+    "contoh": [
+      {
+        "judul": "Fungsi luas persegi panjang",
+        "kode": "#include <stdio.h>\n\nint luas(int panjang, int lebar) {\n    return panjang * lebar;\n}\n\nint main() {\n    printf(\"%d\\n\", luas(6, 4));\n    return 0;\n}",
+        "catatan": "Fungsi luas menerima dua parameter dan mengembalikan hasil perkaliannya."
+      },
+      {
+        "judul": "Fungsi void",
+        "kode": "#include <stdio.h>\n\nvoid sapa(void) {\n    printf(\"Halo dari fungsi\\n\");\n}\n\nint main() {\n    sapa();\n    return 0;\n}",
+        "catatan": "Fungsi void dipanggil tanpa menyimpan nilai kembalian."
+      }
+    ],
+    "salahUmum": ["prototipe_fungsi", "tipe_return", "parameter_fungsi", "void_fungsi"],
+    "cekPaham": [
+      {
+        "soal": "Apa fungsi kata kunci return di dalam fungsi?",
+        "opsi": ["Menghentikan program selamanya", "Mengakhiri fungsi dan mengirim nilai ke pemanggil", "Mencetak nilai ke layar"],
+        "kunci": 1,
+        "penjelasan": "return mengakhiri eksekusi fungsi dan memberikan nilai kembali kepada pemanggil."
+      },
+      {
+        "soal": "Bolehkah fungsi bertipe void dipakai dalam ekspresi seperti int x = tampil();?",
+        "opsi": ["Boleh", "Tidak, karena void tidak memiliki nilai kembali"],
+        "kunci": 1,
+        "penjelasan": "Fungsi void tidak mengembalikan nilai, sehingga tidak bisa disimpan ke variabel."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "c8-01",
+      "level": 1,
+      "judul": "Luas lingkaran",
+      "tugas": "Buat fungsi luasLingkaran(r) yang mengembalikan 3.14 * r * r. Baca radius r, panggil fungsi itu, lalu cetak luasnya dengan dua angka desimal.",
+      "formatMasukan": "Satu bilangan riil radius.",
+      "formatKeluaran": "Satu bilangan riil luas dengan dua angka desimal.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    float r;\n    scanf(\"%f\", &r);\n    printf(\"%.2f\\n\", luasLingkaran(r));\n    return 0;\n}\n\nfloat luasLingkaran(float r) {\n    return 3.14 * r * r;\n}",
+      "kasus": [["2", "12.56"], ["3", "28.26"]],
+      "barisSalah": [7],
+      "konsep": "prototipe_fungsi",
+      "petunjuk": [
+        "Compiler menyebut fungsi luasLingkaran belum dikenali saat dipanggil di main. Di mana fungsi itu ditulis?",
+        "Fungsi ditulis setelah main, jadi compiler belum tahu bentuknya saat membaca main.",
+        "Tambahkan prototipe fungsi di atas main atau pindahkan fungsi ke atas main.",
+        "Contoh serupa: float luasLingkaran(float r); ditulis sebelum main."
+      ]
+    },
+    {
+      "id": "c8-02",
+      "level": 1,
+      "judul": "Setengah dengan desimal",
+      "tugas": "Buat fungsi setengah(x) yang mengembalikan x dibagi 2 sebagai bilangan riil. Baca bilangan bulat n, lalu cetak setengah(n) dengan dua angka desimal.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Satu bilangan riil dengan dua angka desimal.",
+      "kode": "#include <stdio.h>\n\nfloat setengah(int x) {\n    return x / 2;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%.2f\\n\", setengah(n));\n    return 0;\n}",
+      "kasus": [["7", "3.50"], ["8", "4.00"]],
+      "barisSalah": [4],
+      "konsep": "tipe_return",
+      "petunjuk": [
+        "Untuk n = 7, keluaranmu 3.00, padahal seharusnya 3.50. Di mana bagian desimalnya hilang?",
+        "x bertipe int, jadi x / 2 dihitung sebagai pembagian bulat sebelum dikembalikan sebagai float.",
+        "Bagi dengan 2.0 atau ubah x menjadi float sebelum dibagi.",
+        "Contoh serupa: return x / 2.0;"
+      ]
+    },
+    {
+      "id": "c8-03",
+      "level": 2,
+      "judul": "Selisih dua bilangan",
+      "tugas": "Buat fungsi kurang(a, b) yang mengembalikan a - b. Baca dua bilangan bulat a dan b, panggil fungsi itu, lalu cetak hasilnya.",
+      "formatMasukan": "Dua bilangan bulat a dan b, dipisahkan spasi.",
+      "formatKeluaran": "Satu bilangan bulat hasil a - b.",
+      "kode": "#include <stdio.h>\n\nint kurang(int a, int b) {\n    return a - b;\n}\n\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", kurang(b, a));\n    return 0;\n}",
+      "kasus": [["10 3", "7"], ["5 9", "-4"]],
+      "barisSalah": [11],
+      "konsep": "parameter_fungsi",
+      "petunjuk": [
+        "Untuk masukan 10 dan 3, keluaranmu -7. Seharusnya 10 - 3 = 7.",
+        "Perhatikan urutan nilai yang dikirim saat memanggil fungsi kurang.",
+        "Parameter pertama fungsi adalah a dan kedua b. Kirim a lebih dulu, lalu b.",
+        "Contoh serupa: kurang(a, b)."
+      ]
+    },
+    {
+      "id": "c8-04",
+      "level": 2,
+      "judul": "Fungsi tampil",
+      "tugas": "Buat fungsi tampil(n) bertipe void yang mencetak Nilai: n. Baca n lalu panggil tampil(n).",
+      "formatMasukan": "Satu bilangan bulat n.",
+      "formatKeluaran": "Satu baris berisi Nilai: n.",
+      "kode": "#include <stdio.h>\n\nvoid tampil(int n) {\n    printf(\"Nilai: %d\\n\", n);\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int hasil = tampil(n);\n    return 0;\n}",
+      "kasus": [["5", "Nilai: 5"], ["12", "Nilai: 12"]],
+      "barisSalah": [10],
+      "konsep": "void_fungsi",
+      "petunjuk": [
+        "Compiler menolak baris yang menyimpan hasil pemanggilan tampil. Apa tipe fungsi tampil?",
+        "Fungsi bertipe void tidak mengembalikan nilai apa pun.",
+        "Panggil tampil sebagai pernyataan biasa tanpa menyimpannya ke variabel.",
+        "Contoh serupa: tampil(n); lalu return 0;"
+      ]
+    }
+  ]
+}

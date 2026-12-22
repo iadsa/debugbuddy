@@ -1,6 +1,6 @@
 # DebugBuddy
 
-DebugBuddy adalah aplikasi web tutor debugging untuk siswa kelas X SMA/SMK. Siswa menulis atau menempel kode Python (dan latihan C++ terbatas), menjalankannya, lalu mendapat petunjuk bertingkat yang mengarahkan mereka menemukan kesalahan sendiri. Keputusan pedagogis diambil oleh kode JavaScript yang bisa diuji: klasifikasi error, tangga petunjuk, adaptasi level, dan penolakan permintaan jawaban jadi. Gemini hanya dipakai untuk menyusun kalimat penjelasan melalui Google Apps Script.
+DebugBuddy adalah aplikasi web tutor debugging untuk siswa kelas X SMA/SMK. Siswa menulis atau menempel kode C (bahasa utama sesuai Bab 2 buku Informatika Kelas X Edisi Revisi 2023) dan Python (pendamping), menjalankannya, lalu mendapat petunjuk bertingkat yang mengarahkan mereka menemukan kesalahan sendiri. Keputusan pedagogis diambil oleh kode JavaScript yang bisa diuji: klasifikasi error, tangga petunjuk, adaptasi level, dan penolakan permintaan jawaban jadi. Gemini hanya dipakai untuk menyusun kalimat penjelasan melalui Google Apps Script.
 
 Proyek ini adalah Proyek 2 (Intelligent Learning Assistant) untuk UAS mata kuliah *Artificial Intelligence dalam Teknologi Pendidikan*.
 
@@ -19,12 +19,12 @@ Rancangan v2 mengubah arah produk: C menjadi bahasa utama (sesuai Bab 2 buku Inf
 | Fase | Isi | Status |
 | --- | --- | --- |
 | 0 | Ikon browser, warna kuning, teks hero dari data bahasa | Selesai |
-| 1 | Kurikulum, materi, 72 soal, runner C, gerbang kualitas | Belum |
+| 1 | Kurikulum, materi, 72 soal, runner C, gerbang kualitas | Selesai |
 | 2 | Login Google, peran siswa/guru/dev, kemajuan Sheets, CSV rapi | Belum |
 | 3 | Latihan interaktif, penanda baris error, opsional telusur kode | Belum |
 | 4 | BGM dan SFX, hero carousel bahasa | Belum |
 
-Bagian di bawah ini masih mendokumentasikan kode saat ini (10 soal, termasuk 4 soal C++) dan akan diperbarui tiap fase selesai. Hal yang perlu dilakukan manual di luar kode: jadikan repo GitHub private, pindahkan `docs/panduan-guru.md` ke Google Docs privat, dan pastikan `apps-script/Code.gs` tidak memuat kunci API.
+Fase 0 dan 1 sudah selesai di kode (72 soal: C 39, Python 33; materi per topik; alur kelas, bahasa, topik, materi, latihan; `runC` di Wandbox; `tests/soal.test.js`). Seluruh 72 soal tetap wajib ditinjau guru sebelum dipakai di kelas. Hal yang perlu dilakukan manual di luar kode: jadikan repo GitHub private, pindahkan `docs/panduan-guru.md` ke Google Docs privat, dan pastikan `apps-script/Code.gs` tidak memuat kunci API.
 
 ## Daftar isi
 
@@ -54,8 +54,8 @@ Bagian di bawah ini masih mendokumentasikan kode saat ini (10 soal, termasuk 4 s
 | Jenis | Aplikasi web satu halaman, React 18 + Vite 6 + Tailwind CSS v4, tanpa login |
 | Sasaran | Siswa kelas X SMA/SMK (Fase E), mata pelajaran Informatika |
 | Pengguna kedua | Guru Informatika (dashboard pemantauan sederhana) |
-| Topik | Python dasar: `input`/`print`, variabel, `if-elif-else`, `for`, `while`, `range`, list sederhana; ditambah latihan C++ dasar (`iostream`, `cin`, `cout`, `if`, `for`, `while`) |
-| Eksekusi kode | Python: Pyodide 0.26.4 (WebAssembly) di Web Worker browser. C++: API publik Wandbox (`gcc-head`, opsi `warning,c++17`) |
+| Topik | C (utama, Bab 2 buku): struktur program & `printf`, variabel & tipe data, `scanf`, operator, `if-else`, `switch-case`, perulangan, fungsi. Python (pendamping): `print` & error dasar, variabel & `input`, percabangan, `for`, `while`, fungsi, list sederhana |
+| Eksekusi kode | Python: Pyodide 0.26.4 (WebAssembly) di Web Worker browser. C: API publik Wandbox (`gcc-head-c`) |
 | Komponen AI | Gemini API (tier gratis) melalui Google Apps Script Web App |
 | Penyimpanan | Google Sheets melalui Apps Script, ditambah salinan log di `localStorage` browser |
 | Hosting | Netlify (`npm run build`, folder publikasi `dist`) |
@@ -85,7 +85,7 @@ Bagian di bawah ini masih mendokumentasikan kode saat ini (10 soal, termasuk 4 s
 
 Catatan: kode saat ini masih memakai `profil_id` simulasi P1–P6 dan `session_id` acak untuk log, belum ada login.
 
-**Cakupan yang benar-benar ada di kode.** Latihan Python dan C++ dengan 10 soal total, kuis diagnostik 5 soal lokal, dashboard guru dari `localStorage` browser, log ke `localStorage` dan opsional ke Google Sheets, petunjuk AI dengan fallback lokal, tanya-jawab AI dengan penolakan jawaban jadi, serta pemilih soal dan profil buatan sendiri. Detail yang belum ada ada di [bagian 2](#2-status-fitur) dan [bagian 13](#13-batasan-risiko-dan-privasi).
+**Cakupan yang benar-benar ada di kode.** Kurikulum kelas X (kelas XI dan XII tampil *Segera hadir*), 15 topik dengan halaman materi dan 2 soal cek paham per topik, 72 soal latihan (C 39, Python 33; level 0–3), kemajuan latihan sementara di `localStorage`, kuis diagnostik 5 soal lokal, dashboard guru dari `localStorage` browser, log ke `localStorage` dan opsional ke Google Sheets, petunjuk AI dengan fallback lokal, serta tanya-jawab AI dengan penolakan jawaban jadi. Detail yang belum ada (terutama login Google, peran, dan CSV rapi di fase 2) ada di [bagian 2](#2-status-fitur) dan [bagian 13](#13-batasan-risiko-dan-privasi).
 
 ---
 
@@ -95,7 +95,7 @@ Tabel ini membandingkan fitur PRD dengan implementasi aktual di repo.
 
 | ID | Fitur | Status | Lokasi dan catatan |
 | --- | --- | --- | --- |
-| F1 | Editor dan runner kode | Ada | `src/App.jsx`, `src/components/CodeEditor.jsx`, `src/components/CodeRunner.jsx`, `public/py-worker.js`; Python di browser, C++ lewat Wandbox |
+| F1 | Editor dan runner kode | Ada | `src/App.jsx`, `src/components/CodeEditor.jsx`, `src/components/CodeRunner.jsx`, `public/py-worker.js`; Python di browser, C lewat Wandbox (`gcc-head-c`) |
 | F2 | Klasifikasi error | Ada | `src/logic/classifyError.js` |
 | F3 | Tutor petunjuk bertingkat | Ada | Tombol **Minta petunjuk** memanggil action `hint`; bila gagal atau kosong memakai `soal.petunjuk[level-1]` |
 | F4 | Penegak aturan petunjuk | Ada | `nextHint`, `mintaJawaban`, `bocor` di `src/logic/hintLadder.js`; `rencanaTanya`, `balasanTutor` di `src/logic/tanya.js` |
@@ -109,10 +109,10 @@ Tabel ini membandingkan fitur PRD dengan implementasi aktual di repo.
 | F12 | Mode uji profil simulasi | Sebagian | Dropdown **Profil uji** P1–P6 mereset state adaptasi dan membuka soal pertama; belum memuat skenario otomatis S1–S8 |
 | - | Panduan awal siswa | Ada | `Panduan.jsx` di tab Latihan; `BukuPanduan.jsx` berupa dialog dari halaman pembuka |
 | - | Halaman pembuka | Ada | `Hero.jsx`: tombol mulai, buku panduan, masuk sebagai guru, contoh kode dan petunjuk |
-| - | Latihan C++ | Ada | 4 soal `C1`–`C4` di `src/data/soal.json`; di luar cakupan PRD dan butuh internet |
-| - | Pemilih kustom | Ada | `src/components/Pilih.jsx` untuk **Profil uji** (popover) dan **Soal** (inline, mendorong konten ke bawah agar editor tidak tertutup) |
+| - | Alur belajar & materi | Ada | `src/components/Belajar.jsx`, `src/components/Materi.jsx`, `src/data/kurikulum.json`, `src/data/topik/{c,python}/*.json` (72 soal: C 39, Python 33; kemajuan sementara di `localStorage`) |
+| - | Pemilih kustom | Ada | `src/components/Pilih.jsx` untuk **Profil uji** (popover) |
 
-Catatan penting: `src/data/prompts/tutor.txt` adalah salinan acuan prompt sistem. File itu **tidak dibaca saat runtime**; prompt yang benar-benar dikirim ke Gemini berada di `apps-script/Code.gs` (`SISTEM.python` dan `SISTEM.cpp`). Bila mengubah aturan prompt, ubah `Code.gs` lalu deploy ulang Web App.
+Catatan penting: `src/data/prompts/tutor.txt` adalah salinan acuan prompt sistem. File itu **tidak dibaca saat runtime**; prompt yang benar-benar dikirim ke Gemini berada di `apps-script/Code.gs` (`SISTEM.python` dan `SISTEM.c`). Bila mengubah aturan prompt, ubah `Code.gs` lalu deploy ulang Web App.
 
 ---
 
@@ -124,9 +124,9 @@ Catatan penting: `src/data/prompts/tutor.txt` adalah salinan acuan prompt sistem
 │  React (Vite, JSX)  src/App.jsx                                              │
 │   ├─ Header ── Pilih profil, tema, suara                                     │
 │   ├─ Hero ──── halaman pembuka + dialog BukuPanduan                          │
-│   ├─ tab Latihan ── Panduan, Pilih soal, CodeEditor, output, TutorChat       │
+│   ├─ tab Latihan ── Panduan, Belajar (kelas/bahasa/topik), Materi, CodeEditor, TutorChat │
 │   │     ├─ Python → Web Worker (public/py-worker.js) → Pyodide (CDN)         │
-│   │     └─ C++    → POST https://wandbox.org/api/compile.json                │
+│   │     └─ C      → POST https://wandbox.org/api/compile.json (gcc-head-c) │
 │   ├─ tab Kuis ───── Quiz.jsx                                                 │
 │   ├─ tab Guru ───── TeacherDashboard.jsx ← localStorage['db-log']            │
 │   └─ logika pasti ─ src/logic/{classifyError,hintLadder,adaptRules,tanya}    │
@@ -161,7 +161,7 @@ Poin teknis penting:
 
 - Kunci Gemini hanya ada di Script Properties Apps Script (`GEMINI_KEY`, `SHEET_ID`, `GEMINI_MODEL`), tidak di front-end atau repo.
 - Front-end tetap berfungsi tanpa backend. Bila `VITE_GAS_URL` kosong atau Apps Script gagal, `call()` mengembalikan `null`; petunjuk memakai teks lokal, tanya-jawab AI menampilkan pesan gagal, dan log hanya tersimpan di `localStorage`.
-- Kode Python dieksekusi di browser lewat Pyodide. Kode C++ dikirim ke Wandbox karena tidak ada compiler C++ ringan di browser; ini pengecualian aturan PRD dan butuh internet.
+- Kode Python dieksekusi di browser lewat Pyodide. Kode C dikirim ke Wandbox karena tidak ada compiler C ringan di browser; ini butuh internet.
 - Kode siswa dan pertanyaan bebas siswa ikut dikirim ke Gemini saat meminta petunjuk atau bertanya. Jangan memasukkan nama atau data pribadi ke kode, pertanyaan, atau variabel apa pun. Sistem hanya menyediakan `profil_id` simulasi, tetapi isi teks bebas tetap bisa memuat data pribadi bila pengguna menulisnya.
 
 ---
@@ -195,7 +195,9 @@ debugbuddy/
 │  ├─ audio.js                    efek suara Web Audio API (benar, salah, petunjuk, klik)
 │  ├─ styles.css                  Tailwind v4 + token warna + komponen + animasi
 │  ├─ components/
-│  │  ├─ CodeRunner.jsx           useRunner() (Python worker) + runCpp() (Wandbox)
+│  │  ├─ CodeRunner.jsx           useRunner() (Python worker) + runC() (Wandbox gcc-head-c)
+│  │  ├─ Belajar.jsx              alur pilih kelas, bahasa, topik, dan daftar soal
+│  │  ├─ Materi.jsx               halaman materi per topik, contoh kode, dan cek paham
 │  │  ├─ CodeEditor.jsx           textarea + overlay highlight Dracula
 │  │  ├─ Pilih.jsx                dropdown kustom mode inline dan popover
 │  │  ├─ TutorChat.jsx            panel chat Adsa, tombol Minta petunjuk, input pertanyaan
@@ -208,20 +210,27 @@ debugbuddy/
 │  │  ├─ Gita.jsx                 tokoh Gita (SVG, 4 ekspresi) untuk hero, panduan, kuis, materi
 │  │  └─ Ikon.jsx                 ikon SVG inline tema, suara, dan beberapa ikon lama
 │  ├─ logic/
-│  │  ├─ classifyError.js         klasifikasi error Python dan C++
+│  │  ├─ classifyError.js         klasifikasi error Python dan C (gcc)
 │  │  ├─ hintLadder.js            nextHint, mintaJawaban, bocor
 │  │  ├─ tanya.js                 rencanaTanya, balasanTutor, BATAS_TANYA, rapikanTanya
-│  │  ├─ highlight.js             tokenizer pewarnaan sintaks Python/C++
+│  │  ├─ highlight.js             tokenizer pewarnaan sintaks Python/C
+│  │  ├─ kemajuan.js              baca/simpan kemajuan soal sementara di localStorage
 │  │  └─ adaptRules.js            awal, salah (A3), benar (A4), remedial (A5)
 │  └─ data/
-│     ├─ soal.json                10 soal latihan (6 Python S*, 4 C++ C*)
+│     ├─ kurikulum.json           daftar kelas (X aktif; XI/XII segera hadir) dan bahasa
+│     ├─ topik.js                 loader otomatis seluruh topik via import.meta.glob
+│     ├─ topik/{c,python}/*.json  15 topik, materi, cek paham, dan 72 soal (C 39, Python 33)
 │     ├─ kuis.json                5 soal kuis diagnostik
 │     ├─ misconceptions.json      kartu materi per kunci miskonsepsi
 │     └─ prompts/tutor.txt        salinan prompt sistem (acuan, tidak dibaca runtime)
+├─ tools/
+│  └─ solusi/                     72 solusi referensi (.c dan .py), khusus uji, tidak ikut bundle
 └─ tests/
-   ├─ logic.test.js               tes klasifikasi, data soal, A1–A6
+   ├─ logic.test.js               tes klasifikasi Python/C, kemajuan, A1–A6
+   ├─ soal.test.js                gerbang kualitas 72 soal (gagal awal, solusi lolos, bocor())
+   ├─ bahasa.test.js              tes penggabungan daftar bahasa
    ├─ tanya.test.js               tes rencana tanya dan balasan tutor
-   └─ highlight.test.js           tes tokenizer Python dan C++
+   └─ highlight.test.js           tes tokenizer Python dan C
 ```
 
 Folder `.agents/` dan `.opencode/` berisi skill dan perintah kerja agen, bukan bagian dari aplikasi yang dikirim ke browser. Folder `dist/` dan `node_modules/` tidak di-commit.
@@ -248,7 +257,7 @@ Variabel lingkungan:
 Kebutuhan koneksi dan layanan luar:
 
 - **Pyodide** dimuat dari CDN jsDelivr (`https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js`) oleh `public/py-worker.js` saat halaman dibuka. Tanpa internet, status runner Python menjadi `gagal` dan tombol **Jalankan** untuk soal Python tidak aktif.
-- **Wandbox** dibutuhkan untuk soal C++. Tanpa internet atau saat layanan sibuk, soal C++ menampilkan pesan gagal kompilasi.
+- **Wandbox** dibutuhkan untuk soal C. Tanpa internet atau saat layanan sibuk, soal C menampilkan pesan gagal kompilasi.
 - **Apps Script** opsional untuk menjalankan aplikasi. Tanpa `VITE_GAS_URL`, aplikasi memakai petunjuk lokal dan tidak memanggil Gemini.
 - Browser modern diperlukan untuk `crypto.randomUUID()`, `AbortSignal.timeout()`, `dialog.showModal()`, Web Worker, dan Web Audio API. Target PRD: Chrome dan Edge versi terbaru di laptop, ditambah tampilan responsif untuk ponsel.
 
@@ -258,10 +267,10 @@ Perilaku saat layanan gagal:
 | --- | --- |
 | `VITE_GAS_URL` kosong | `call()` langsung mengembalikan `null`; petunjuk memakai `soal.petunjuk`; pertanyaan AI dibalas pesan gagal; log tetap ke `localStorage` |
 | Apps Script error/timeout | Sama seperti di atas untuk petunjuk; pertanyaan AI dibalas pesan gagal dari `balasanTutor`; log lokal tetap tersimpan; tidak ada retry otomatis |
-| Pyodide gagal dimuat | Label status "Python gagal dimuat, muat ulang halaman."; tombol Jalankan soal Python nonaktif; soal C++ tetap bisa dicoba |
-| Wandbox gagal setelah 3 percobaan | Output menampilkan "Gagal menghubungi server kompilasi C++ (butuh internet)." |
+| Pyodide gagal dimuat | Label status "Python gagal dimuat, muat ulang halaman."; tombol Jalankan soal Python nonaktif; soal C tetap bisa dicoba |
+| Wandbox gagal setelah 3 percobaan | Output menampilkan "Gagal menghubungi server kompilasi C (butuh internet)." |
 | Kode Python melewati 5 detik | Worker dihentikan dan dibuat ulang; hasil `timeout: true` diklasifikasikan `InfiniteLoop` |
-| Kode C++ melewati 12 detik | Permintaan dibatalkan; hasil `timeout: true` diklasifikasikan `InfiniteLoop` |
+| Kode C melewati 12 detik | Permintaan dibatalkan; hasil `timeout: true` diklasifikasikan `InfiniteLoop` |
 
 ---
 

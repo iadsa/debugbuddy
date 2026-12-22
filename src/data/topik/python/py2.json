@@ -1,0 +1,159 @@
+{
+  "id": "py2",
+  "bahasa": "python",
+  "kelas": "X",
+  "urutan": 2,
+  "judul": "Variabel, tipe data, input, dan ekspresi",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B.2 (padanan C), hlm. 47-51",
+  "materi": {
+    "tujuan": [
+      "Menyimpan nilai ke variabel dan mengubah masukan teks menjadi bilangan.",
+      "Menghitung ekspresi dengan tipe data dan urutan operator yang tepat."
+    ],
+    "penjelasan": [
+      "Variabel dibuat saat pertama diberi nilai. Namanya harus ditulis persis sama saat dipakai lagi.",
+      "Perintah input() selalu menghasilkan teks. Ubah dengan int() untuk bilangan bulat atau float() untuk bilangan desimal.",
+      "Tanda / menghasilkan bilangan desimal, sedangkan // membuang bagian desimal.",
+      "Perkalian dan pembagian dihitung lebih dulu daripada penjumlahan. Tanda kurung mengubah urutan itu."
+    ],
+    "contoh": [
+      {
+        "judul": "Menjumlahkan dua bilangan",
+        "kode": "a = int(input())\nb = int(input())\nprint(a + b)",
+        "masukan": "12\n8",
+        "catatan": "Tanpa int(), input() menghasilkan teks dan penjumlahan akan menggabungkan teks."
+      },
+      {
+        "judul": "Rata-rata dua bilangan",
+        "kode": "a = float(input())\nb = float(input())\nprint((a + b) / 2)",
+        "masukan": "7\n9",
+        "catatan": "Tanda kurung memastikan penjumlahan dilakukan sebelum dibagi 2."
+      }
+    ],
+    "salahUmum": ["variabel_belum_dibuat", "input_teks", "input_float", "pembagian_bulat", "urutan_operator"],
+    "cekPaham": [
+      {
+        "soal": "Apa tipe hasil dari input() sebelum diubah?",
+        "opsi": ["int", "str", "float"],
+        "kunci": 1,
+        "penjelasan": "input() selalu mengembalikan teks bertipe str."
+      },
+      {
+        "soal": "Berapa hasil 2 + 3 * 4 di Python?",
+        "opsi": ["20", "14", "24"],
+        "kunci": 1,
+        "penjelasan": "Perkalian dihitung lebih dulu (3 * 4 = 12), lalu ditambah 2 menjadi 14."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "py2-01",
+      "level": 1,
+      "judul": "Nama panggilan",
+      "tugas": "Simpan teks Rina ke variabel nama, lalu cetak isi variabel itu.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Satu baris berisi Rina.",
+      "kode": "nama = \"Rina\"\nprint(namaa)",
+      "kasus": [["", "Rina"]],
+      "barisSalah": [2],
+      "konsep": "variabel_belum_dibuat",
+      "petunjuk": [
+        "Python memberi NameError. Nama variabel apa yang tidak dikenal?",
+        "Bandingkan nama yang dibuat di baris pertama dengan nama yang dipakai di baris kedua.",
+        "Ejaan nama variabel harus sama persis, tanpa huruf tambahan di akhir.",
+        "Contoh serupa: nama = \"Rina\" lalu print(nama)."
+      ]
+    },
+    {
+      "id": "py2-02",
+      "level": 1,
+      "judul": "Harga dua kali",
+      "tugas": "Baca harga bilangan bulat, lalu cetak dua kali harga itu.",
+      "formatMasukan": "Satu bilangan bulat harga.",
+      "formatKeluaran": "Satu bilangan bulat hasil dua kali harga.",
+      "kode": "harga = input()\nprint(harga * 2)",
+      "kasus": [["500", "1000"], ["12", "24"]],
+      "barisSalah": [1],
+      "konsep": "input_teks",
+      "petunjuk": [
+        "Untuk masukan 500, keluaranmu 500500. Operasi apa yang terjadi pada teks?",
+        "Teks dikali 2 berarti diulang dua kali, bukan dihitung.",
+        "Ubah masukan menjadi bilangan bulat dengan int() sebelum dikalikan.",
+        "Contoh serupa: harga = int(input())."
+      ]
+    },
+    {
+      "id": "py2-03",
+      "level": 1,
+      "judul": "Berat badan",
+      "tugas": "Baca berat badan (boleh bilangan desimal), lalu cetak dua kali berat itu.",
+      "formatMasukan": "Satu bilangan riil berat.",
+      "formatKeluaran": "Satu bilangan riil hasil dua kali berat.",
+      "kode": "berat = int(input())\nprint(berat * 2)",
+      "kasus": [["2.5", "5.0"], ["1.2", "2.4"]],
+      "barisSalah": [1],
+      "konsep": "input_float",
+      "petunjuk": [
+        "Untuk masukan 2.5, Python memberi ValueError. Mengapa int() menolak masukan itu?",
+        "int() hanya menerima tulisan bilangan bulat, bukan bilangan dengan titik desimal.",
+        "Gunakan float() untuk mengubah teks menjadi bilangan desimal.",
+        "Contoh serupa: berat = float(input())."
+      ]
+    },
+    {
+      "id": "py2-04",
+      "level": 1,
+      "judul": "Hasil bagi desimal",
+      "tugas": "Baca dua bilangan bulat a dan b, lalu cetak hasil a dibagi b sebagai bilangan desimal.",
+      "formatMasukan": "Dua baris, masing-masing satu bilangan bulat.",
+      "formatKeluaran": "Satu bilangan desimal hasil pembagian.",
+      "kode": "a = int(input())\nb = int(input())\nprint(a // b)",
+      "kasus": [["5\n2", "2.5"], ["9\n3", "3.0"]],
+      "barisSalah": [3],
+      "konsep": "pembagian_bulat",
+      "petunjuk": [
+        "Untuk 5 dibagi 2, keluaranmu 2, padahal seharusnya 2.5. Bagian desimalnya ke mana?",
+        "Dua garis miring // membuang bagian desimal hasil pembagian.",
+        "Gunakan satu garis miring / untuk pembagian desimal.",
+        "Contoh serupa: print(a / b)."
+      ]
+    },
+    {
+      "id": "py2-05",
+      "level": 2,
+      "judul": "Rata-rata dua nilai",
+      "tugas": "Baca dua bilangan bulat, lalu cetak rata-ratanya.",
+      "formatMasukan": "Dua baris, masing-masing satu bilangan bulat.",
+      "formatKeluaran": "Satu bilangan desimal rata-rata.",
+      "kode": "a = int(input())\nb = int(input())\nprint(a + b / 2)",
+      "kasus": [["80\n90", "85.0"], ["7\n9", "8.0"]],
+      "barisSalah": [3],
+      "konsep": "urutan_operator",
+      "petunjuk": [
+        "Untuk 80 dan 90, keluaranmu 125.0. Angka 90 dibagi 2 lebih dulu, lalu ditambah 80.",
+        "Pembagian dihitung sebelum penjumlahan.",
+        "Beri tanda kurung di sekitar penjumlahan agar dihitung lebih dulu.",
+        "Contoh serupa: print((a + b) / 2)."
+      ]
+    },
+    {
+      "id": "py2-06",
+      "level": 1,
+      "judul": "Umur tahun depan",
+      "tugas": "Baca umur, lalu cetak umur tahun depan.",
+      "formatMasukan": "Satu bilangan bulat umur.",
+      "formatKeluaran": "Satu bilangan bulat umur ditambah satu.",
+      "kode": "umur = input()\nprint(umur + 1)",
+      "kasus": [["15", "16"], ["30", "31"]],
+      "barisSalah": [2],
+      "konsep": "input_teks",
+      "petunjuk": [
+        "Baca pesan errornya. Tipe apa yang sedang dijumlahkan?",
+        "Cetak tipe umur dengan type(umur). Apa hasilnya?",
+        "input() selalu menghasilkan teks, jadi perlu diubah menjadi bilangan bulat.",
+        "Contoh serupa: umur = int(input()) lalu umur bisa ditambah 1."
+      ]
+    }
+  ]
+}

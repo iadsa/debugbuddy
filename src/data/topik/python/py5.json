@@ -1,0 +1,142 @@
+{
+  "id": "py5",
+  "bahasa": "python",
+  "kelas": "X",
+  "urutan": 5,
+  "judul": "Perulangan while",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B.4 (padanan C), hlm. 62-72",
+  "materi": {
+    "tujuan": [
+      "Menulis perulangan while dengan syarat dan pembaruan yang benar.",
+      "Menggunakan akumulator dan break untuk mengendalikan perulangan."
+    ],
+    "penjelasan": [
+      "While mengulang blok selama syaratnya benar. Syarat diperiksa sebelum setiap putaran.",
+      "Nilai yang dipakai pada syarat harus berubah di dalam perulangan agar tidak berulang selamanya.",
+      "Perhatikan arah syarat. While x != 0 berjalan selama x bukan nol dan berhenti saat x nol.",
+      "Variabel penjumlah (akumulator) dimulai dari 0 agar tidak menambah nilai yang tidak ada.",
+      "Kata break menghentikan perulangan lebih awal, sebelum sisa pernyataan dijalankan."
+    ],
+    "contoh": [
+      {
+        "judul": "Hitung mundur",
+        "kode": "n = int(input())\nwhile n > 0:\n    print(n)\n    n = n - 1",
+        "masukan": "4",
+        "catatan": "Baris n = n - 1 membuat n akhirnya mencapai 0 sehingga loop berhenti."
+      },
+      {
+        "judul": "Berhenti saat bertemu nol",
+        "kode": "total = 0\nx = int(input())\nwhile x != 0:\n    total = total + x\n    x = int(input())\nprint(total)",
+        "masukan": "4\n5\n0",
+        "catatan": "Akumulator dimulai dari 0 dan angka 0 tidak ikut dijumlahkan."
+      }
+    ],
+    "salahUmum": ["while_tanpa_pembaruan", "syarat_while", "batas_while", "akumulator", "break_loop"],
+    "cekPaham": [
+      {
+        "soal": "Mengapa while n > 0 perlu mengubah nilai n di dalam badannya?",
+        "opsi": ["Agar syarat akhirnya menjadi salah dan loop berhenti", "Agar print berjalan lebih cepat", "Agar n menjadi teks"],
+        "kunci": 0,
+        "penjelasan": "Tanpa perubahan nilai n, syarat n > 0 selalu benar dan loop berjalan selamanya."
+      },
+      {
+        "soal": "Nilai awal yang tepat untuk akumulator penjumlahan adalah ...",
+        "opsi": ["1", "0", "Nilai elemen pertama"],
+        "kunci": 1,
+        "penjelasan": "Akumulator penjumlahan dimulai dari 0, unsur identitas penjumlahan."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "py5-01",
+      "level": 1,
+      "judul": "Hitung mundur",
+      "tugas": "Baca bilangan bulat n. Cetak n, n-1, ..., 1 masing-masing pada baris sendiri memakai while.",
+      "formatMasukan": "Satu bilangan bulat n positif.",
+      "formatKeluaran": "Baris berisi n sampai 1.",
+      "kode": "n = int(input())\nwhile n > 1:\n    print(n)\n    n = n - 1",
+      "kasus": [["3", "3\n2\n1"], ["1", "1"]],
+      "barisSalah": [2],
+      "konsep": "batas_while",
+      "petunjuk": [
+        "Untuk n = 3, keluaranmu 3 dan 2 saja. Angka 1 tidak tercetak. Mengapa?",
+        "Syarat while berhenti saat n bernilai 1, padahal 1 masih harus diproses.",
+        "Ubah syarat menjadi n >= 1 atau n > 0 agar 1 ikut tercetak.",
+        "Contoh serupa: while n >= 1:"
+      ]
+    },
+    {
+      "id": "py5-02",
+      "level": 2,
+      "judul": "Tiga dua satu",
+      "tugas": "Cetak 3, 2, 1 masing-masing pada baris sendiri.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Baris berisi 3, 2, 1.",
+      "kode": "n = 3\nwhile n > 0:\n    print(n)",
+      "kasus": [["", "3\n2\n1"]],
+      "barisSalah": [3],
+      "konsep": "while_tanpa_pembaruan",
+      "petunjuk": [
+        "Program tidak berhenti dan waktu eksekusinya habis. Kapan syarat n > 0 menjadi salah?",
+        "Telusuri nilai n pada putaran pertama, kedua, dan ketiga. Apakah n berubah?",
+        "Nilai n harus dikurangi di dalam perulangan.",
+        "Contoh serupa: n = n - 1 di dalam while."
+      ]
+    },
+    {
+      "id": "py5-03",
+      "level": 1,
+      "judul": "Proses sampai nol",
+      "tugas": "Baca bilangan bulat berulang kali. Selama bilangan bukan 0, cetak Proses lalu baca bilangan berikutnya. Berhenti saat membaca 0.",
+      "formatMasukan": "Beberapa bilangan bulat, diakhiri 0.",
+      "formatKeluaran": "Kata Proses untuk setiap bilangan sebelum 0.",
+      "kode": "x = int(input())\nwhile x == 0:\n    print(\"Proses\")\n    x = int(input())",
+      "kasus": [["3\n0", "Proses"], ["7\n8\n0", "Proses\nProses"]],
+      "barisSalah": [2],
+      "konsep": "syarat_while",
+      "petunjuk": [
+        "Untuk masukan 3 lalu 0, program tidak mencetak apa pun. Kapan syarat while dianggap benar?",
+        "Syarat x == 0 hanya benar saat x bernilai nol, padahal loop harus berjalan saat x bukan nol.",
+        "Balik syaratnya menjadi x != 0.",
+        "Contoh serupa: while x != 0:"
+      ]
+    },
+    {
+      "id": "py5-04",
+      "level": 2,
+      "judul": "Jumlah sampai nol",
+      "tugas": "Baca beberapa bilangan bulat sampai bertemu 0, lalu cetak jumlah semua bilangan sebelum 0.",
+      "formatMasukan": "Beberapa bilangan bulat, diakhiri 0.",
+      "formatKeluaran": "Satu bilangan bulat berisi jumlahnya.",
+      "kode": "total = 1\nx = int(input())\nwhile x != 0:\n    total = total + x\n    x = int(input())\nprint(total)",
+      "kasus": [["4\n5\n0", "9"], ["2\n3\n5\n0", "10"]],
+      "barisSalah": [1],
+      "konsep": "akumulator",
+      "petunjuk": [
+        "Untuk masukan 4 dan 5, keluaranmu 10, padahal seharusnya 9. Selisih satu berasal dari mana?",
+        "Variabel total sudah berisi 1 sebelum ada bilangan yang dijumlahkan.",
+        "Mulai total dari 0.",
+        "Contoh serupa: total = 0."
+      ]
+    },
+    {
+      "id": "py5-05",
+      "level": 2,
+      "judul": "Berhenti sebelum empat",
+      "tugas": "Cetak angka mulai 1. Sebelum mencetak angka 4, hentikan perulangan. Keluaran yang diharapkan hanya 1, 2, 3.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Baris berisi 1, 2, 3.",
+      "kode": "i = 1\nwhile i <= 5:\n    print(i)\n    i += 1",
+      "kasus": [["", "1\n2\n3"]],
+      "barisSalah": [3],
+      "konsep": "break_loop",
+      "petunjuk": [
+        "Keluaranmu 1 sampai 5, padahal seharusnya berhenti sebelum 4.",
+        "Ada perintah Python yang menghentikan perulangan lebih awal.",
+        "Tambahkan pemeriksaan sebelum mencetak: bila i sama dengan 4, hentikan loop.",
+        "Contoh serupa: if i == 4: break diletakkan sebelum print."
+      ]
+    }
+  ]
+}

@@ -14,7 +14,7 @@ Aturan yang tidak boleh dilanggar (PRD bagian 5):
 Batas teknis:
 
 - Kunci Gemini hanya di Script Properties Apps Script, tidak pernah di front-end atau repo.
-- Kode Python dieksekusi di browser (Pyodide). Kode C dikompilasi lewat API publik Wandbox dengan compiler bahasa C (`runCpp` di `src/components/CodeRunner.jsx` menjadi runner C) karena tidak ada compiler C ringan di browser. Ini butuh internet.
+- Kode Python dieksekusi di browser (Pyodide). Kode C dikompilasi lewat API publik Wandbox dengan compiler bahasa C (`runC` di `src/components/CodeRunner.jsx`) karena tidak ada compiler C ringan di browser. Ini butuh internet.
 - C adalah bahasa utama (sesuai Bab 2 buku Informatika SMA Kelas X Edisi Revisi 2023), Python pendamping. C++ tidak dipakai lagi.
 - Prompt tutor per bahasa ada di `apps-script/Code.gs` (`SISTEM.c` / `SISTEM.python`); front-end mengirim `bahasa` saat minta petunjuk.
 - Login memakai Google Identity Services. Browser mengirim ID token ke action `masuk`, Apps Script memverifikasinya dan mengembalikan `sesi_token` yang disimpan di sessionStorage. Semua action lain wajib membawa `sesi_token`.

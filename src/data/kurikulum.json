@@ -1,0 +1,35 @@
+{
+  "kelas": [
+    {
+      "id": "X",
+      "nama": "Kelas X",
+      "aktif": true,
+      "fase": "E",
+      "bahasa": ["c", "python"]
+    },
+    {
+      "id": "XI",
+      "nama": "Kelas XI",
+      "aktif": false
+    },
+    {
+      "id": "XII",
+      "nama": "Kelas XII",
+      "aktif": false
+    }
+  ],
+  "bahasa": [
+    {
+      "id": "c",
+      "nama": "C",
+      "peran": "utama",
+      "keterangan": "Bahasa utama, sesuai Bab 2 buku Informatika Kelas X."
+    },
+    {
+      "id": "python",
+      "nama": "Python",
+      "peran": "pendamping",
+      "keterangan": "Pendamping, padanan konsep C untuk latihan tambahan."
+    }
+  ]
+}

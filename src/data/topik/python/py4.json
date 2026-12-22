@@ -1,0 +1,140 @@
+{
+  "id": "py4",
+  "bahasa": "python",
+  "kelas": "X",
+  "urutan": 4,
+  "judul": "Perulangan for",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B.4 (padanan C), hlm. 62-72",
+  "materi": {
+    "tujuan": [
+      "Menulis perulangan for dengan range untuk mengulang sejumlah langkah.",
+      "Menentukan batas range dan menempatkan pernyataan di dalam atau di luar loop."
+    ],
+    "penjelasan": [
+      "For mengulang blok untuk setiap nilai dalam urutan yang diberikan range.",
+      "range(a, b) dimulai dari a dan berhenti sebelum b. Agar b ikut, tulis batas atasnya b + 1.",
+      "range(a, b, langkah) melompat sejauh langkah. Misalnya range(2, 9, 2) memberi 2, 4, 6, 8.",
+      "Baris yang menjorok di bawah for adalah badan perulangan. Baris yang tidak menjorok dijalankan sekali setelah loop selesai."
+    ],
+    "contoh": [
+      {
+        "judul": "Mencetak 1 sampai 4",
+        "kode": "for i in range(1, 5):\n    print(i)",
+        "catatan": "Batas atas 5 tidak ikut karena range berhenti sebelum 5."
+      },
+      {
+        "judul": "Menjumlahkan 1 sampai n",
+        "kode": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i\nprint(total)",
+        "masukan": "5",
+        "catatan": "Baris print berada di luar loop karena tidak menjorok."
+      }
+    ],
+    "salahUmum": ["batas_range", "struktur_blok"],
+    "cekPaham": [
+      {
+        "soal": "Angka apa saja yang dihasilkan range(1, 4)?",
+        "opsi": ["1, 2, 3, 4", "1, 2, 3", "0, 1, 2, 3"],
+        "kunci": 1,
+        "penjelasan": "range(1, 4) mulai dari 1 dan berhenti sebelum 4, sehingga menghasilkan 1, 2, 3."
+      },
+      {
+        "soal": "Kapan baris print yang tidak menjorok di bawah for dijalankan?",
+        "opsi": ["Setiap putaran", "Sekali setelah perulangan selesai", "Tidak pernah"],
+        "kunci": 1,
+        "penjelasan": "Baris di luar badan loop dijalankan sekali setelah seluruh putaran selesai."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "py4-01",
+      "level": 1,
+      "judul": "Mencetak satu sampai lima",
+      "tugas": "Cetak angka 1 sampai 5, masing-masing pada baris sendiri.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Baris berisi 1, 2, 3, 4, 5.",
+      "kode": "for i in range(1, 5):\n    print(i)",
+      "kasus": [["", "1\n2\n3\n4\n5"]],
+      "barisSalah": [1],
+      "konsep": "batas_range",
+      "petunjuk": [
+        "Keluaranmu berhenti di 4. Angka terakhir yang diminta adalah 5.",
+        "range berhenti sebelum angka batas atas.",
+        "Naikkan batas atas range satu angka agar 5 ikut diambil.",
+        "Contoh serupa: range(1, 6) menghasilkan 1 sampai 5."
+      ]
+    },
+    {
+      "id": "py4-02",
+      "level": 1,
+      "judul": "Jumlah satu sampai n",
+      "tugas": "Baca bilangan bulat n. Cetak jumlah 1 + 2 + ... + n.",
+      "formatMasukan": "Satu bilangan bulat n positif.",
+      "formatKeluaran": "Satu bilangan bulat berisi jumlahnya.",
+      "kode": "n = int(input())\ntotal = 0\nfor i in range(1, n):\n    total = total + i\nprint(total)",
+      "kasus": [["5", "15"], ["3", "6"], ["1", "1"]],
+      "barisSalah": [3],
+      "konsep": "batas_range",
+      "petunjuk": [
+        "Untuk n = 5, keluaranmu 10, padahal seharusnya 15. Angka mana yang tidak ikut dijumlahkan?",
+        "Cetak i di dalam perulangan. Angka terakhirnya adalah 4, bukan 5.",
+        "range berhenti satu angka sebelum batas atas. Tambahkan 1 pada batas atas.",
+        "Contoh serupa: range(1, n + 1)."
+      ]
+    },
+    {
+      "id": "py4-03",
+      "level": 1,
+      "judul": "Cetak di dalam loop",
+      "tugas": "Cetak angka 1 sampai 3, masing-masing pada baris sendiri.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Baris berisi 1, 2, 3.",
+      "kode": "for i in range(1, 4):\nprint(i)",
+      "kasus": [["", "1\n2\n3"]],
+      "barisSalah": [2],
+      "konsep": "struktur_blok",
+      "petunjuk": [
+        "Python memberi IndentationError. Baris mana yang belum menjorok?",
+        "Badan perulangan for harus menjorok 4 spasi dari baris for.",
+        "Tambahkan 4 spasi di depan perintah print.",
+        "Contoh serupa: baris print di bawah for ditulis dengan indentasi."
+      ]
+    },
+    {
+      "id": "py4-04",
+      "level": 2,
+      "judul": "Selesai sekali saja",
+      "tugas": "Cetak angka 1 sampai 3, lalu cetak Selesai satu kali setelah semuanya.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Baris 1, 2, 3, lalu Selesai.",
+      "kode": "for i in range(1, 4):\n    print(i)\n    print(\"Selesai\")",
+      "kasus": [["", "1\n2\n3\nSelesai"]],
+      "barisSalah": [3],
+      "konsep": "struktur_blok",
+      "petunjuk": [
+        "Keluaranmu mencetak Selesai tiga kali. Mengapa?",
+        "Baris Selesai menjorok sama dengan print angka, jadi ikut dijalankan setiap putaran.",
+        "Hapus indentasi baris Selesai agar berada di luar badan perulangan.",
+        "Contoh serupa: baris yang tidak menjorok di bawah for dijalankan sekali setelah loop."
+      ]
+    },
+    {
+      "id": "py4-05",
+      "level": 2,
+      "judul": "Kelipatan tiga",
+      "tugas": "Cetak kelipatan 3 dari 3 sampai 15, masing-masing pada baris sendiri.",
+      "formatMasukan": "Tidak ada masukan.",
+      "formatKeluaran": "Baris berisi 3, 6, 9, 12, 15.",
+      "kode": "for i in range(3, 15, 3):\n    print(i)",
+      "kasus": [["", "3\n6\n9\n12\n15"]],
+      "barisSalah": [1],
+      "konsep": "batas_range",
+      "petunjuk": [
+        "Keluaranmu berhenti di 12. Angka terakhir yang diminta adalah 15.",
+        "range berhenti sebelum batas atas, jadi 15 belum ikut.",
+        "Naikkan batas atas range menjadi 16 agar 15 ikut diambil.",
+        "Contoh serupa: range(3, 16, 3)."
+      ]
+    }
+  ]
+}

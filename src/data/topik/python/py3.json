@@ -1,0 +1,160 @@
+{
+  "id": "py3",
+  "bahasa": "python",
+  "kelas": "X",
+  "urutan": 3,
+  "judul": "Percabangan",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B.3 (padanan C), hlm. 53-58",
+  "materi": {
+    "tujuan": [
+      "Menulis percabangan if, elif, dan else dengan titik dua dan indentasi yang benar.",
+      "Menggabungkan syarat dengan and, or, dan operator perbandingan."
+    ],
+    "penjelasan": [
+      "Percabangan memilih blok yang dijalankan berdasarkan kondisi. Baris if, elif, dan else diakhiri titik dua.",
+      "Blok di bawahnya ditulis menjorok 4 spasi. Semua baris dalam satu blok harus sama menjornya.",
+      "Tanda == membandingkan nilai, sedangkan = menyimpan nilai ke variabel.",
+      "Rangkaian if-elif-else berhenti pada kondisi benar pertama. Pakai elif, bukan if baru, untuk pilihan berikutnya.",
+      "Gabungkan syarat dengan and bila keduanya harus benar, dan or bila cukup salah satu benar."
+    ],
+    "contoh": [
+      {
+        "judul": "Genap atau ganjil",
+        "kode": "angka = int(input())\nif angka % 2 == 0:\n    print(\"Genap\")\nelse:\n    print(\"Ganjil\")",
+        "masukan": "7",
+        "catatan": "Coba ubah masukan menjadi bilangan genap."
+      },
+      {
+        "judul": "Tiga kemungkinan dengan elif",
+        "kode": "nilai = int(input())\nif nilai >= 85:\n    print(\"A\")\nelif nilai >= 70:\n    print(\"B\")\nelse:\n    print(\"C\")",
+        "masukan": "72",
+        "catatan": "Kondisi elif hanya diperiksa bila kondisi sebelumnya salah."
+      }
+    ],
+    "salahUmum": ["struktur_blok", "assign_vs_banding", "percabangan", "operator_relasional", "operator_logika"],
+    "cekPaham": [
+      {
+        "soal": "Apa fungsi titik dua di akhir baris if?",
+        "opsi": ["Menandai awal blok yang akan dijalankan", "Mengakhiri seluruh program", "Mengubah teks menjadi angka"],
+        "kunci": 0,
+        "penjelasan": "Titik dua menandai bahwa baris berikutnya yang menjorok adalah blok milik if tersebut."
+      },
+      {
+        "soal": "Ekspresi x >= 1 and x <= 10 bernilai benar untuk x = ...",
+        "opsi": ["0", "5", "15"],
+        "kunci": 1,
+        "penjelasan": "Kedua syarat benar untuk x = 5, karena 5 minimal 1 dan maksimal 10."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "py3-01",
+      "level": 1,
+      "judul": "Lebih dari lima",
+      "tugas": "Baca bilangan bulat x. Cetak Besar bila x lebih dari 5. Bila tidak, jangan cetak apa pun.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Besar atau tanpa keluaran.",
+      "kode": "x = int(input())\nif x > 5\n    print(\"Besar\")",
+      "kasus": [["9", "Besar"], ["2", ""]],
+      "barisSalah": [2],
+      "konsep": "struktur_blok",
+      "petunjuk": [
+        "Baca baris yang disebut error. Apa yang kurang di akhir baris if?",
+        "Bandingkan baris if dengan contoh if di materi.",
+        "Setiap baris if diakhiri titik dua sebelum blok yang menjorok.",
+        "Contoh serupa: if x > 5: diikuti print yang menjorok."
+      ]
+    },
+    {
+      "id": "py3-02",
+      "level": 2,
+      "judul": "Cek nilai",
+      "tugas": "Baca nilai. Cetak Pas bila nilainya sama dengan 80, selain itu Beda.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Pas atau Beda.",
+      "kode": "nilai = int(input())\nif nilai = 80:\n    print(\"Pas\")\nelse:\n    print(\"Beda\")",
+      "kasus": [["80", "Pas"], ["70", "Beda"]],
+      "barisSalah": [2],
+      "konsep": "assign_vs_banding",
+      "petunjuk": [
+        "Baris if menghasilkan SyntaxError. Operator apa yang dipakai untuk menyimpan nilai?",
+        "Satu tanda sama dengan dipakai untuk penugasan, bukan perbandingan.",
+        "Ganti tanda sama dengan di dalam if menjadi dua tanda sama dengan.",
+        "Contoh serupa: if nilai == 80:"
+      ]
+    },
+    {
+      "id": "py3-03",
+      "level": 1,
+      "judul": "Positif atau negatif",
+      "tugas": "Baca bilangan bulat x. Cetak Positif bila x > 0, selain itu Negatif.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Positif atau Negatif.",
+      "kode": "x = int(input())\nif x > 0:\nprint(\"Positif\")\nelse:\n    print(\"Negatif\")",
+      "kasus": [["5", "Positif"], ["-2", "Negatif"], ["0", "Negatif"]],
+      "barisSalah": [3],
+      "konsep": "struktur_blok",
+      "petunjuk": [
+        "Python memberi IndentationError. Baris mana yang menjornya tidak sesuai?",
+        "Baris setelah if yang punya titik dua harus menjorok sebagai blok if.",
+        "Beri 4 spasi di depan perintah cetak Positif.",
+        "Contoh serupa: blok else di bawahnya juga menjorok 4 spasi."
+      ]
+    },
+    {
+      "id": "py3-04",
+      "level": 2,
+      "judul": "Nilai huruf",
+      "tugas": "Baca nilai 0 sampai 100. Cetak A bila minimal 85, B bila minimal 70, C bila minimal 55, selain itu D.",
+      "formatMasukan": "Satu bilangan bulat nilai 0 sampai 100.",
+      "formatKeluaran": "Satu huruf: A, B, C, atau D.",
+      "kode": "nilai = int(input())\nif nilai >= 85:\n    print(\"A\")\nif nilai >= 70:\n    print(\"B\")\nif nilai >= 55:\n    print(\"C\")\nelse:\n    print(\"D\")",
+      "kasus": [["90", "A"], ["72", "B"], ["60", "C"], ["40", "D"]],
+      "barisSalah": [4, 6],
+      "konsep": "percabangan",
+      "petunjuk": [
+        "Untuk nilai 90, program mencetak A, B, dan C sekaligus. Mengapa ketiganya diperiksa?",
+        "Setiap if baru berdiri sendiri, jadi semua syarat diperiksa walaupun yang sebelumnya sudah benar.",
+        "Ubah if kedua dan ketiga menjadi elif agar dirangkai dengan if pertama.",
+        "Contoh serupa: if ... elif ... elif ... else ..."
+      ]
+    },
+    {
+      "id": "py3-05",
+      "level": 1,
+      "judul": "Nilai minimal",
+      "tugas": "Baca nilai ujian. Cetak Lulus bila nilainya minimal 75, selain itu Remedial.",
+      "formatMasukan": "Satu bilangan bulat nilai 0 sampai 100.",
+      "formatKeluaran": "Lulus atau Remedial.",
+      "kode": "nilai = int(input())\nif nilai > 75:\n    print(\"Lulus\")\nelse:\n    print(\"Remedial\")",
+      "kasus": [["75", "Lulus"], ["74", "Remedial"], ["90", "Lulus"]],
+      "barisSalah": [2],
+      "konsep": "operator_relasional",
+      "petunjuk": [
+        "Nilai 75 seharusnya Lulus, tetapi program mencetak Remedial. Mengapa?",
+        "Tanda > tidak memasukkan angka batasnya.",
+        "Kata minimal berarti angka 75 ikut dihitung. Tambahkan tanda sama dengan setelah >.",
+        "Contoh serupa: if nilai >= 75:"
+      ]
+    },
+    {
+      "id": "py3-06",
+      "level": 2,
+      "judul": "Antara satu dan sepuluh",
+      "tugas": "Baca bilangan bulat x. Cetak Ya bila x berada di antara 1 dan 10 (termasuk batasnya), selain itu Tidak.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Ya atau Tidak.",
+      "kode": "x = int(input())\nif x >= 1 or x <= 10:\n    print(\"Ya\")\nelse:\n    print(\"Tidak\")",
+      "kasus": [["5", "Ya"], ["15", "Tidak"], ["0", "Tidak"]],
+      "barisSalah": [2],
+      "konsep": "operator_logika",
+      "petunjuk": [
+        "Untuk masukan 15, program mencetak Ya. Mengapa syaratnya selalu benar?",
+        "Dengan or, cukup salah satu syarat benar. 15 memang lebih besar dari 1.",
+        "Kedua syarat harus benar sekaligus, jadi gunakan and, bukan or.",
+        "Contoh serupa: if x >= 1 and x <= 10:"
+      ]
+    }
+  ]
+}

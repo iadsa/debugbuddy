@@ -16,14 +16,14 @@ test('highlight Python mempertahankan teks asli', () => {
   assert.equal(tok.find(t => t.teks === '"#"').jenis, 'teks', 'tanda # di dalam string bukan komentar')
 })
 
-test('highlight C++ mempertahankan teks asli', () => {
-  const kode = '#include <iostream>\nint main() { std::cout << "Besar"; }'
-  const tok = tokenKode(kode, 'cpp')
+test('highlight C mempertahankan teks asli', () => {
+  const kode = '#include <stdio.h>\nint main() { printf("Besar"); }'
+  const tok = tokenKode(kode, 'c')
   assert.equal(gabung(tok), kode)
   assert.equal(tok.find(t => t.teks.includes('#include')).jenis, 'prepro')
-  assert.equal(tok.find(t => t.teks === '<iostream>').jenis, 'header')
+  assert.equal(tok.find(t => t.teks === '<stdio.h>').jenis, 'header')
   assert.equal(tok.find(t => t.teks === 'int').jenis, 'kata')
   assert.equal(tok.find(t => t.teks === 'main').jenis, 'fungsi')
-  assert.equal(tok.find(t => t.teks === 'std').jenis, 'bawaan')
+  assert.equal(tok.find(t => t.teks === 'printf').jenis, 'bawaan')
   assert.equal(tok.find(t => t.teks === '"Besar"').jenis, 'teks')
 })

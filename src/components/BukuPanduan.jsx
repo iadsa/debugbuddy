@@ -3,10 +3,10 @@ import { X } from 'lucide-react'
 import Gita from './Gita'
 
 const langkah = [
-  ['Pilih soal', 'Pilih soal di daftar Soal, lalu baca tugasnya dengan teliti.'],
-  ['Jalankan kode', 'Tekan Jalankan, lalu bandingkan Keluaran dengan Diharapkan dan baca pesan error bila ada.'],
-  ['Minta petunjuk', 'Bingung? Tekan Minta petunjuk. Adsa memberi petunjuk bertahap, bukan jawaban jadi.'],
-  ['Perbaiki sendiri', 'Ubah kode, jalankan lagi, dan ulangi sampai muncul Lolos.'],
+  ['Pilih kelas dan topik', 'Di tab Latihan, pilih kelas X, bahasa C atau Python, lalu topik yang ingin dipelajari.'],
+  ['Baca materi', 'Pelajari tujuan, contoh kode yang bisa dicoba, dan kesalahan umum. Tekan Lewati materi bila sudah paham.'],
+  ['Jalankan kode', 'Pilih soal, tekan Jalankan, lalu bandingkan Keluaran dengan Diharapkan dan baca pesan error bila ada.'],
+  ['Minta petunjuk dan perbaiki', 'Bingung? Tekan Minta petunjuk. Adsa memberi petunjuk bertahap. Perbaiki kode sampai muncul Lolos, lalu tekan Berikutnya.'],
 ]
 
 export default function BukuPanduan({ buka, onTutup }) {

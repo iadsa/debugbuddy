@@ -1,0 +1,158 @@
+{
+  "id": "c5",
+  "bahasa": "c",
+  "kelas": "X",
+  "urutan": 5,
+  "judul": "Percabangan if-else",
+  "rujukan": "Informatika SMA/MA/SMK/MAK Kelas X, Bab 2 B.3, hlm. 53-56; Aktivitas 10.2-05-U, hlm. 59-62",
+  "materi": {
+    "tujuan": [
+      "Menulis percabangan if-else dan else if untuk beberapa kemungkinan.",
+      "Menggunakan kurung kurawal dan titik koma pada tempat yang tepat."
+    ],
+    "penjelasan": [
+      "Struktur kontrol percabangan memilih pernyataan yang dijalankan berdasarkan kondisi benar atau salah.",
+      "Bentuk if-else menjalankan blok pertama saat kondisi benar dan blok else saat salah.",
+      "Untuk banyak kemungkinan, sambungkan dengan else if agar program berhenti pada kondisi benar pertama.",
+      "Bila satu cabang berisi lebih dari satu pernyataan, bungkus dengan kurung kurawal.",
+      "Jangan menaruh titik koma tepat setelah if (...). Titik koma itu mengakhiri if sehingga blok berikutnya selalu dijalankan."
+    ],
+    "contoh": [
+      {
+        "judul": "Menentukan kelulusan",
+        "kode": "#include <stdio.h>\n\nint main() {\n    int nilai = 80;\n    if (nilai >= 75)\n        printf(\"Lulus\\n\");\n    else\n        printf(\"Remedial\\n\");\n    return 0;\n}",
+        "catatan": "Coba ubah nilai menjadi 70 lalu jalankan lagi."
+      },
+      {
+        "judul": "Tiga kemungkinan dengan else if",
+        "kode": "#include <stdio.h>\n\nint main() {\n    int suhu = 30;\n    if (suhu > 35)\n        printf(\"Panas sekali\\n\");\n    else if (suhu >= 25)\n        printf(\"Hangat\\n\");\n    else\n        printf(\"Sejuk\\n\");\n    return 0;\n}",
+        "catatan": "Program memeriksa dari atas ke bawah dan berhenti di kondisi pertama yang benar."
+      }
+    ],
+    "salahUmum": ["percabangan", "operator_relasional", "if_titik_koma", "kurung_kurawal"],
+    "cekPaham": [
+      {
+        "soal": "Apa yang terjadi bila ada titik koma setelah if (nilai > 0);?",
+        "opsi": ["Compiler selalu menolak program", "If menjadi kosong dan pernyataan berikutnya selalu dijalankan", "Kondisi tidak pernah diperiksa"],
+        "kunci": 1,
+        "penjelasan": "Titik koma menjadi badan if yang kosong, sehingga pernyataan setelahnya dijalankan tanpa syarat."
+      },
+      {
+        "soal": "Kapan else if diperiksa?",
+        "opsi": ["Selalu", "Hanya bila kondisi if sebelumnya salah", "Hanya bila kondisi if sebelumnya benar"],
+        "kunci": 1,
+        "penjelasan": "Rangkaian if-else if berhenti pada kondisi benar pertama; else if berikutnya hanya diperiksa bila sebelumnya salah."
+      }
+    ]
+  },
+  "soal": [
+    {
+      "id": "c5-01",
+      "level": 1,
+      "judul": "Positif atau bukan",
+      "tugas": "Baca bilangan bulat n. Cetak Positif bila n lebih dari 0, selain itu Bukan positif.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Positif atau Bukan positif.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n >= 0)\n        printf(\"Positif\\n\");\n    else\n        printf(\"Bukan positif\\n\");\n    return 0;\n}",
+      "kasus": [["0", "Bukan positif"], ["5", "Positif"], ["-3", "Bukan positif"]],
+      "barisSalah": [6],
+      "konsep": "operator_relasional",
+      "petunjuk": [
+        "Untuk masukan 0, program mencetak Positif. Apakah nol termasuk bilangan positif?",
+        "Bilangan positif dimulai dari 1, jadi nol bukan positif.",
+        "Ganti tanda >= pada syarat menjadi tanda > saja.",
+        "Contoh serupa: if (n > 0)."
+      ]
+    },
+    {
+      "id": "c5-02",
+      "level": 1,
+      "judul": "Ganjil atau genap",
+      "tugas": "Baca bilangan bulat n. Cetak Genap bila habis dibagi 2, selain itu Ganjil.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Genap atau Ganjil.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 2 == 0)\n        printf(\"Ganjil\\n\");\n    else\n        printf(\"Genap\\n\");\n    return 0;\n}",
+      "kasus": [["4", "Genap"], ["7", "Ganjil"]],
+      "barisSalah": [7, 9],
+      "konsep": "percabangan",
+      "petunjuk": [
+        "Untuk masukan 4, program mencetak Ganjil. Kondisi n % 2 == 0 itu benar atau salah?",
+        "Jika n habis dibagi 2, n adalah bilangan genap.",
+        "Tukar keluaran pada cabang if dan else agar sesuai dengan kondisinya.",
+        "Contoh: cabang benar mencetak Genap, cabang salah mencetak Ganjil."
+      ]
+    },
+    {
+      "id": "c5-03",
+      "level": 2,
+      "judul": "Positif, negatif, atau nol",
+      "tugas": "Baca bilangan bulat n. Cetak Positif bila n > 0, Negatif bila n < 0, dan Nol bila n = 0.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Positif, Negatif, atau Nol.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n > 0)\n        printf(\"Positif\\n\");\n    else if (n < 0)\n        printf(\"Negatif\\n\");\n    else\n        printf(\"Positif\\n\");\n    return 0;\n}",
+      "kasus": [["0", "Nol"], ["-4", "Negatif"], ["7", "Positif"]],
+      "barisSalah": [11],
+      "konsep": "percabangan",
+      "petunjuk": [
+        "Untuk masukan 0, program mencetak Positif. Cabang mana yang dijalankan?",
+        "Jika n bukan lebih dari 0 dan bukan kurang dari 0, maka n sama dengan nol.",
+        "Ganti teks yang dicetak pada cabang else terakhir menjadi Nol.",
+        "Cabang else menangani semua kasus yang tidak masuk if maupun else if."
+      ]
+    },
+    {
+      "id": "c5-04",
+      "level": 2,
+      "judul": "Titik koma yang menipu",
+      "tugas": "Baca bilangan bulat n. Cetak Positif bila n > 0, selain itu Negatif.",
+      "formatMasukan": "Satu bilangan bulat.",
+      "formatKeluaran": "Positif atau Negatif.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n > 0);\n        printf(\"Positif\\n\");\n    if (n <= 0)\n        printf(\"Negatif\\n\");\n    return 0;\n}",
+      "kasus": [["3", "Positif"], ["-5", "Negatif"], ["0", "Negatif"]],
+      "barisSalah": [6],
+      "konsep": "if_titik_koma",
+      "petunjuk": [
+        "Untuk masukan -5, program mencetak dua baris. Mengapa baris Positif ikut tercetak?",
+        "Lihat akhir baris if. Ada tanda yang membuat if langsung selesai.",
+        "Hapus titik koma setelah kurung tutup if, lalu gunakan else untuk cabang lainnya.",
+        "Contoh serupa: if (n > 0) tanpa titik koma, lalu blok else di bawahnya."
+      ]
+    },
+    {
+      "id": "c5-05",
+      "level": 2,
+      "judul": "Diskon sepuluh persen",
+      "tugas": "Baca harga. Bila harga minimal 100000, cetak Diskon lalu kurangi harga 10 persen. Setelah itu cetak harga akhir.",
+      "formatMasukan": "Satu bilangan bulat harga.",
+      "formatKeluaran": "Baris Diskon (hanya bila harga minimal 100000) lalu harga akhir.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int harga;\n    scanf(\"%d\", &harga);\n    if (harga >= 100000)\n        printf(\"Diskon\\n\");\n        harga = harga - harga * 10 / 100;\n    printf(\"%d\\n\", harga);\n    return 0;\n}",
+      "kasus": [["50000", "50000"], ["100000", "Diskon\n90000"], ["120000", "Diskon\n108000"]],
+      "barisSalah": [6],
+      "konsep": "kurung_kurawal",
+      "petunjuk": [
+        "Untuk harga 50000, program tetap memotong 10 persen. Mengapa perintah diskon selalu dijalankan?",
+        "Tanpa kurung kurawal, if hanya mengatur satu pernyataan pertama setelahnya.",
+        "Bungkus kedua pernyataan diskon dengan kurung kurawal sebagai badan if.",
+        "Contoh serupa: if (harga >= 100000) { ... dua pernyataan ... }"
+      ]
+    },
+    {
+      "id": "c5-06",
+      "level": 2,
+      "judul": "Nilai huruf",
+      "tugas": "Baca nilai 0 sampai 100. Cetak A bila minimal 85, B bila minimal 70, C bila minimal 55, selain itu D.",
+      "formatMasukan": "Satu bilangan bulat nilai 0 sampai 100.",
+      "formatKeluaran": "Satu huruf: A, B, C, atau D.",
+      "kode": "#include <stdio.h>\n\nint main() {\n    int nilai;\n    scanf(\"%d\", &nilai);\n    if (nilai >= 85)\n        printf(\"A\\n\");\n    if (nilai >= 70)\n        printf(\"B\\n\");\n    if (nilai >= 55)\n        printf(\"C\\n\");\n    else\n        printf(\"D\\n\");\n    return 0;\n}",
+      "kasus": [["90", "A"], ["72", "B"], ["60", "C"], ["40", "D"]],
+      "barisSalah": [8, 10],
+      "konsep": "percabangan",
+      "petunjuk": [
+        "Untuk nilai 90, program mencetak A, B, dan C sekaligus. Mengapa ketiganya diperiksa?",
+        "Setiap if berdiri sendiri, jadi semuanya diperiksa tanpa berhenti di kondisi benar pertama.",
+        "Ubah if kedua dan ketiga menjadi else if agar dirangkai dengan if pertama.",
+        "Contoh serupa: if (...) ... else if (...) ... else if (...) ... else ..."
+      ]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import Gita from './Gita'
 const langkah = [
-  <>Pilih soal di daftar <b>Soal</b>.</>,
-  <>Tekan <b>Jalankan</b> untuk melihat hasil kodemu.</>,
-  <>Bingung? Tekan <b>Minta petunjuk</b>.</>,
-  <>Perbaiki kode, lalu tekan <b>Jalankan</b> lagi sampai muncul <b>Lolos</b>.</>,
+  <>Pilih kelas, bahasa, dan topik di tab <b>Latihan</b>.</>,
+  <>Baca materi singkat atau tekan <b>Lewati materi</b>.</>,
+  <>Kerjakan soal, lalu tekan <b>Jalankan</b>. Bingung? Tekan <b>Minta petunjuk</b>.</>,
+  <>Perbaiki kode sampai muncul <b>Lolos</b>, lalu tekan <b>Berikutnya</b>.</>,
 ]
 export default function Panduan() {
   const [buka, setBuka] = useState(true)
