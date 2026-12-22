@@ -45,11 +45,11 @@ Sumber kebenaran visual. Semua kerja UI membaca file ini bersama skill
 | `--line` / `garis` | `#dbe8df` | `#243d30` | garis, border |
 | `--accent` / `aksen` | `#1c5c3f` | `#7fd6a6` | tombol utama, tautan, fokus |
 | `--accent-soft` / `aksenLembut` | `#dff2e6` | `#16382a` | latar chip/status |
-| `--amber` / `kuning` | `#FFD84A` | `#FFE066` | isi tombol kuning, chip, ikon aksen |
+| `--amber` / `kuning` | `#F5D77A` | `#E6C96E` | isi tombol kuning, chip, ikon aksen |
 | `--amber-fg` / `kuningTeks` | `#1B1600` | `#1B1600` | teks di atas kuning |
 | `--amber-soft` / `kuningLembut` | `#FFF6C7` | `#3a3113` | latar kartu petunjuk |
 | `--amber-line` / `kuningGaris` | `#F2D866` | `#F2D866` | garis aksen dekoratif (border kiri kartu) |
-| `--amber-border` / `kuningBatas` | `#A67C00` | `#FFE066` | batas tombol kuning |
+| `--amber-border` / `kuningBatas` | `#A67C00` | `#E6C96E` | batas tombol kuning |
 | `--danger` / `bahaya` | `#c0392b` | `#ff9384` | error |
 | `--ok` | `#1e7a4c` | `#7fd6a6` | sukses |
 | `--code-bg` / `kode` | `#10241b` | `#07110c` | editor kode |
@@ -61,7 +61,8 @@ Editor kode memakai tema Dracula (`.editor-kode`, `.tok-*`).
 ### Kuning (fase 0 v2)
 
 Kuning tidak dipakai sebagai warna teks di latar terang. Pakai sebagai isi atau
-latar dengan teks gelap `#1B1600` di atasnya. Tombol kuning memakai batas
+latar dengan teks gelap `#1B1600` di atasnya. Warna dibuat lebih lembut (mentega,
+bukan kuning neon) tetapi tetap terbaca di kedua tema. Tombol kuning memakai batas
 `--amber-border` agar bentuknya terbaca di latar terang; garis dekoratif
 `--amber-line` hanya untuk aksen kiri kartu, bukan satu-satunya pembeda.
 
@@ -76,11 +77,11 @@ Hasil hitung kontras (WCAG 2.2 SC 1.4.3 teks 4,5:1, SC 1.4.11 komponen UI 3:1):
 
 | Pasangan | Light | Dark | Status |
 | --- | --- | --- | --- |
-| Teks `#1B1600` di atas tombol kuning | 13,06:1 | 13,87:1 | lulus teks |
+| Teks `#1B1600` di atas tombol kuning | 12,82:1 | 11,15:1 | lulus teks |
 | Teks `#1B1600` di atas latar `--amber-soft` | 16,58:1 | 11,72:1 (teks utama `#eef6f1` di `#3a3113`) | lulus teks |
 | Teks redup `#546a5e` di `#FFF6C7` | 5,35:1 | 6,37:1 (`#a3bcaf` di `#3a3113`) | lulus teks |
-| Batas tombol `#A67C00` vs latar `#f7faf7` / putih | 3,63:1 / 3,82:1 | 12,93:1 (`#FFE066` vs `#11201a`) | lulus komponen UI |
-| Tombol `#FFD84A` vs latar terang | 1,32:1 | 12,93:1 (`#FFE066` vs `#11201a`) | terang gagal 3:1, karena itu dipakai batas `#A67C00` |
+| Batas tombol `#A67C00` vs latar `#f7faf7` / putih | 3,63:1 / 3,82:1 | 10,39:1 (`#E6C96E` vs `#11201a`) | lulus komponen UI |
+| Tombol `#F5D77A` vs latar terang | 1,41:1 | 10,39:1 (`#E6C96E` vs `#11201a`) | terang gagal 3:1, karena itu dipakai batas `#A67C00` |
 | Garis dekoratif `#F2D866` vs putih | 1,42:1 | 11,88:1 (`#F2D866` vs `#11201a`) | dekoratif, bukan pembeda tunggal |
 
 Tangkapan layar: `docs/tangkapan-layar/fase0-sebelum.png` dan
