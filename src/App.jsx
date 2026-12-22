@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import soal from './data/soal.json'
 import materi from './data/misconceptions.json'
 import { useRunner, runCpp } from './components/CodeRunner'
@@ -151,9 +151,9 @@ export default function App() {
             <CodeEditor value={kode} onChange={setKode} bahasa={cpp ? 'cpp' : 'python'} ariaLabel={`Kode ${cpp ? 'C++' : 'Python'}`} />
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <button className="btn btn-utama min-h-11 px-5" onClick={jalankan} disabled={sibuk || (!cpp && status !== 'siap')}>
-                {sibuk ? <><LoaderCircle size={18} className="animate-spin" aria-hidden="true" /> Menjalankan…</> : <><Play size={18} aria-hidden="true" /> Jalankan</>}
+                {sibuk ? <><LoaderCircle size={18} className="animate-spin" aria-hidden="true" /> Menjalankanâ€¦</> : <><Play size={18} aria-hidden="true" /> Jalankan</>}
               </button>
-              <span className="text-xs text-redup">{cpp ? 'Dikompilasi lewat wandbox.org, butuh internet.' : status === 'siap' ? 'Python siap di browser.' : status === 'gagal' ? 'Python gagal dimuat, muat ulang halaman.' : 'Memuat Python…'}</span>
+              <span className="text-xs text-redup">{cpp ? 'Dikompilasi lewat wandbox.org, butuh internet.' : status === 'siap' ? 'Python siap di browser.' : status === 'gagal' ? 'Python gagal dimuat, muat ulang halaman.' : 'Memuat Pythonâ€¦'}</span>
             </div>
             {hasil && <div key={`${s.id}-${h.gagal}-${hasil.lolos}`} className={`anim-pop mt-4 overflow-hidden rounded-2xl border bg-kode text-kodeTeks ${hasil.lolos ? 'border-ok/50' : 'border-bahaya/50'}`}>
               <div className="flex items-center justify-between gap-2 border-b border-kodeGaris px-3.5 py-2 text-xs">
@@ -162,7 +162,7 @@ export default function App() {
               </div>
               <pre aria-live="polite" className="max-h-64 overflow-auto px-3.5 py-3 font-mono text-sm whitespace-pre-wrap">{hasil.output}{hasil.error && `\n${hasil.error}${hasil.baris ? ` (baris ${hasil.baris})` : ''}`}{hasil.lolos ? '\nLolos' : `\nDiharapkan: ${hasil.harap || '(kosong)'}${hasil.masuk ? ` untuk masukan ${hasil.masuk}` : ''}`}</pre>
             </div>}
-            {kartu && <aside key={kartu} className="anim-naik mt-4 flex items-start gap-3 rounded-2xl border-l-4 border-kuning bg-kuningLembut/70 p-4 text-sm"><Gita ekspresi="menyemangati" ukuran={56} className="shrink-0" /><div><p className="mb-1 font-bold">Gita · Pelajari dulu.</p><p>{kartu}</p></div></aside>}
+            {kartu && <aside key={kartu} className="anim-naik mt-4 flex items-start gap-3 rounded-2xl border-l-4 border-kuningGaris bg-kuningLembut/70 p-4 text-sm"><Gita ekspresi="menyemangati" ukuran={56} className="shrink-0" /><div><p className="mb-1 font-bold">Gita Â· Pelajari dulu.</p><p>{kartu}</p></div></aside>}
             {hasil?.lolos && <div key={`gita-${s.id}-${h.gagal}`} className="anim-naik mt-4 flex items-center gap-3 rounded-2xl border border-aksen/20 bg-aksenLembut/60 p-4 text-sm">
               <Gita ekspresi="senang" ukuran={64} className="shrink-0" />
               <div>

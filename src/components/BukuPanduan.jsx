@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+﻿import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 import Gita from './Gita'
 
@@ -50,7 +50,7 @@ export default function BukuPanduan({ buka, onTutup }) {
           </div>
         </div>
 
-        <p className="mt-4 rounded-2xl border-l-4 border-kuning bg-kuningLembut/70 p-3.5 text-sm">
+        <p className="mt-4 rounded-2xl border-l-4 border-kuningGaris bg-kuningLembut/70 p-3.5 text-sm">
           <b>Catatan:</b> Adsa adalah tutor AI dan bisa keliru. Cocokkan selalu dengan keluaran program. Jangan menulis data pribadi di kolom pertanyaan.
         </p>
       </div>

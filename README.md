@@ -6,10 +6,25 @@ Proyek ini adalah Proyek 2 (Intelligent Learning Assistant) untuk UAS mata kulia
 
 Dokumen terkait:
 
-- [PRD.md](PRD.md): spesifikasi produk, aturan inti, dan rencana evaluasi. PRD memuat beberapa rencana yang belum diimplementasikan; README ini menjelaskan kondisi kode saat ini.
+- [PRD.md](PRD.md): spesifikasi produk, aturan inti, dan rencana evaluasi. PRD memuat target v2 yang belum semuanya diimplementasikan; README ini menjelaskan kondisi kode saat ini.
 - [DESIGN.md](DESIGN.md): arah visual, token warna, tipografi, dan pola komponen.
 - [AGENTS.md](AGENTS.md): aturan ringkas untuk kontributor dan agen.
-- [docs/panduan-guru.md](docs/panduan-guru.md): panduan guru yang memuat kunci jawaban. File ini tidak diimpor ke aplikasi dan tidak boleh ditampilkan ke siswa.
+- [docs/rancangan-v2.md](docs/rancangan-v2.md): rancangan rinci v2, peta 16 permintaan ke fase 0-4, dan prompt tiap fase.
+- [docs/panduan-guru.md](docs/panduan-guru.md): panduan guru yang memuat kunci jawaban. File ini tidak diimpor ke aplikasi dan tidak boleh ditampilkan ke siswa. Repo harus private dan file ini akan dipindah ke Google Docs privat.
+
+## Rencana v2
+
+Rancangan v2 mengubah arah produk: C menjadi bahasa utama (sesuai Bab 2 buku Informatika SMA Kelas X Edisi Revisi 2023), Python pendamping, C++ dihapus, materi dan latihan mengikuti struktur kelas, bahasa, topik, materi, latihan, ditambah login Google, kemajuan di Sheets, CSV rapi, latihan interaktif, audio, dan hero carousel. Pengerjaan dibagi lima fase (satu fase per sesi, commit di akhir fase):
+
+| Fase | Isi | Status |
+| --- | --- | --- |
+| 0 | Ikon browser, warna kuning, teks hero dari data bahasa | Selesai |
+| 1 | Kurikulum, materi, 72 soal, runner C, gerbang kualitas | Belum |
+| 2 | Login Google, peran siswa/guru/dev, kemajuan Sheets, CSV rapi | Belum |
+| 3 | Latihan interaktif, penanda baris error, opsional telusur kode | Belum |
+| 4 | BGM dan SFX, hero carousel bahasa | Belum |
+
+Bagian di bawah ini masih mendokumentasikan kode saat ini (10 soal, termasuk 4 soal C++) dan akan diperbarui tiap fase selesai. Hal yang perlu dilakukan manual di luar kode: jadikan repo GitHub private, pindahkan `docs/panduan-guru.md` ke Google Docs privat, dan pastikan `apps-script/Code.gs` tidak memuat kunci API.
 
 ## Daftar isi
 
@@ -59,12 +74,16 @@ Dokumen terkait:
 | Off-by-one | `range(1, n)` atau `i < n` padahal perlu sampai `n` | `batas_range` |
 | Infinite loop | Variabel `while` tidak diubah sehingga waktu habis | `while_tanpa_pembaruan` |
 
-**Empat aturan inti PRD bagian 5 yang tidak boleh dilanggar.**
+**Aturan inti PRD bagian 5 yang tidak boleh dilanggar (versi v2).**
 
 1. Petunjuk tingkat 1–3 tidak boleh memuat kode perbaikan lengkap.
 2. Penjelasan AI harus merujuk pada keluaran eksekusi nyata yang dikirim sistem, bukan menebak.
 3. Keputusan adaptasi (A1–A6) diambil JavaScript, bukan oleh Gemini.
-4. Data yang dikirim ke Gemini dan Sheets tidak memuat identitas siswa; yang dikirim hanya `profil_id` simulasi P1–P6 dan `session_id` acak.
+4. Identitas siswa (nama, email, `user_id`) tidak pernah dikirim ke Gemini. Di Sheets, nama dan email hanya ada di sheet `pengguna`; log dan kemajuan memakai `user_id` acak.
+5. Solusi referensi dan kunci jawaban tidak boleh ada di `src/` atau `public/`; solusi disimpan di `tools/solusi/`.
+6. Peran pengguna ditentukan server dari sheet `pengguna`; akun guru hanya ditambahkan dev.
+
+Catatan: kode saat ini masih memakai `profil_id` simulasi P1–P6 dan `session_id` acak untuk log, belum ada login.
 
 **Cakupan yang benar-benar ada di kode.** Latihan Python dan C++ dengan 10 soal total, kuis diagnostik 5 soal lokal, dashboard guru dari `localStorage` browser, log ke `localStorage` dan opsional ke Google Sheets, petunjuk AI dengan fallback lokal, tanya-jawab AI dengan penolakan jawaban jadi, serta pemilih soal dan profil buatan sendiri. Detail yang belum ada ada di [bagian 2](#2-status-fitur) dan [bagian 13](#13-batasan-risiko-dan-privasi).
 
@@ -259,7 +278,7 @@ Perilaku saat layanan gagal:
   - Dropdown **Profil uji** (`Pilih` mode popover) berisi P1–P6.
   - Tombol tema (bulan/matahari) dan tombol suara (speaker/bisu) dengan `aria-label`, `title`, dan `aria-pressed`.
 - **Hero** (`Hero.jsx`) tampil saat state `hero === true`, yaitu kondisi awal halaman. Isinya:
-  - Label "Belajar debugging Python", judul "Temukan sendiri salah di kodemu", dan penjelasan singkat.
+  - Label "Belajar debugging C dan Python" dan penjelasan singkat; daftar bahasa diambil dari konstanta `DAFTAR_BAHASA` di `src/data/bahasa.js` lewat `gabungBahasa()`. Judul "Temukan sendiri salah di kodemu".
   - Tombol **Mulai latihan** (ke tab Latihan), **Buku panduan** (membuka dialog `BukuPanduan`), dan **Masuk sebagai guru** (ke tab Guru).
   - Contoh kode `latihan.py` dengan keluaran 10, harapan 15, dan petunjuk "Angka apa saja yang diambil i?".
   - Tiga langkah: Jalankan kode, Minta petunjuk, Perbaiki sendiri.

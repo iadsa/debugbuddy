@@ -37,6 +37,8 @@
   --color-kuning: var(--amber);
   --color-kuningTeks: var(--amber-fg);
   --color-kuningLembut: var(--amber-soft);
+  --color-kuningGaris: var(--amber-line);
+  --color-kuningBatas: var(--amber-border);
   --color-bahaya: var(--danger);
   --color-bahayaLembut: var(--danger-soft);
   --color-ok: var(--ok);
@@ -60,9 +62,11 @@
   --accent: #1c5c3f;
   --accent-fg: #ffffff;
   --accent-soft: #dff2e6;
-  --amber: #e0a33a;
-  --amber-fg: #2f2108;
-  --amber-soft: #fbf1da;
+  --amber: #FFD84A;
+  --amber-fg: #1B1600;
+  --amber-soft: #FFF6C7;
+  --amber-line: #F2D866;
+  --amber-border: #A67C00;
   --danger: #c0392b;
   --danger-soft: #fdebe7;
   --ok: #1e7a4c;
@@ -83,9 +87,11 @@
   --accent: #7fd6a6;
   --accent-fg: #082015;
   --accent-soft: #16382a;
-  --amber: #f0bd62;
-  --amber-fg: #2a1d04;
-  --amber-soft: #3a2e17;
+  --amber: #FFE066;
+  --amber-fg: #1B1600;
+  --amber-soft: #3a3113;
+  --amber-line: #F2D866;
+  --amber-border: #FFE066;
   --danger: #ff9384;
   --danger-soft: #3c1f1a;
   --ok: #7fd6a6;
@@ -107,7 +113,7 @@
   .kartu { @apply rounded-3xl border border-garis bg-kartu; box-shadow: 0 1px 2px 0 rgb(0 0 0 / .04), 0 16px 36px -26px rgb(18 36 27 / .35); }
   .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-garis bg-kartu px-4 py-2 text-sm font-semibold text-teks transition duration-150 hover:border-aksen hover:text-aksen active:scale-[.97] disabled:pointer-events-none disabled:opacity-50; }
   .btn-utama { @apply border-transparent bg-aksen text-aksenTeks hover:border-transparent hover:bg-aksen hover:text-aksenTeks hover:brightness-110; box-shadow: 0 10px 22px -12px var(--accent); }
-  .btn-kuning { @apply border-transparent bg-kuning text-kuningTeks hover:border-transparent hover:bg-kuning hover:text-kuningTeks hover:brightness-105; box-shadow: 0 10px 22px -14px rgb(180 120 20 / .55); }
+  .btn-kuning { @apply border-kuningBatas bg-kuning text-kuningTeks hover:border-kuningBatas hover:bg-kuning hover:text-kuningTeks hover:brightness-105; box-shadow: 0 10px 22px -14px rgb(166 124 0 / .45); }
   .btn-ikon { @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-garis bg-kartu text-redup transition duration-150 hover:border-aksen hover:text-aksen active:scale-90; }
   .pilih { @apply min-h-10 w-full rounded-full border border-garis bg-kartu px-4 py-2 text-sm text-teks transition hover:border-aksen focus:border-aksen; }
   .tab { @apply inline-flex min-h-10 flex-1 items-center justify-center rounded-full px-4 py-2 text-sm font-semibold text-redup transition duration-200 hover:text-teks sm:flex-none; }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import Gita from './Gita'
 import kuis from '../data/kuis.json'
 import materi from '../data/misconceptions.json'
@@ -18,7 +18,7 @@ export default function Quiz({ profil }) {
         </div>
       </div>
       <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-kartu2"><div className="h-full rounded-full bg-aksen transition-all duration-700" style={{ width: `${skor / kuis.length * 100}%` }} /></div>
-      {remedial(hasil).map(k => <p key={k} className="anim-naik mt-4 rounded-2xl border-l-4 border-kuning bg-kuningLembut/70 p-4 text-sm"><b>Ulangi {k}.</b> {materi[k]}</p>)}
+      {remedial(hasil).map(k => <p key={k} className="anim-naik mt-4 rounded-2xl border-l-4 border-kuningGaris bg-kuningLembut/70 p-4 text-sm"><b>Ulangi {k}.</b> {materi[k]}</p>)}
       {hasil.filter(h => h.mis).map(h => <p key={h.id} className="mt-2 text-sm text-redup">{h.id}: {materi[h.mis]}</p>)}
       <button className="btn btn-utama mt-5" onClick={() => set([])}>Ulangi kuis</button>
     </section>)

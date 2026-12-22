@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react'
+﻿import { Download } from 'lucide-react'
 import { bacaLog } from '../api'
 const hitung = (a, k) => Object.entries(a.reduce((m, r) => (r[k] && (m[r[k]] = (m[r[k]] || 0) + 1), m), {})).sort((x, y) => y[1] - x[1])
 function Batang({ judul, data }) {
@@ -22,7 +22,7 @@ export default function TeacherDashboard() {
     a.download = 'log-debugbuddy.csv'; a.click()
   }
   return (<div className="space-y-5">
-    <p className="kartu anim-naik border-l-4 border-l-kuning bg-kuningLembut/70 p-4 text-sm">{sulit[0] ? `Konsep tersulit: ${sulit[0][0]}. Bahas ulang dengan contoh penelusuran sebelum praktikum berikutnya.` : 'Jalankan latihan dulu agar data muncul.'}</p>
+    <p className="kartu anim-naik border-l-4 border-l-kuningGaris bg-kuningLembut/70 p-4 text-sm">{sulit[0] ? `Konsep tersulit: ${sulit[0][0]}. Bahas ulang dengan contoh penelusuran sebelum praktikum berikutnya.` : 'Jalankan latihan dulu agar data muncul.'}</p>
     <div className="grid gap-5 md:grid-cols-2">
       <Batang judul="Jenis error" data={hitung(salah, 'jenis_error')} />
       <Batang judul="Konsep sulit" data={sulit} />

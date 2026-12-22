@@ -1,25 +1,31 @@
 # DebugBuddy — catatan untuk agen
 
-`PRD.md` adalah sumber kebenaran produk. Baca dulu sebelum mengubah fitur.
+`PRD.md` adalah sumber kebenaran produk. `docs/rancangan-v2.md` memuat rancangan rinci v2, fase 0-4, dan prompt tiap fase. Baca keduanya sebelum mengubah fitur.
 
 Aturan yang tidak boleh dilanggar (PRD bagian 5):
 
 1. Petunjuk tingkat 1-3 tidak boleh memuat kode perbaikan lengkap.
-2. Penjelasan AI harus merujuk keluaran eksekusi Pyodide yang dikirim sistem, bukan menebak.
+2. Penjelasan AI harus merujuk keluaran eksekusi nyata yang dikirim sistem (Pyodide untuk Python, Wandbox untuk C), bukan menebak.
 3. Keputusan adaptasi (A1-A6) diambil JavaScript di `src/logic/`, bukan oleh Gemini.
-4. Data ke Gemini dan Sheets tidak memuat identitas siswa (hanya `profil_id` P1-P6 dan `session_id` acak).
+4. Identitas siswa (nama, email, `user_id`) tidak pernah dikirim ke Gemini. Di Sheets, nama dan email hanya ada di sheet `pengguna`; log dan kemajuan memakai `user_id` acak.
+5. Solusi referensi dan kunci jawaban tidak boleh ada di `src/` atau `public/`. Solusi soal disimpan di `tools/solusi/<id>.py` atau `.c` dan hanya dipakai skrip uji.
+6. Peran pengguna (siswa, guru, dev) ditentukan server dari sheet `pengguna`. Tidak ada endpoint untuk mengubah peran; akun guru hanya ditambahkan dev.
 
 Batas teknis:
 
 - Kunci Gemini hanya di Script Properties Apps Script, tidak pernah di front-end atau repo.
-- Kode Python dieksekusi di browser (Pyodide). Kode C++ (soal ber-`bahasa: "cpp"`) dikompilasi lewat API publik Wandbox dari browser (`runCpp` di `src/components/CodeRunner.jsx`) karena tidak ada compiler C++ ringan di browser — ini pengecualian aturan PRD, butuh internet.
-- Prompt tutor per bahasa ada di `apps-script/Code.gs` (`SISTEM.python` / `SISTEM.cpp`); front-end mengirim `bahasa` saat minta petunjuk.
+- Kode Python dieksekusi di browser (Pyodide). Kode C dikompilasi lewat API publik Wandbox dengan compiler bahasa C (`runCpp` di `src/components/CodeRunner.jsx` menjadi runner C) karena tidak ada compiler C ringan di browser. Ini butuh internet.
+- C adalah bahasa utama (sesuai Bab 2 buku Informatika SMA Kelas X Edisi Revisi 2023), Python pendamping. C++ tidak dipakai lagi.
+- Prompt tutor per bahasa ada di `apps-script/Code.gs` (`SISTEM.c` / `SISTEM.python`); front-end mengirim `bahasa` saat minta petunjuk.
+- Login memakai Google Identity Services. Browser mengirim ID token ke action `masuk`, Apps Script memverifikasinya dan mengembalikan `sesi_token` yang disimpan di sessionStorage. Semua action lain wajib membawa `sesi_token`.
 - Front-end memanggil Apps Script dengan `fetch` + `Content-Type: text/plain` (hindari preflight CORS).
-- `VITE_GAS_URL` kosong harus tetap jalan dengan petunjuk bawaan.
+- `VITE_GAS_URL` atau `VITE_GOOGLE_CLIENT_ID` kosong harus tetap jalan dalam mode demo tanpa login.
 
-Cakupan: Python dasar kelas X (input/print, variabel, if-elif-else, for/while/range, list sederhana). Di luar itu ditolak.
+Cakupan: materi dan latihan C serta Python kelas X sesuai buku resmi (lihat `docs/rancangan-v2.md` bagian 4.4 dan 4.5). Kelas XI dan XII tampil sebagai Segera hadir. Di luar itu ditolak.
 
-`docs/panduan-guru.md` berisi kunci jawaban untuk guru. Jangan pernah diimpor ke aplikasi atau ditampilkan ke siswa.
+`docs/panduan-guru.md` berisi kunci jawaban untuk guru. Jangan pernah diimpor ke aplikasi atau ditampilkan ke siswa. Repo harus private dan file ini dipindah ke Google Docs privat; riwayat commit lama masih menyimpannya.
+
+Urutan pengerjaan v2: fase 0 (ikon, kuning, teks hero), fase 1 (kurikulum, materi, soal), fase 2 (akun Google, peran, CSV), fase 3 (latihan interaktif), fase 4 (audio, hero carousel). Satu fase per sesi, commit di akhir fase, lalu jalankan `npm test` dan `npm run build`.
 
 ## Alur skill (otomatis tiap sesi)
 
