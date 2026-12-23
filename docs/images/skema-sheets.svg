@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-label="Skema 6 Sheet Google Sheets dan Perapian rapikanSheet">
+  <rect width="1120" height="470" rx="20" fill="#f7faf7" stroke="#d5e5dc" stroke-width="2"/>
+
+  <text x="40" y="44" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="800" fill="#12241b">Skema Google Sheets &amp; Fungsi rapikanSheet()</text>
+  <text x="40" y="68" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13.5" fill="#546a5e">Jalankan setup() atau rapikanSheet() di Apps Script: header hijau #1c5c3f, filter, freeze row 1, warna tab, &amp; dropdown validasi tanpa hapus data lama</text>
+
+  <!-- Row 1: Core sheets (Green tab #1c5c3f) -->
+  <!-- pengguna -->
+  <g transform="translate(36, 94)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="332" height="162" rx="14" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+    <rect width="332" height="38" rx="12" fill="#1c5c3f"/>
+    <rect y="22" width="332" height="16" fill="#1c5c3f"/>
+    <text x="18" y="25" font-size="14" font-weight="800" fill="#ffffff">pengguna</text>
+    <text x="314" y="24" text-anchor="end" font-size="10.5" font-weight="700" fill="#bbf7d0">TAB HIJAU · PRIVAT</text>
+    <g transform="translate(18, 56)" font-family="ui-monospace, monospace" font-size="11.5" fill="#334155">
+      <text y="12">user_id (UUID acak)</text>
+      <text y="30" fill="#991b1b" font-weight="700">email, nama (hanya di sini)</text>
+      <text y="48">peran [dropdown: siswa|guru|dev]</text>
+      <text y="66">kelas, kode_kelas</text>
+      <text y="84">dibuat, terakhir_masuk</text>
+    </g>
+  </g>
+
+  <!-- kelas -->
+  <g transform="translate(394, 94)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="332" height="162" rx="14" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+    <rect width="332" height="38" rx="12" fill="#1c5c3f"/>
+    <rect y="22" width="332" height="16" fill="#1c5c3f"/>
+    <text x="18" y="25" font-size="14" font-weight="800" fill="#ffffff">kelas</text>
+    <text x="314" y="24" text-anchor="end" font-size="10.5" font-weight="700" fill="#bbf7d0">TAB HIJAU · AKSES GURU</text>
+    <g transform="translate(18, 56)" font-family="ui-monospace, monospace" font-size="11.5" fill="#334155">
+      <text y="12">kode_kelas (mis. X-IPA-1)</text>
+      <text y="30">nama_kelas</text>
+      <text y="48">email_guru</text>
+    </g>
+    <rect x="18" y="120" width="296" height="26" rx="7" fill="#f0fdf4"/>
+    <text x="166" y="137" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Fail-closed: guru wajib punya baris di sini</text>
+  </g>
+
+  <!-- kemajuan -->
+  <g transform="translate(752, 94)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="332" height="162" rx="14" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+    <rect width="332" height="38" rx="12" fill="#1c5c3f"/>
+    <rect y="22" width="332" height="16" fill="#1c5c3f"/>
+    <text x="18" y="25" font-size="14" font-weight="800" fill="#ffffff">kemajuan</text>
+    <text x="314" y="24" text-anchor="end" font-size="10.5" font-weight="700" fill="#bbf7d0">TAB HIJAU · PROGRES</text>
+    <g transform="translate(18, 56)" font-family="ui-monospace, monospace" font-size="11.5" fill="#334155">
+      <text y="12">user_id (tanpa nama/email)</text>
+      <text y="30">soal_id (c1-1..py7-3, __adapt__)</text>
+      <text y="48">status [belum|dicoba|selesai]</text>
+      <text y="66">petunjuk_maks (0–4)</text>
+      <text y="84">percobaan, selesai_pada</text>
+    </g>
+  </g>
+
+  <!-- Row 2: Logs (Blue #2b6cb0) & bank_soal (Amber #b7791f) -->
+  <!-- log_interaksi -->
+  <g transform="translate(36, 276)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="332" height="168" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+    <rect width="332" height="38" rx="12" fill="#2b6cb0"/>
+    <rect y="22" width="332" height="16" fill="#2b6cb0"/>
+    <text x="18" y="25" font-size="14" font-weight="800" fill="#ffffff">log_interaksi</text>
+    <text x="314" y="24" text-anchor="end" font-size="10.5" font-weight="700" fill="#dbeafe">TAB BIRU · LOG LATIHAN</text>
+    <g transform="translate(18, 56)" font-family="ui-monospace, monospace" font-size="11.5" fill="#334155">
+      <text y="12">timestamp, session_id</text>
+      <text y="30">user_id (acak / uji-*)</text>
+      <text y="48">soal_id, jenis_error, konsep</text>
+      <text y="66">level_petunjuk, jumlah_percobaan</text>
+      <text y="84">hasil [benar|salah|petunjuk|</text>
+      <text y="100">       tanya|tebak_baris]</text>
+    </g>
+  </g>
+
+  <!-- log_kuis -->
+  <g transform="translate(394, 276)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="332" height="168" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+    <rect width="332" height="38" rx="12" fill="#2b6cb0"/>
+    <rect y="22" width="332" height="16" fill="#2b6cb0"/>
+    <text x="18" y="25" font-size="14" font-weight="800" fill="#ffffff">log_kuis</text>
+    <text x="314" y="24" text-anchor="end" font-size="10.5" font-weight="700" fill="#dbeafe">TAB BIRU · LOG KUIS</text>
+    <g transform="translate(18, 56)" font-family="ui-monospace, monospace" font-size="11.5" fill="#334155">
+      <text y="12">timestamp, session_id</text>
+      <text y="30">user_id (acak / uji-*)</text>
+      <text y="48">soal_id, jawaban</text>
+      <text y="66">benar (true / false)</text>
+      <text y="84">miskonsepsi_terpetakan</text>
+    </g>
+  </g>
+
+  <!-- bank_soal -->
+  <g transform="translate(752, 276)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="332" height="168" rx="14" fill="#ffffff" stroke="#fcd34d" stroke-width="2"/>
+    <rect width="332" height="38" rx="12" fill="#b7791f"/>
+    <rect y="22" width="332" height="16" fill="#b7791f"/>
+    <text x="18" y="25" font-size="14" font-weight="800" fill="#ffffff">bank_soal</text>
+    <text x="314" y="24" text-anchor="end" font-size="10.5" font-weight="700" fill="#fef3c7">TAB KUNING · CADANGAN</text>
+    <g transform="translate(18, 56)" font-family="ui-monospace, monospace" font-size="11.5" fill="#334155">
+      <text y="12">soal_id, level, konsep</text>
+      <text y="30">teks_soal, kode_awal</text>
+      <text y="48">kunci</text>
+      <text y="66">pengecoh_dan_miskonsepsi</text>
+    </g>
+    <rect x="18" y="126" width="296" height="26" rx="7" fill="#fefce8"/>
+    <text x="166" y="143" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">Null-safe di endpoint quiz bila masih kosong</text>
+  </g>
+</svg>

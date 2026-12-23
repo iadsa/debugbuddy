@@ -11,12 +11,13 @@
 </p>
 
 <p align="center">
-  <a href="#2-galeri-tampilan">Galeri Tampilan</a> •
-  <a href="#3-fitur-lengkap">Fitur Lengkap</a> •
-  <a href="#4-arsitektur-sistem">Arsitektur</a> •
-  <a href="#6-kurikulum-dan-daftar-soal">Kurikulum (72 Soal)</a> •
-  <a href="#9-panduan-menjalankan-proyek">Cara Menjalankan</a> •
-  <a href="#10-setup-login-google-apps-script-dan-sheets">Setup Backend</a>
+  <a href="#2-pembaruan-terbaru">Pembaruan Terbaru</a> •
+  <a href="#3-galeri-tampilan-mode-siang--mode-malam">Galeri Siang &amp; Malam</a> •
+  <a href="#5-arsitektur-sistem">Arsitektur</a> •
+  <a href="#6-alur-belajar--logika-pedagogis">Alur Belajar</a> •
+  <a href="#7-kurikulum-dan-daftar-soal">Kurikulum (72 Soal)</a> •
+  <a href="#9-skema-google-sheets--rapikansheet">Skema Sheets</a> •
+  <a href="#12-setup-login-google-apps-script-dan-sheets">Setup Backend</a>
 </p>
 
 ---
@@ -24,22 +25,24 @@
 ## Daftar Isi
 
 1. [Tentang DebugBuddy](#1-tentang-debugbuddy)
-2. [Galeri Tampilan](#2-galeri-tampilan)
-3. [Fitur Lengkap](#3-fitur-lengkap)
-4. [Arsitektur Sistem](#4-arsitektur-sistem)
-5. [Alur Belajar & Logika Pedagogis](#5-alur-belajar--logika-pedagogis)
-6. [Kurikulum dan Daftar Soal](#6-kurikulum-dan-daftar-soal)
-7. [Peran Pengguna & Mode Akses](#7-peran-pengguna--mode-akses)
-8. [Struktur Folder Proyek](#8-struktur-folder-proyek)
-9. [Panduan Menjalankan Proyek](#9-panduan-menjalankan-proyek)
-10. [Setup Login Google, Apps Script, dan Sheets](#10-setup-login-google-apps-script-dan-sheets)
-11. [Kontrak Backend (API Endpoint)](#11-kontrak-backend-api-endpoint)
-12. [Penyimpanan Data, Privasi & Keamanan](#12-penyimpanan-data-privasi--keamanan)
-13. [Deploy ke Netlify](#13-deploy-ke-netlify)
-14. [Pengujian & Gerbang Kualitas](#14-pengujian--gerbang-kualitas)
-15. [Aturan Inti & Batasan Proyek](#15-aturan-inti--batasan-proyek)
-16. [Tanya Jawab & Pemecahan Masalah](#16-tanya-jawab--pemecahan-masalah)
-17. [Kredit Aset & Istilah](#17-kredit-aset--istilah)
+2. [Pembaruan Terbaru](#2-pembaruan-terbaru)
+3. [Galeri Tampilan (Mode Siang & Mode Malam)](#3-galeri-tampilan-mode-siang--mode-malam)
+4. [Fitur Lengkap](#4-fitur-lengkap)
+5. [Arsitektur Sistem](#5-arsitektur-sistem)
+6. [Alur Belajar & Logika Pedagogis](#6-alur-belajar--logika-pedagogis)
+7. [Kurikulum dan Daftar Soal](#7-kurikulum-dan-daftar-soal)
+8. [Peran Pengguna & Mode Akses](#8-peran-pengguna--mode-akses)
+9. [Skema Google Sheets & `rapikanSheet()`](#9-skema-google-sheets--rapikansheet)
+10. [Struktur Folder Proyek](#10-struktur-folder-proyek)
+11. [Panduan Menjalankan Proyek](#11-panduan-menjalankan-proyek)
+12. [Setup Login Google, Apps Script, dan Sheets](#12-setup-login-google-apps-script-dan-sheets)
+13. [Kontrak Backend (API Endpoint)](#13-kontrak-backend-api-endpoint)
+14. [Penyimpanan Data, Privasi & Keamanan](#14-penyimpanan-data-privasi--keamanan)
+15. [Deploy ke Netlify](#15-deploy-ke-netlify)
+16. [Pengujian & Gerbang Kualitas](#16-pengujian--gerbang-kualitas)
+17. [Aturan Inti & Batasan Proyek](#17-aturan-inti--batasan-proyek)
+18. [Tanya Jawab & Pemecahan Masalah](#18-tanya-jawab--pemecahan-masalah)
+19. [Kredit Aset & Istilah](#19-kredit-aset--istilah)
 
 ---
 
@@ -61,6 +64,7 @@ Solusi DebugBuddy:
 | Komponen | Teknologi / Detail |
 | --- | --- |
 | Front-end | React 18, Vite 6, Tailwind CSS v4, `lucide-react` |
+| Tema tampilan | **Mode Siang (Terang)** & **Mode Malam (Gelap)** (`db-tema` di `localStorage`) |
 | Font lokal | Plus Jakarta Sans + Caveat (`public/fonts/`) |
 | Bahasa pemrograman | **C** (utama, 8 topik / 39 soal) & **Python** (pendamping, 7 topik / 33 soal) |
 | Eksekusi Python | Pyodide 0.26.4 (WebAssembly) di Web Worker (`public/py-worker.js`) |
@@ -82,28 +86,113 @@ Solusi DebugBuddy:
 
 ---
 
-## 2. Galeri Tampilan
+## 2. Pembaruan Terbaru
 
-### Beranda Desktop (1440 × 900)
-Hero carousel menampilkan contoh nyata soal **C** dan **Python** dari `src/data/kurikulum.json`, lengkap dengan karakter **Adsa & Gita**, perbandingan keluaran, petunjuk awal, dan alur 3 langkah.
+Ringkasan perubahan penting terakhir di repositori ini:
 
-![Tampilan desktop beranda DebugBuddy](docs/images/hero-desktop.jpg)
+| Area | Perubahan | File Terkait |
+| --- | --- | --- |
+| **Perapian Google Sheets (`rapikanSheet()`)** | Memperbaiki bug `applyRowBanding` yang sebelumnya menimpa header hijau menjadi abu-abu. Sekarang header `#1c5c3f` (teks putih tebal, *wrap*, tinggi 38px) tetap terjaga dengan baris selang-seling putih / `#f3f7f5`, lebar kolom tetap (tidak terpotong walau sheet masih kosong), border tipis `#d7e2dc`, *freeze row* 1, filter, warna tab per kelompok (hijau/biru/kuning), dan dropdown validasi pada `pengguna.peran`, `kemajuan.status`, serta `log_interaksi.hasil`. **Aman untuk Sheet lama** (tidak menghapus baris data). | `apps-script/Code.gs` |
+| **Resolusi Konflik & Sinkronisasi Backend** | Membersihkan sisa *merge conflict* di `doPost` dan memastikan semua fitur backend terbaru (termasuk `chat_guru`, `bocorKode`, `LockService`, `keluar`, dan `pastikanSheet`) tetap utuh dan lulus cek sintaks. | `apps-script/Code.gs` |
+| **Keamanan & Privasi Lanjutan** | Akses guru *fail-closed* (wajib punya `kode_kelas` di sheet `kelas`), validasi `iss` token Google, pencabutan sesi di `CacheService` saat logout (`keluar`), rate limit tahan *race condition* dengan `LockService`, penyaringan kode bocor di server (`bocorKode()`) dan klien (`bocor()`), serta pemulihan `kemajuan_baca` dari `log_interaksi`. | `apps-script/Code.gs`, `src/api.js`, `src/App.jsx` |
+| **Ruang Mengajar & Asisten AI Guru** | Panel baca materi per topik dengan lencana jumlah error kelas, tautan langsung ke **PDF buku resmi Kemendikdasmen** dan **Katalog SIBI**, pratinjau halaman buku, serta chatbot AI khusus guru berbasis ringkasan error **anonim**. | `PustakaGuru.jsx`, `AsistenGuru.jsx`, `TeacherDashboard.jsx` |
+| **Kuis Interaktif & Animasi Alur Kode** | Kuis dengan mode **Santai** & **Tantangan** (timer 20 detik, 3 nyawa, streak ×2, bantuan eliminasi 1 opsi salah, skor tertinggi tersimpan lokal), ditambah simulasi eksekusi langkah demi langkah (`AnimasiAlur`) lengkap dengan kotak memori variabel dan layar keluaran. | `Quiz.jsx`, `AnimasiAlur.jsx`, `src/data/animasiAlur.js` |
+| **Dokumentasi & Galeri Mode Siang/Malam** | Penambahan tangkapan layar nyata untuk seluruh alur aplikasi dalam **Mode Siang (Terang)** dan **Mode Malam (Gelap)** serta diagram skema 6 sheet Google Sheets. | `README.md`, `docs/images/*` |
 
-### Tampilan Mobile (390 × 844) & Perbandingan Responsif
-
-| Mobile (390 × 844) | Perbandingan Desktop vs Mobile |
-| --- | --- |
-| ![Tampilan mobile beranda DebugBuddy](docs/images/hero-mobile.jpg) | ![Perbandingan responsif desktop dan mobile DebugBuddy](docs/images/overview-responsive.jpg) |
+> **Peringatan keamanan Script Properties:** di `apps-script/Code.gs`, fungsi `prop('...')` wajib menerima **nama kunci** (`'SHEET_ID'`, `'GOOGLE_CLIENT_ID'`, `'GEMINI_MODEL'`, `'GEMINI_KEY'`), **bukan** nilai asli. Jangan pernah menempelkan API key Gemini langsung ke dalam kode.
 
 ---
 
-## 3. Fitur Lengkap
+## 3. Galeri Tampilan (Mode Siang & Mode Malam)
 
-Seluruh fase rencana v2 (Fase 0 sampai 4) serta pembaruan Ruang Mengajar, Asisten AI Guru, AnimasiAlur, dan Kuis interaktif sudah terimplementasi di kode.
+Seluruh halaman mendukung **Mode Siang (Terang)** dan **Mode Malam (Gelap)** yang dapat diganti kapan saja lewat tombol bulan/matahari di pojok kanan atas (`db-tema` di `localStorage`).
+
+### 3.1 Beranda & Hero Carousel (1440 × 900)
+Menampilkan contoh nyata soal **C** dan **Python** dari `src/data/kurikulum.json`, karakter **Adsa & Gita**, perbandingan keluaran, petunjuk awal, dan tombol cepat menuju Latihan, Buku panduan, atau Guru.
+
+| Mode Siang (Terang) | Mode Malam (Gelap) |
+| :---: | :---: |
+| ![Beranda DebugBuddy Mode Siang](docs/images/hero-siang.jpg) | ![Beranda DebugBuddy Mode Malam](docs/images/hero-malam.jpg) |
+
+### 3.2 Pilih Bahasa (C Utama & Python Pendamping)
+Setelah menekan **Mulai latihan** dan memilih **Kelas X** (Kelas XI/XII tampil sebagai *Segera hadir*), siswa memilih bahasa pemrograman yang ingin dipelajari.
+
+| Mode Siang (Terang) | Mode Malam (Gelap) |
+| :---: | :---: |
+| ![Pilih Bahasa Mode Siang](docs/images/belajar-siang.jpg) | ![Pilih Bahasa Mode Malam](docs/images/belajar-malam.jpg) |
+
+### 3.3 Daftar Topik (Bahasa C — 8 Topik Sesuai Bab 2)
+Setiap topik menampilkan nomor urut, rujukan halaman buku resmi Informatika SMA/SMK Kelas X Edisi Revisi 2023, serta progres jumlah soal selesai.
+
+| Mode Siang (Terang) | Mode Malam (Gelap) |
+| :---: | :---: |
+| ![Daftar Topik C Mode Siang](docs/images/topik-siang.jpg) | ![Daftar Topik C Mode Malam](docs/images/topik-malam.jpg) |
+
+### 3.4 Halaman Materi & Rujukan Buku Resmi
+Sebelum berlatih, siswa dapat membaca ringkasan tujuan dan penjelasan konsep, atau membuka tautan langsung ke **Buku resmi (PDF)**.
+
+| Mode Siang (Terang) | Mode Malam (Gelap) |
+| :---: | :---: |
+| ![Halaman Materi Mode Siang](docs/images/materi-siang.jpg) | ![Halaman Materi Mode Malam](docs/images/materi-malam.jpg) |
+
+### 3.5 Animasi Alur Kode & Contoh Kode Interaktif
+Simulasi eksekusi baris demi baris (*Mundur / Putar / Maju / Ulang*) yang menampilkan narasi proses, isi kotak memori variabel, layar keluaran, serta contoh kode yang bisa langsung dicoba.
+
+| Mode Siang (Terang) | Mode Malam (Gelap) |
+| :---: | :---: |
+| ![Animasi Alur Kode Mode Siang](docs/images/animasi-siang.jpg) | ![Animasi Alur Kode Mode Malam](docs/images/animasi-malam.jpg) |
+
+### 3.6 Daftar Soal per Topik
+Menampilkan tingkat kesulitan (`Level 0` s.d. `Level 3`), status penyelesaian (`Belum` / `Dicoba` / `Selesai`), dan ringkasan tugas setiap soal.
+
+| Mode Siang (Terang) | Mode Malam (Gelap) |
+| :---: | :---: |
+| ![Daftar Soal Mode Siang](docs/images/daftar-soal-siang.jpg) | ![Daftar Soal Mode Malam](docs/images/daftar-soal-malam.jpg) |
+
+### 3.7 Ruang Latihan: Editor Dracula + Tutor Adsa
+Area inti tempat siswa menulis dan menjalankan kode C/Python, membaca pesan error ramah, menggunakan fitur **Tebak Baris** atau **Telusur Variabel** (Python), serta berdiskusi bertahap bersama **Adsa**.
+
+| Mode Siang (Terang) | Mode Malam (Gelap) |
+| :---: | :---: |
+| ![Ruang Latihan Mode Siang](docs/images/latihan-siang.jpg) | ![Ruang Latihan Mode Malam](docs/images/latihan-malam.jpg) |
+
+### 3.8 Kuis Interaktif (Mode Santai & Tantangan)
+Kuis diagnostik miskonsepsi dengan pilihan mode **Santai** (tanpa timer) dan **Tantangan** (timer 20 detik, 3 nyawa, streak ×2, bantuan eliminasi 1 opsi salah, serta penyimpanan skor tertinggi lokal).
+
+| Mode Siang (Terang) | Mode Malam (Gelap) |
+| :---: | :---: |
+| ![Kuis Interaktif Mode Siang](docs/images/kuis-siang.jpg) | ![Kuis Interaktif Mode Malam](docs/images/kuis-malam.jpg) |
+
+### 3.9 Dashboard Analitik Guru (Ringkasan Kelas)
+Menampilkan filter kelas/topik/tanggal, 4 kartu metrik utama (siswa tercatat, rata-rata selesai, total percobaan, topik tersulit), grafik batang **Jenis error**, **Konsep sulit**, topik dengan salah terbanyak, serta ekspor **3 CSV rapi**.
+
+| Mode Siang (Terang) | Mode Malam (Gelap) |
+| :---: | :---: |
+| ![Dashboard Guru Mode Siang](docs/images/guru-siang.jpg) | ![Dashboard Guru Mode Malam](docs/images/guru-malam.jpg) |
+
+### 3.10 Ruang Mengajar & Asisten AI Guru
+Ruang khusus guru untuk menelaah materi per topik yang sudah ditandai lencana jumlah error kelas, membuka **PDF buku resmi** / **Katalog SIBI**, pratinjau halaman buku, dan berkonsultasi dengan **Asisten AI Guru** (berbasis data anonim).
+
+| Mode Siang (Terang) | Mode Malam (Gelap) |
+| :---: | :---: |
+| ![Ruang Mengajar Mode Siang](docs/images/ruang-mengajar-siang.jpg) | ![Ruang Mengajar Mode Malam](docs/images/ruang-mengajar-malam.jpg) |
+
+### 3.11 Tampilan Mobile (390 × 844) & Perbandingan Responsif
+
+| Mobile Siang (390 × 844) | Mobile Malam (390 × 844) |
+| :---: | :---: |
+| ![Beranda Mobile Mode Siang](docs/images/mobile-siang.jpg) | ![Beranda Mobile Mode Malam](docs/images/mobile-malam.jpg) |
+
+![Perbandingan responsif desktop dan mobile DebugBuddy](docs/images/overview-responsive.jpg)
+
+---
+
+## 4. Fitur Lengkap
 
 | Area | Fitur Utama | File Terkait |
 | --- | --- | --- |
 | **Beranda & Panduan** | Hero carousel C/Python (auto-geser 8 detik, panah, titik, swipe, keyboard), karakter Adsa & Gita, tombol **Buku panduan** (dialog), panduan 4 langkah di tab Latihan. | `Hero.jsx`, `BukuPanduan.jsx`, `Panduan.jsx`, `Adsa.jsx`, `Gita.jsx` |
+| **Tema Siang / Malam** | Sakelar mode terang & gelap di seluruh komponen (`document.documentElement.classList.toggle('dark')`), tersimpan di `localStorage` (`db-tema`), mengikuti preferensi sistem saat kunjungan pertama. | `App.jsx`, `src/styles.css` |
 | **Alur Belajar & Materi** | Pilih kelas (X aktif; XI/XII *Segera hadir*), pilih bahasa (C/Python), 15 topik sesuai buku resmi, rujukan halaman, contoh kode, dan 2 soal cek paham per topik. | `Belajar.jsx`, `Materi.jsx`, `src/data/kurikulum.json`, `src/data/topik/` |
 | **Animasi Alur Kode** | Visualisasi eksekusi kode langkah demi langkah (*Putar / Jeda / Maju / Mundur / Ulang*) menampilkan baris aktif, narasi, kotak memori variabel, dan layar keluaran. | `AnimasiAlur.jsx`, `src/data/animasiAlur.js` |
 | **Editor & Runner Kode** | Pewarnaan sintaks C/Python (Dracula-style), gutter nomor baris, **penanda baris error otomatis**, perbandingan keluaran dua kolom, fitur **Tebak Baris**, dan pesan ramah dari `errorRamah.json`. | `CodeEditor.jsx`, `CodeRunner.jsx`, `highlight.js`, `latihan.js`, `errorRamah.json` |
@@ -116,29 +205,48 @@ Seluruh fase rencana v2 (Fase 0 sampai 4) serta pembaruan Ruang Mengajar, Asiste
 | **Asisten AI Guru** | Panel chat AI khusus guru yang tersambung dengan topik aktif dan ringkasan error kelas **secara anonim** (tanpa nama/email/ID siswa). | `AsistenGuru.jsx`, `apps-script/Code.gs` (`chat_guru`) |
 | **Audio BGM & SFX** | Musik latar dan efek suara CC0 di `public/audio/` dengan panel 3 slider (utama, musik, efek) + tombol bisu, tersimpan di `localStorage`, dilengkapi cadangan sintesis Web Audio. | `AudioPanel.jsx`, `src/audio.js`, `docs/CREDITS.md` |
 
-> **Catatan penting:** `src/data/prompts/tutor.txt` hanya salinan acuan. Prompt sistem yang benar-benar dipakai saat runtime berada di `apps-script/Code.gs` (`SISTEM.c` dan `SISTEM.python`).
+> **Catatan penting:** `src/data/prompts/tutor.txt` hanya salinan acuan. Prompt sistem yang benar-benar dipakai saat runtime berada di `apps-script/Code.gs` (`SISTEM.c`, `SISTEM.python`, dan `SISTEM.guru`).
 
 ---
 
-## 4. Arsitektur Sistem
+## 5. Arsitektur Sistem
 
 ![Diagram Arsitektur Sistem DebugBuddy](docs/images/arsitektur-sistem.svg)
+
+### Alur Data End-to-End
+
+1. **Siswa membuka aplikasi** → React memuat kurikulum dari `src/data/topik/{c,python}/*.json`.
+2. **Eksekusi kode nyata** → Kode Python dikirim ke Web Worker (`public/py-worker.js`, Pyodide); kode C dikompilasi via Wandbox API (`runC` di `CodeRunner.jsx`).
+3. **Evaluasi deterministik di browser** → `classifyError.js` menentukan jenis error & miskonsepsi, `latihan.js` membandingkan keluaran & menandai nomor baris error, `adaptRules.js` menjalankan aturan A3–A5.
+4. **Permintaan petunjuk AI (opsional)** → `src/api.js` mengirim `POST` (`Content-Type: text/plain`) ke `VITE_GAS_URL` membawa `sesi_token`, kode, bahasa, keluaran nyata, jenis error, dan level (tanpa identitas).
+5. **Verifikasi & penjagaan di Apps Script** → `Code.gs` memvalidasi `sesi_token`, memeriksa batas laju (`LockService`), menyaring field via `susunPayloadGemini()`, memanggil Gemini API, dan menyaring respons lewat `bocorKode()`.
+6. **Pencatatan & sinkronisasi** → Kemajuan dan log disimpan ke Google Sheets (`kemajuan`, `log_interaksi`, `log_kuis`) memakai `user_id` acak (atau `localStorage` pada Mode Demo).
+7. **Analitik & Ruang Mengajar Guru** → Dashboard Guru memanggil `stats` / `daftar_siswa` / `ekspor` / `chat_guru` yang dibatasi secara *fail-closed* berdasarkan `email_guru` di sheet `kelas`.
 
 ### Pembagian Tanggung Jawab
 
 | Lapisan | Tanggung Jawab | Batasan Ketat |
 | --- | --- | --- |
 | **Browser (React + JS)** | Render UI, eksekusi Python (Pyodide), panggil Wandbox (C), klasifikasi error, aturan A1–A6, filter kebocoran jawaban, log lokal. | **Tidak boleh** menyimpan kunci Gemini atau menentukan peran user sendiri. |
-| **Google Apps Script** | Verifikasi ID token Google, manajemen `sesi_token`, filter privasi `susunPayloadGemini()`, batas laju hint (`cekBatasHint`), baca/tulis Sheets. | **Tidak boleh** mengambil keputusan adaptasi pedagogis A1–A6. |
+| **Google Apps Script** | Verifikasi ID token Google, manajemen `sesi_token`, filter privasi `susunPayloadGemini()`, batas laju hint (`cekBatasHint`), baca/tulis Sheets, `rapikanSheet()`. | **Tidak boleh** mengambil keputusan adaptasi pedagogis A1–A6. |
 | **Gemini API** | Merangkai kalimat petunjuk tutor C/Python dan menjawab diskusi guru dari ringkasan anonim. | **Tidak pernah** menerima nama, email, atau `user_id` siswa. |
 | **Google Sheets** | Menyimpan data `pengguna`, `kelas`, `kemajuan`, `log_interaksi`, `log_kuis`, dan `bank_soal`. | Nama & email **hanya** ada di sheet `pengguna`. |
 | **Pyodide / Wandbox** | Menjalankan kode Python (lokal di Web Worker) dan kode C (via internet). | Tidak menerima data identitas siswa. |
 
 ---
 
-## 5. Alur Belajar & Logika Pedagogis
+## 6. Alur Belajar & Logika Pedagogis
 
 ![Alur Belajar Siswa dan Tangga Petunjuk Adaptif](docs/images/alur-belajar-adaptif.svg)
+
+### Langkah Belajar Siswa di Aplikasi
+
+1. **Beranda (`Hero`)** — Melihat contoh debugging C/Python atau membuka dialog **Buku panduan**.
+2. **Pilih Kelas & Bahasa (`Belajar`)** — Memilih Kelas X, lalu **C** (utama) atau **Python** (pendamping).
+3. **Pilih Topik & Baca Materi (`Materi` + `AnimasiAlur`)** — Mempelajari tujuan, penjelasan, simulasi alur kode langkah demi langkah, contoh kode, dan cek paham.
+4. **Latihan Debugging (`CodeEditor` + `CodeRunner` + `TutorChat`)** — Menjalankan kode nyata, melihat baris error yang disorot otomatis, mencoba **Tebak Baris**, dan meminta petunjuk bertingkat ke **Adsa**.
+5. **Kuis Diagnostik (`Quiz`)** — Menguji pemahaman miskonsepsi di mode **Santai** atau **Tantangan**.
+6. **Evaluasi Guru (`TeacherDashboard` + `PustakaGuru` + `AsistenGuru`)** — Guru memantau grafik error kelas, membaca topik dengan badge jumlah salah, berdiskusi dengan AI anonim, dan mengekspor 3 CSV.
 
 ### Aturan Adaptasi (A1–A6)
 
@@ -164,13 +272,13 @@ Semua keputusan adaptasi dijalankan secara deterministik oleh JavaScript di `src
 | *Off-by-one* | `i < n` atau `range(1, n)` padahal perlu sampai `n` | `batas_range` |
 | *Infinite loop* | Variabel perulangan `while` tidak diperbarui hingga waktu habis | `while_tanpa_pembaruan` |
 
-### Penjaga Kebocoran Jawaban (`bocor()`)
+### Penjaga Kebocoran Jawaban (`bocor()` & `bocorKode()`)
 
-Sebelum teks petunjuk dari Gemini ditampilkan ke siswa, `src/logic/hintLadder.js` memeriksa apakah respons mengandung pola kode perbaikan lengkap. Jika terdeteksi bocor, sistem otomatis memakai petunjuk lokal yang aman dari data soal.
+Sebelum teks petunjuk dari Gemini ditampilkan ke siswa, baik **server** (`bocorKode()` di `apps-script/Code.gs`) maupun **browser** (`bocor()` di `src/logic/hintLadder.js`) memeriksa apakah respons mengandung pola kode perbaikan lengkap pada Level 1–3. Jika terdeteksi bocor, sistem otomatis memakai petunjuk lokal yang aman dari data soal.
 
 ---
 
-## 6. Kurikulum dan Daftar Soal
+## 7. Kurikulum dan Daftar Soal
 
 Total saat ini: **15 topik aktif (Kelas X)** dan **72 soal latihan** (ditambah **5 soal kuis diagnostik** di `src/data/kuis.json`). Kelas XI dan XII ditampilkan sebagai *Segera hadir*.
 
@@ -205,7 +313,7 @@ Total saat ini: **15 topik aktif (Kelas X)** dan **72 soal latihan** (ditambah *
 
 ---
 
-## 7. Peran Pengguna & Mode Akses
+## 8. Peran Pengguna & Mode Akses
 
 ![Pembagian Peran Siswa, Guru, dan Dev](docs/images/peran-dan-fitur.svg)
 
@@ -215,12 +323,37 @@ Peran (`siswa`, `guru`, `dev`) ditentukan **sepenuhnya oleh server** dari sheet 
 
 | Kondisi `.env` | Perilaku Aplikasi |
 | --- | --- |
-| `VITE_GAS_URL` atau `VITE_GOOGLE_CLIENT_ID` **kosong** | **Mode Demo aktif otomatis** tanpa wajib login. Semua latihan, materi, animasi, kuis, dan audio tetap berjalan; log disimpan di `localStorage`; petunjuk memakai fallback lokal. |
+| `VITE_GAS_URL` atau `VITE_GOOGLE_CLIENT_ID` **kosong** | **Mode Demo aktif otomatis** tanpa wajib login. Semua latihan, materi, animasi, kuis, dashboard demo, dan audio tetap berjalan; log disimpan di `localStorage`; petunjuk memakai fallback lokal. |
 | Keduanya **diisi lengkap** | **Mode Terhubung aktif.** Wajib login Google; kemajuan tersinkron lintas perangkat via Sheets; tutor & Asisten AI Guru memanggil Gemini; Dashboard Guru membaca data kelas dari server. |
 
 ---
 
-## 8. Struktur Folder Proyek
+## 9. Skema Google Sheets & `rapikanSheet()`
+
+![Skema 6 Sheet Google Sheets dan rapikanSheet](docs/images/skema-sheets.svg)
+
+Database DebugBuddy terdiri dari **6 sheet** yang dikelompokkan dengan warna tab otomatis saat menjalankan `setup()` atau `rapikanSheet()` di `apps-script/Code.gs`:
+
+- **Tab Hijau (`#1c5c3f`) — Data Inti:** `pengguna`, `kelas`, `kemajuan`.
+- **Tab Biru (`#2b6cb0`) — Log Aktivitas:** `log_interaksi`, `log_kuis`.
+- **Tab Kuning (`#b7791f`) — Cadangan Soal:** `bank_soal`.
+
+### Yang Dikerjakan `rapikanSheet()` (Aman untuk Sheet Lama)
+
+1. Menghapus banding abu-abu lama dan memasang ulang header hijau `#1c5c3f` (teks putih tebal, *wrap text*, tinggi 38px) dengan baris selang-seling putih / `#f3f7f5`.
+2. Mengatur lebar kolom tetap per nama kolom agar tidak sempit/terpotong walau baris data masih kosong.
+3. Memberikan border tipis `#d7e2dc`, *freeze row* 1, filter otomatis, dan warna tab per kelompok sheet.
+4. Memasang dropdown validasi data pada:
+   - `pengguna` kolom `peran`: `siswa`, `guru`, `dev`
+   - `kemajuan` kolom `status`: `belum`, `dicoba`, `selesai`
+   - `log_interaksi` kolom `hasil`: `benar`, `salah`, `petunjuk`, `tanya`, `tebak_baris`
+5. **Tidak menghapus atau mengubah baris data lama.**
+
+> **Catatan:** pastikan urutan kolom di Sheet lama sudah sesuai konstanta `KOLOM` di `apps-script/Code.gs` sebelum menjalankan `rapikanSheet()`, dan biarkan baris data siswa terisi alami dari aplikasi (jangan diisi data palsu agar statistik guru tetap bersih). Sheet **`kelas`** boleh Anda isi sendiri terlebih dahulu (`kode_kelas`, `nama_kelas`, `email_guru`).
+
+---
+
+## 10. Struktur Folder Proyek
 
 ```text
 debugbuddy/
@@ -234,12 +367,12 @@ debugbuddy/
 ├─ DESIGN.md                        Sistem desain, warna, tipografi
 ├─ AGENTS.md                        Catatan aturan untuk agen/kontributor
 ├─ apps-script/
-│  └─ Code.gs                       Backend Web App: auth, Gemini, Sheets, CSV, AI Guru
+│  └─ Code.gs                       Backend Web App: auth, Gemini, Sheets, rapikanSheet, CSV, AI Guru
 ├─ docs/
 │  ├─ CREDITS.md                    Lisensi & kredit aset audio CC0
 │  ├─ panduan-guru.md               Panduan guru & kunci jawaban (PRIVAT, jangan diimpor!)
 │  ├─ rancangan-v2.md               Rancangan teknis fase 0–4
-│  ├─ images/                       Banner, tangkapan layar, & diagram SVG untuk README
+│  ├─ images/                       Banner, diagram SVG, & galeri tangkapan layar Siang/Malam
 │  └─ tangkapan-layar/              Arsip perbandingan tampilan fase 0
 ├─ public/
 │  ├─ py-worker.js                  Web Worker Pyodide + pelacak sys.settrace
@@ -247,10 +380,10 @@ debugbuddy/
 │  └─ fonts/                        Font lokal Plus Jakarta Sans & Caveat
 ├─ src/
 │  ├─ main.jsx                      Titik masuk React
-│  ├─ App.jsx                       State utama, header, navigasi tab, alur latihan
+│  ├─ App.jsx                       State utama, header, tema Siang/Malam, navigasi tab, alur latihan
 │  ├─ api.js                        Pemanggil Apps Script, sesi_token, draf kode, log
 │  ├─ audio.js                      Pengelola volume BGM/SFX & cadangan sintesis Web Audio
-│  ├─ styles.css                    Tailwind v4 + token warna + animasi
+│  ├─ styles.css                    Tailwind v4 + token warna Siang/Malam + animasi
 │  ├─ components/
 │  │  ├─ Hero.jsx                   Beranda + hero carousel C/Python
 │  │  ├─ BukuPanduan.jsx            Dialog buku panduan siswa
@@ -307,7 +440,7 @@ debugbuddy/
 
 ---
 
-## 9. Panduan Menjalankan Proyek
+## 11. Panduan Menjalankan Proyek
 
 ### Prasyarat
 
@@ -342,7 +475,7 @@ Buka URL yang tampil di terminal (biasanya `http://localhost:5173`).
 
 ---
 
-## 10. Setup Login Google, Apps Script, dan Sheets
+## 12. Setup Login Google, Apps Script, dan Sheets
 
 Ikuti 6 langkah ini jika ingin mengaktifkan **login Google, Gemini AI, penyimpanan lintas perangkat, dan Dashboard Guru berbasis server**.
 
@@ -359,8 +492,8 @@ Ikuti 6 langkah ini jika ingin mengaktifkan **login Google, Gemini AI, penyimpan
 
 ### Langkah 3 — Siapkan Google Sheets & Apps Script
 1. Buat file Google Sheets baru, catat **ID spreadsheet** dari URL-nya.
-2. Buka *Extensions* → *Apps Script*, lalu tempel isi file `apps-script/Code.gs`.
-3. Buka *Project Settings* → **Script Properties**, tambahkan:
+2. Buka *Extensions* → *Apps Script*, lalu tempel seluruh isi file `apps-script/Code.gs`.
+3. Buka *Project Settings* → **Script Properties**, tambahkan **nama kunci** persis seperti tabel berikut:
 
 | Kunci | Nilai | Wajib? |
 | --- | --- | :---: |
@@ -370,10 +503,11 @@ Ikuti 6 langkah ini jika ingin mengaktifkan **login Google, Gemini AI, penyimpan
 | `GOOGLE_CLIENT_ID` | Sama persis dengan `VITE_GOOGLE_CLIENT_ID` | Ya |
 | `DOMAIN_DIIZINKAN` | Batasi domain email (mis. `sekolah.sch.id`) | Opsional |
 
-### Langkah 4 — Jalankan `setup()` & Deploy Web App
-1. Di editor Apps Script, jalankan fungsi **`setup()`** sekali. Ini otomatis membuat 6 sheet:
-   - `pengguna`, `kelas`, `kemajuan`, `log_interaksi`, `log_kuis`, dan `bank_soal`.
-2. Klik *Deploy* → *New deployment* → pilih *Web app*:
+> **Penting:** Jangan mengubah `prop('SHEET_ID')` atau `prop('GEMINI_KEY')` di dalam kode menjadi nilainya langsung — `getProperty(...)` hanya membaca berdasarkan **nama kunci**.
+
+### Langkah 4 — Jalankan `setup()` (atau `rapikanSheet()`) & Deploy Web App
+1. Di editor Apps Script, pilih fungsi **`setup`** lalu klik **Run** sekali. Ini otomatis membuat 6 sheet dan memanggil **`rapikanSheet()`** untuk merapikan tampilan dan validasi dropdown. (Jika semua sheet sudah ada dan Anda hanya ingin merapikan tampilannya, jalankan **`rapikanSheet`**.)
+2. Klik *Deploy* → *New deployment* (atau *Manage deployments → Edit → New version* jika memperbarui) → pilih *Web app*:
    - **Execute as:** `Me`
    - **Who has access:** `Anyone`
 3. Salin URL Web App yang berakhiran `/exec`.
@@ -391,7 +525,7 @@ Restart `npm run dev` (atau deploy ulang di Netlify) setelah mengubah `.env`.
 
 ---
 
-## 11. Kontrak Backend (API Endpoint)
+## 13. Kontrak Backend (API Endpoint)
 
 Front-end selalu mengirim `POST` ke `VITE_GAS_URL` dengan `Content-Type: text/plain` (untuk menghindari *preflight* CORS) berisi JSON `{ action, sesi_token, ... }`.
 
@@ -400,7 +534,7 @@ Front-end selalu mengirim `POST` ke `VITE_GAS_URL` dengan `Content-Type: text/pl
 | `masuk` | Tidak (`id_token`) | Semua | Verifikasi ID token Google (`aud`, `iss`, `exp`, `email_verified`), kembalikan `sesi_token` & `profil` |
 | `keluar` | Ya | Semua | Cabut `sesi_token` dari `CacheService` di server |
 | `profil` | Ya | Semua | Simpan `kelas` & `kode_kelas` setelah persetujuan awal |
-| `kemajuan_baca` | Ya | Semua | Ambil progres soal user dari sheet `kemajuan` |
+| `kemajuan_baca` | Ya | Semua | Ambil progres soal user dari sheet `kemajuan` (pulih otomatis dari `log_interaksi`) |
 | `kemajuan_simpan` | Ya | Semua | Simpan progres soal user ke sheet `kemajuan` (allowlist `status`, `soal_id`, batas angka) |
 | `hint` | Ya | Semua | Minta petunjuk bertingkat ke Gemini (`cekBatasHint` + `LockService`, filter privasi, `bocorKode`) |
 | `feedback` | Ya | Semua | Minta umpan balik AI atas keluaran kode nyata (`bocorKode` server-side) |
@@ -413,7 +547,7 @@ Front-end selalu mengirim `POST` ke `VITE_GAS_URL` dengan `Content-Type: text/pl
 
 ---
 
-## 12. Penyimpanan Data, Privasi & Keamanan
+## 14. Penyimpanan Data, Privasi & Keamanan
 
 ### Penyimpanan di Browser
 
@@ -423,6 +557,7 @@ Front-end selalu mengirim `POST` ke `VITE_GAS_URL` dengan `Content-Type: text/pl
 | `sessionStorage` | `db-profil-akun` | Info profil tampilan sesi |
 | `sessionStorage` | `db-draf-kode` | Draf kode yang sedang ditulis siswa per `soalId` |
 | `localStorage` | `db-log` | Salinan log interaksi & kuis lokal (untuk mode demo & cadangan) |
+| `localStorage` | `db-tema` | Pilihan tema (`terang` / `gelap`) |
 | `localStorage` | `db-audio` | Preferensi volume utama, musik, efek, dan status bisu |
 | `localStorage` | `db-kuis-best-v1` | Skor tertinggi Kuis mode Tantangan |
 
@@ -450,6 +585,7 @@ Front-end selalu mengirim `POST` ke `VITE_GAS_URL` dengan `Content-Type: text/pl
 | Prioritas | Area | Catatan Tindak Lanjut |
 | --- | --- | --- |
 | Tinggi (jika publik) | `docs/panduan-guru.md` & `tools/solusi/` | Pastikan repo GitHub **private** dan pindahkan panduan guru ke Google Docs privat. |
+| Tinggi (bila pernah ter-ekspos) | `GEMINI_KEY` | Jika API key pernah tertempel di kode/chat, segera **revoke & buat ulang** di Google AI Studio lalu simpan hanya di Script Properties. |
 | Sedang | `netlify.toml` | Tambahkan *security headers* (`Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`). |
 | Sedang | `log`, `kemajuan_simpan`, `profil` | Tambahkan *rate limit* untuk mencegah spam baris Sheets atau tebak `kode_kelas`. |
 | Sedang | Pencabutan peran | Sesi cache berlaku 6 jam; penurunan peran `guru → siswa` baru berlaku setelah sesi habis atau logout. |
@@ -463,7 +599,7 @@ Repositori ini juga menyertakan **39 skill keamanan siber** (`01-recon-osint` hi
 
 ---
 
-## 13. Deploy ke Netlify
+## 15. Deploy ke Netlify
 
 Proyek sudah menyertakan [netlify.toml](netlify.toml) dengan konfigurasi:
 - **Build command:** `npm run build`
@@ -479,7 +615,7 @@ Langkah deploy:
 
 ---
 
-## 14. Pengujian & Gerbang Kualitas
+## 16. Pengujian & Gerbang Kualitas
 
 Jalankan pengujian otomatis dengan:
 
@@ -501,7 +637,7 @@ Suite uji (`tests/*.test.js`) menggunakan `node --test`:
 
 ---
 
-## 15. Aturan Inti & Batasan Proyek
+## 17. Aturan Inti & Batasan Proyek
 
 Aturan yang **tidak boleh dilanggar** (sesuai [PRD.md](PRD.md) bagian 5 dan [AGENTS.md](AGENTS.md)):
 
@@ -520,12 +656,24 @@ Batasan yang perlu diketahui:
 
 ---
 
-## 16. Tanya Jawab & Pemecahan Masalah
+## 18. Tanya Jawab & Pemecahan Masalah
 
 <details>
 <summary><b>Kenapa tombol Login Google tidak muncul?</b></summary>
 
 Pastikan `VITE_GOOGLE_CLIENT_ID` sudah diisi di `.env` dan server dev sudah di-restart. Jika memang sengaja kosong, DebugBuddy berjalan dalam **Mode Demo** tanpa login. Pastikan juga `http://localhost:5173` sudah terdaftar di *Authorized JavaScript origins* Google Cloud Console.
+</details>
+
+<details>
+<summary><b>Kenapa Sheet masih terlihat kosong setelah menjalankan <code>setup()</code> / <code>rapikanSheet()</code>?</b></summary>
+
+`setup()` dan `rapikanSheet()` hanya menyiapkan struktur kolom, header hijau `#1c5c3f`, warna tab, filter, *freeze row* 1, dan dropdown validasi. Baris data baru terisi otomatis setelah ada siswa yang login dan mengerjakan latihan. Jangan mengisi baris palsu agar statistik Dashboard Guru tetap akurat — yang boleh Anda isi lebih dulu hanya sheet **`kelas`**.
+</details>
+
+<details>
+<summary><b>Kenapa request Apps Script gagal padahal saya sudah mengisi ID/Key di dalam <code>prop('...')</code>?</b></summary>
+
+Fungsi `prop()` membaca **nama kunci** dari Script Properties, bukan nilainya langsung. Pastikan di kode tetap tertulis `prop('SHEET_ID')`, `prop('GOOGLE_CLIENT_ID')`, `prop('GEMINI_MODEL')`, dan `prop('GEMINI_KEY')`, sementara nilainya disimpan di **Project Settings → Script Properties**.
 </details>
 
 <details>
@@ -549,12 +697,12 @@ Tidak ada menu ubah peran di aplikasi demi keamanan. Pengembang (`dev`) harus me
 <details>
 <summary><b>Saya sudah mengubah prompt di <code>src/data/prompts/tutor.txt</code>, kok tidak berubah?</b></summary>
 
-File tersebut hanya salinan dokumentasi. Prompt aktif berada di `apps-script/Code.gs` pada objek `SISTEM.c` dan `SISTEM.python`. Setelah mengubah `Code.gs`, lakukan **Deploy → Manage deployments → Edit → New version**.
+File tersebut hanya salinan dokumentasi. Prompt aktif berada di `apps-script/Code.gs` pada objek `SISTEM.c`, `SISTEM.python`, dan `SISTEM.guru`. Setelah mengubah `Code.gs`, lakukan **Deploy → Manage deployments → Edit → New version**.
 </details>
 
 ---
 
-## 17. Kredit Aset & Istilah
+## 19. Kredit Aset & Istilah
 
 ### Kredit Audio (CC0 1.0 — Domain Publik)
 Rincian lengkap ada di [docs/CREDITS.md](docs/CREDITS.md).
