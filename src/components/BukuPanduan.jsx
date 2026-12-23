@@ -46,7 +46,7 @@ export default function BukuPanduan({ buka, onTutup }) {
           </div>
           <div className="rounded-2xl border border-garis bg-latar p-3.5 text-sm">
             <p className="font-bold">Tombol lain</p>
-            <p className="mt-1 leading-relaxed text-redup"><b>Kuis</b> untuk menguji pemahaman, <b>Guru</b> untuk rekap aktivitas dan unduh CSV, ikon bulan/matahari untuk tema, dan ikon suara untuk efek bunyi.</p>
+            <p className="mt-1 leading-relaxed text-redup"><b>Kuis</b> untuk menguji pemahaman, <b>Guru</b> untuk rekap aktivitas dan unduh CSV, ikon bulan/matahari untuk tema, dan ikon speaker untuk mengatur volume musik serta efek suara.</p>
           </div>
         </div>
 

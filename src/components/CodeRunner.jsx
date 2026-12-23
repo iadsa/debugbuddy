@@ -12,7 +12,7 @@ export function useRunner() {
   }
   useEffect(() => { buat(); return () => w.current.terminate() }, [])
   // Kasus uji dijalankan berurutan pada satu worker agar balasan tidak tertukar.
-  const run = (kode, stdin) => {
+  const run = (kode, stdin, trace = false) => {
     const kerja = () => new Promise(res => {
       const t = setTimeout(() => {
         tunggu.current = null
@@ -20,7 +20,7 @@ export function useRunner() {
         res({ timeout: true, output: '', error: 'Waktu eksekusi habis (5 detik). Perulangan mungkin tidak berhenti.' })
       }, 5000)
       tunggu.current = data => { clearTimeout(t); res(data) }
-      w.current.postMessage({ kode, stdin })
+      w.current.postMessage({ kode, stdin, trace })
     })
     const hasil = antre.current.then(kerja)
     antre.current = hasil.catch(() => {})

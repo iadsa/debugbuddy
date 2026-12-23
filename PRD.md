@@ -135,6 +135,8 @@ Prototipe mencakup kelas X untuk bahasa C (utama) dan Python (pendamping). Kelas
 - Kode siswa dibatasi panjangnya agar respons Apps Script tetap cepat.
 - Kode Python dieksekusi di browser (Pyodide); kode C dikompilasi lewat API publik Wandbox dari browser sehingga butuh internet.
 - Materi dan soal ditulis orisinal mengikuti pola buku; tidak menyalin teks buku. Seluruh soal harus ditinjau guru sebelum dipakai di kelas.
+- Berkas audio berlisensi CC0 (Kenney Interface Sounds dan Calm Loop; judul, pembuat, URL, dan lisensi dicatat di `docs/CREDITS.md`). BGM baru mulai setelah interaksi pertama, berhenti saat tab tersembunyi, dan SFX memakai sintesis Web Audio sebagai cadangan bila berkas gagal dimuat.
+- Slide hero carousel dibaca dari `contoh` per bahasa di `src/data/kurikulum.json`, sehingga menambah bahasa cukup menambah data.
 - Repo harus private; panduan guru disimpan di Google Docs privat, bukan di repo.
 
 ## 5. Kebutuhan fungsional
@@ -287,13 +289,13 @@ Front-end memutuskan hal yang pasti (eksekusi kode, klasifikasi error, aturan ad
 
 ```
 debugbuddy/
-  src/components/   CodeEditor, CodeRunner, TutorChat, Quiz, TeacherDashboard, Hero, AudioPanel
-  src/logic/        classifyError.js, adaptRules.js, hintLadder.js, lokasiError.js
+  src/components/   CodeEditor, CodeRunner, TracePanel, TutorChat, Quiz, TeacherDashboard, Hero, AudioPanel
+  src/logic/        classifyError.js, adaptRules.js, hintLadder.js, latihan.js, highlight.js, csv.js
   src/data/         kurikulum.json, topik/<bahasa>/<id>.json, misconceptions.json, errorRamah.json
   apps-script/      Code.gs (masuk, profil, kemajuan_simpan, kemajuan_baca, hint, log, stats, ekspor, daftar_siswa)
   tools/solusi/     solusi referensi <id>.py dan <id>.c (tidak ikut bundle)
-  tests/            logic.test.js, soal.test.js, csv.test.js, lokasiError.test.js
-  public/audio/     berkas BGM dan SFX
+  tests/            logic, bahasa, highlight, csv, latihan, privasi, soal, tanya, audio (.test.js)
+  public/audio/     berkas BGM dan SFX CC0 (kredit di docs/CREDITS.md)
 ```
 
 ## 9. Model data dan kontrak API

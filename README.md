@@ -21,10 +21,10 @@ Rancangan v2 mengubah arah produk: C menjadi bahasa utama (sesuai Bab 2 buku Inf
 | 0 | Ikon browser, warna kuning, teks hero dari data bahasa | Selesai |
 | 1 | Kurikulum, materi, 72 soal, runner C, gerbang kualitas | Selesai |
 | 2 | Login Google, peran siswa/guru/dev, kemajuan Sheets, CSV rapi | Selesai |
-| 3 | Latihan interaktif, penanda baris error, opsional telusur kode | Belum |
-| 4 | BGM dan SFX, hero carousel bahasa | Belum |
+| 3 | Latihan interaktif, penanda baris error, opsional telusur kode | Selesai |
+| 4 | BGM dan SFX, hero carousel bahasa | Selesai |
 
-Fase 0, 1, dan 2 sudah selesai di kode (72 soal: C 39, Python 33; materi per topik; `runC`; login Google Identity Services dengan mode demo bila `VITE_GOOGLE_CLIENT_ID` kosong; peran siswa/guru/dev dari server; kemajuan lintas perangkat di Sheets; dashboard guru dari Sheets; 3 unduhan CSV rapi). Seluruh 72 soal tetap wajib ditinjau guru sebelum dipakai di kelas. Hal yang perlu dilakukan manual di luar kode: jadikan repo GitHub private, pindahkan `docs/panduan-guru.md` ke Google Docs privat, dan pastikan `apps-script/Code.gs` tidak memuat kunci API.
+Fase 0, 1, 2, 3, dan 4 sudah selesai di kode (72 soal: C 39, Python 33; materi per topik; `runC`; login Google Identity Services dengan mode demo bila `VITE_GOOGLE_CLIENT_ID` kosong; peran siswa/guru/dev dari server; kemajuan lintas perangkat di Sheets; dashboard guru dari Sheets; 3 unduhan CSV rapi; gutter nomor baris, penanda baris error, `errorRamah.json`, perbandingan keluaran dua kolom, tebak baris `tebak_baris`, ringkasan lolos; telusuri kode Python `sys.settrace`; audio BGM/SFX CC0 di `public/audio/` dengan panel volume tersimpan di `localStorage` dan cadangan sintesis; hero carousel C/Python dari `kurikulum.json`). Seluruh 72 soal tetap wajib ditinjau guru sebelum dipakai di kelas. Hal yang perlu dilakukan manual di luar kode: jadikan repo GitHub private, pindahkan `docs/panduan-guru.md` ke Google Docs privat, dan pastikan `apps-script/Code.gs` tidak memuat kunci API.
 
 ### Pengaturan Login Google dan Peran (Fase 2)
 
@@ -116,8 +116,10 @@ Tabel ini membandingkan fitur PRD dengan implementasi aktual di repo.
 | F10 | Materi prasyarat singkat | Ada | `src/data/misconceptions.json`; tampil saat A3 terpicu dan pada pesan benar |
 | F11 | Ekspor data CSV | Ada | Tombol **Unduh CSV** di dashboard guru; mengekspor isi `localStorage['db-log']` |
 | F12 | Mode uji profil simulasi | Sebagian | Dropdown **Profil uji** P1–P6 mereset state adaptasi dan membuka soal pertama; belum memuat skenario otomatis S1–S8 |
+| F17 | Audio BGM/SFX | Ada | `src/audio.js` + `src/components/AudioPanel.jsx`; berkas CC0 di `public/audio/` (kredit di `docs/CREDITS.md`), panel tiga slider + bisu, tersimpan di `localStorage['db-audio']` |
+| F18 | Hero carousel | Ada | `src/components/Hero.jsx`; slide C dan Python dari `contoh` di `src/data/kurikulum.json`, tiga langkah, panah/titik/swipe/keyboard, auto-geser 8 detik |
 | - | Panduan awal siswa | Ada | `Panduan.jsx` di tab Latihan; `BukuPanduan.jsx` berupa dialog dari halaman pembuka |
-| - | Halaman pembuka | Ada | `Hero.jsx`: tombol mulai, buku panduan, masuk sebagai guru, contoh kode dan petunjuk |
+| - | Halaman pembuka | Ada | `Hero.jsx`: tombol mulai, buku panduan, masuk sebagai guru, carousel contoh soal C/Python |
 | - | Alur belajar & materi | Ada | `src/components/Belajar.jsx`, `src/components/Materi.jsx`, `src/data/kurikulum.json`, `src/data/topik/{c,python}/*.json` (72 soal: C 39, Python 33; kemajuan sementara di `localStorage`) |
 | - | Pemilih kustom | Ada | `src/components/Pilih.jsx` untuk **Profil uji** (popover) |
 
@@ -191,9 +193,11 @@ debugbuddy/
 ├─ DESIGN.md                      arah visual dan token
 ├─ AGENTS.md                      aturan ringkas kontributor/agen
 ├─ docs/
+│  ├─ CREDITS.md                  judul, pembuat, URL, dan lisensi CC0 aset audio
 │  └─ panduan-guru.md             kunci jawaban + cara membantu siswa (khusus guru)
 ├─ public/
 │  ├─ py-worker.js                Web Worker: muat Pyodide, jalankan kode Python
+│  ├─ audio/                      BGM (`bgm.mp3`) dan SFX (`sfx/*.ogg`) CC0, dimuat malas
 │  └─ fonts/                      Plus Jakarta Sans + Caveat (dimuat lokal)
 ├─ apps-script/
 │  └─ Code.gs                     Web App Apps Script: hint, feedback, log, quiz, stats
@@ -201,19 +205,21 @@ debugbuddy/
 │  ├─ main.jsx                    createRoot(...).render(<App />)
 │  ├─ App.jsx                     state utama, header, tab, hero, alur jalankan/petunjuk/tanya
 │  ├─ api.js                      call() ke Apps Script, catat(), bacaLog(), sesi
-│  ├─ audio.js                    efek suara Web Audio API (benar, salah, petunjuk, klik)
+│  ├─ audio.js                    preferensi suara, BGM loop + SFX berkas, cadangan sintesis Web Audio
 │  ├─ styles.css                  Tailwind v4 + token warna + komponen + animasi
 │  ├─ components/
+│  │  ├─ AudioPanel.jsx           popover volume utama, musik, efek, dan tombol bisu
+│  │  ├─ TracePanel.jsx           panel telusur kode Python (maju/mundur + tabel variabel)
 │  │  ├─ CodeRunner.jsx           useRunner() (Python worker) + runC() (Wandbox gcc-head-c)
 │  │  ├─ Belajar.jsx              alur pilih kelas, bahasa, topik, dan daftar soal
 │  │  ├─ Materi.jsx               halaman materi per topik, contoh kode, dan cek paham
-│  │  ├─ CodeEditor.jsx           textarea + overlay highlight Dracula
+│  │  ├─ CodeEditor.jsx           textarea + overlay highlight Dracula + gutter baris
 │  │  ├─ Pilih.jsx                dropdown kustom mode inline dan popover
 │  │  ├─ TutorChat.jsx            panel chat Adsa, tombol Minta petunjuk, input pertanyaan
 │  │  ├─ Quiz.jsx                 kuis pilihan ganda berurutan
 │  │  ├─ TeacherDashboard.jsx     grafik dari localStorage + ekspor CSV
 │  │  ├─ Panduan.jsx              panduan awal 4 langkah di tab Latihan
-│  │  ├─ Hero.jsx                 halaman pembuka
+│  │  ├─ Hero.jsx                 halaman pembuka + carousel contoh soal C/Python
 │  │  ├─ BukuPanduan.jsx          dialog buku panduan siswa
 │  │  ├─ Adsa.jsx                 tokoh Adsa (SVG, 4 ekspresi) untuk hero dan tutor
 │  │  ├─ Gita.jsx                 tokoh Gita (SVG, 4 ekspresi) untuk hero, panduan, kuis, materi
@@ -292,14 +298,14 @@ Perilaku saat layanan gagal:
 - **Header** (`<header>`):
   - Logo `>_` dan tombol teks **DebugBuddy** untuk kembali ke halaman pembuka (`keHero`).
   - Subjudul "tutor debugging yang sabar" memakai font Caveat.
-  - Navigasi tab: **Latihan**, **Kuis**, **Guru**. Tombol aktif memakai `aria-pressed={!hero && tab === t}`. Klik tab memanggil `pindahTab(t)` yang menutup hero, mengganti tab, dan memutar bunyi klik bila suara aktif.
+  - Navigasi tab: **Latihan**, **Kuis**, **Guru**. Tombol aktif memakai `aria-pressed={!hero && tabAktif === t}`. Klik tab memanggil `pindahTab(t)` yang menutup hero, mengganti tab, dan memutar bunyi klik.
   - Dropdown **Profil uji** (`Pilih` mode popover) berisi P1–P6.
-  - Tombol tema (bulan/matahari) dan tombol suara (speaker/bisu) dengan `aria-label`, `title`, dan `aria-pressed`.
+  - Tombol tema (bulan/matahari) dan **Pengaturan suara** (`AudioPanel`) yang membuka popover berisi slider Volume utama, Musik latar, Efek suara (0–100), serta tombol bisu musik dan efek; semuanya bisa dioperasikan keyboard dan ditutup dengan Escape.
 - **Hero** (`Hero.jsx`) tampil saat state `hero === true`, yaitu kondisi awal halaman. Isinya:
-  - Label "Belajar debugging C dan Python" dan penjelasan singkat; daftar bahasa diambil dari konstanta `DAFTAR_BAHASA` di `src/data/bahasa.js` lewat `gabungBahasa()`. Judul "Temukan sendiri salah di kodemu".
+  - Judul "Temukan sendiri salah di kodemu" dan penjelasan singkat; daftar bahasa diambil dari konstanta `DAFTAR_BAHASA` di `src/data/bahasa.js` lewat `gabungBahasa()`. Kalimatnya otomatis mengikuti daftar bahasa di kurikulum.
   - Tombol **Mulai latihan** (ke tab Latihan), **Buku panduan** (membuka dialog `BukuPanduan`), dan **Masuk sebagai guru** (ke tab Guru).
-  - Contoh kode `latihan.py` dengan keluaran 10, harapan 15, dan petunjuk "Angka apa saja yang diambil i?".
-  - Tiga langkah: Jalankan kode, Minta petunjuk, Perbaiki sendiri.
+  - **Carousel contoh soal** dengan chip `Contoh soal`, region `aria-roledescription="carousel"`, slide `aria-roledescription="slide"` berlabel `n dari m: Bahasa`, dan wilayah `aria-live="polite"` pengumum perubahan slide. Slide dibaca dari `contoh` pada `src/data/kurikulum.json` (`SLIDE_HERO`): C dan Python untuk soal yang sama (jumlahkan 1 sampai 5, keluaran 10, seharusnya 15). Tiap slide punya tiga langkah beranimasi berurutan: `1 Tugas`, `2 Kodemu dan hasilnya` (baris `for`/`range` ditandai merah plus teks sr-only), dan `3 Adsa bertanya`. Kontrolnya panah kiri/kanan, titik penanda, geser pointer, panah keyboard di dalam carousel, tombol jeda, serta auto-geser 8 detik yang berhenti saat hover/fokus dan mati pada `prefers-reduced-motion`.
+  - Tiga langkah singkat di bawah grid: Jalankan kode, Minta petunjuk, Perbaiki sendiri.
   - Catatan "Tutor memakai AI dan bisa keliru."
 - **Dialog Buku Panduan** (`BukuPanduan.jsx`): elemen `<dialog>` native dengan `showModal()`/`close()`, ditutup lewat tombol X, tombol Escape bawaan, atau klik di luar panel. Memuat 4 langkah, penjelasan tanya Adsa (maks. 300 karakter), tombol lain, dan peringatan agar tidak menulis data pribadi.
 - **Tab Latihan**: `<Panduan />`, lalu grid dua kolom di layar besar (`lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]`): kartu editor di kiri dan `TutorChat` di kanan. Kedua anak grid memakai `min-w-0` agar tidak menyebabkan overflow horizontal di layar sempit.
@@ -309,9 +315,11 @@ Perilaku saat layanan gagal:
 ### 6.2 Tema dan suara
 
 - Tema awal diambil dari `localStorage['db-tema']`; bila belum ada, memakai `prefers-color-scheme: dark`. Efek samping `useEffect` men-toggle kelas `dark` pada `<html>` dan menyimpan pilihan ke `localStorage['db-tema']`.
-- Suara aktif secara default, kecuali `localStorage['db-bunyi'] === 'mati'`. Setiap perubahan disimpan sebagai `'nyala'` atau `'mati'`.
-- Efek suara disintesis di `src/audio.js` tanpa berkas audio: `benar` (tiga nada naik), `salah` (dua nada turun), `petunjuk` (dua nada), dan `klik` (nada pendek). Semua dibungkus `try/catch`; bila AudioContext tidak tersedia, tidak terjadi error.
-- Tombol suara memutar `klik` saat dinyalakan, tetapi tidak saat dimatikan.
+- Preferensi suara disimpan sebagai JSON di `localStorage['db-audio']` dengan bentuk `{ utama, musik, efek, musikBisu, efekBisu }` (nilai 0–100; bawaan `80/25/80`, tidak bisu). Kunci lama `db-bunyi = 'mati'` masih dibaca sebagai musik dan efek bisu.
+- **Panel audio** (`AudioPanel.jsx`): tombol ikon speaker di header membuka popover dengan tiga slider (Volume utama, Musik latar, Efek suara; langkah 5 poin, `aria-valuetext`) dan tombol bisu untuk musik dan efek (`aria-pressed`). Panel menutup saat klik di luar atau Escape.
+- **BGM** (`public/audio/bgm.mp3`, loop) baru diputar setelah interaksi pertama (pointer atau keyboard) karena kebijakan autoplay browser. Volume akhirnya adalah `utama × musik` (bawaan 25% dari volume utama). BGM berhenti saat `document.visibilityState === 'hidden'` dan melanjutkan dari posisi yang sama saat tab kembali.
+- **SFX** (`public/audio/sfx/{klik,benar,salah,petunjuk,naik,baris}.ogg`) dimuat malas saat pertama dipakai; ada efek klik, benar, salah, petunjuk, naik level (setelah suara benar), dan penanda baris saat langkah telusur berpindah. Bila berkas gagal dimuat, `src/audio.js` memakai sintesis Web Audio sebagai cadangan. Semua pemutaran dibungkus `try/catch`; bila Audio/AudioContext tidak tersedia, tidak terjadi error.
+- Aset CC0 dan kreditnya (judul, pembuat, URL, lisensi) tercatat di `docs/CREDITS.md`.
 
 ### 6.3 Pemilih kustom (`Pilih.jsx`)
 
@@ -402,7 +410,7 @@ Atribut ARIA: tombol memakai `aria-haspopup="listbox"`, `aria-expanded`, `aria-c
 | `sibuk` | `false` | Proses jalankan atau minta petunjuk sedang berjalan |
 | `memuatTanya` | `false` | Menunggu balasan AI untuk pertanyaan |
 | `tema` | `localStorage['db-tema']` atau preferensi sistem | `'gelap'` / `'terang'` |
-| `bunyi` | aktif kecuali `localStorage['db-bunyi'] === 'mati'` | Efek suara |
+| `audio` | preferensi dari `localStorage['db-audio']` | Volume utama, musik, efek, dan status bisu |
 
 `useRunner()` membuat Web Worker `/py-worker.js` saat komponen dipasang dan mengembalikan `{ status, run }`:
 
@@ -466,7 +474,7 @@ jalankan()
   │    setHasil({ ...r, lolos: true })
   │    log('benar')                      // log_interaksi
   │    ucap('tutor', "Benar. Programmu lolos semua uji. <materi konsep> [Kamu naik level...]")
-  │    bunyi 'benar' bila suara aktif
+  │    mainkan('benar') (lalu 'naik' bila naik level)
   │
   └─ JIKA GAGAL:
        c = classifyError(kode, r, s)     // { jenis, miskonsepsi }
@@ -476,7 +484,7 @@ jalankan()
        setHasil({ ...r, ...c })
        log('salah', c.jenis)
        setKartu(materi[a.materi]) bila A3 terpicu
-       bunyi 'salah' bila suara aktif
+       mainkan('salah')
 ```
 
 Catatan perilaku:
@@ -549,7 +557,7 @@ petunjuk()
   ├─ log('petunjuk', hasil.jenis, level)
   ├─ bila level === h.level && level < 4:
   │     ucap('tutor', 'Ubah dan jalankan kodemu dulu untuk membuka petunjuk berikutnya.')
-  └─ bunyi 'petunjuk' bila suara aktif
+  └─ mainkan('petunjuk')
 ```
 
 Detail penting:
@@ -911,7 +919,7 @@ Kartu materi dipakai di tiga tempat: `materi[s.konsep]` pada pesan benar, `mater
 | --- | --- | --- |
 | `db-log` | Array JSON baris log `{ sheet, timestamp, session_id, ...kolom }` | `catat()` di `src/api.js` |
 | `db-tema` | `'gelap'` atau `'terang'` | efek `useEffect` di `App.jsx` |
-| `db-bunyi` | `'nyala'` atau `'mati'` | efek `useEffect` di `App.jsx` |
+| `db-audio` | JSON `{ utama, musik, efek, musikBisu, efekBisu }` | `terapkanPreferensi()` di `src/audio.js` |
 
 Contoh baris `db-log` untuk latihan:
 
@@ -1216,7 +1224,7 @@ Langkah praktis saat mengubah:
 | `log_interaksi` | Sheet log latihan, petunjuk, dan pertanyaan |
 | `log_kuis` | Sheet log jawaban kuis |
 | `bank_soal` | Sheet bank soal untuk action `quiz` (belum dipakai front-end) |
-| `localStorage` | Penyimpanan browser untuk `db-log`, `db-tema`, `db-bunyi` |
+| `localStorage` | Penyimpanan browser untuk `db-log`, `db-tema`, `db-audio` |
 | `Pilih` | Komponen dropdown kustom dengan mode `inline` dan `popover` |
 | `mode="inline"` | Panel dropdown Soal yang berada di alur normal dan mendorong konten ke bawah |
 | `mode="popover"` | Panel dropdown Profil yang mengambang di bawah tombol header |

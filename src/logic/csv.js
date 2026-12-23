@@ -3,6 +3,7 @@ const LABEL_HASIL = {
   salah: 'Salah',
   petunjuk: 'Petunjuk',
   tanya: 'Tanya',
+  tebak_baris: 'Tebak baris',
 }
 
 export function lindungiRumus(nilai) {
