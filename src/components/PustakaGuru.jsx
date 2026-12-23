@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { BookOpen, CheckCircle2, ExternalLink, Info, Sparkles } from 'lucide-react'
+import { BookOpen, CheckCircle2, ExternalLink, Eye, EyeOff, Info, Sparkles } from 'lucide-react'
 import kurikulum from '../data/kurikulum.json'
 import { semuaTopik } from '../data/topik'
 import miskonsepsi from '../data/misconceptions.json'
@@ -16,6 +16,7 @@ const ambilHalaman = rujukan => {
 export default function PustakaGuru({ modeDemo, filter, salahPerTopik = {} }) {
   const [bahasaId, setBahasaId] = useState(kurikulum.bahasa[0]?.id || 'c')
   const [topikId, setTopikId] = useState(() => semuaTopik.find(t => t.bahasa === 'c')?.id || '')
+  const [tampilPdf, setTampilPdf] = useState(false)
 
   const daftarTopik = useMemo(
     () => semuaTopik.filter(t => t.bahasa === bahasaId).sort((a, b) => a.urutan - b.urutan),
@@ -116,15 +117,48 @@ export default function PustakaGuru({ modeDemo, filter, salahPerTopik = {} }) {
                     {topikAktif.urutan}. {topikAktif.judul}
                   </h3>
                 </div>
-                <a
-                  href={hal ? `${URL_PDF_BUKU}#page=${hal}` : URL_PDF_BUKU}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-utama min-h-9 shrink-0 px-3.5 text-xs"
-                >
-                  <ExternalLink size={14} aria-hidden="true" /> {hal ? `Buka PDF hlm. ${hal}` : 'Buka PDF'}
-                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    aria-pressed={tampilPdf}
+                    onClick={() => setTampilPdf(v => !v)}
+                    className={`btn min-h-9 shrink-0 px-3.5 text-xs ${tampilPdf ? 'btn-utama' : ''}`}
+                  >
+                    {tampilPdf ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
+                    {tampilPdf ? 'Tutup PDF' : (hal ? `Pratinjau hlm. ${hal}` : 'Pratinjau PDF')}
+                  </button>
+                  <a
+                    href={hal ? `${URL_PDF_BUKU}#page=${hal}` : URL_PDF_BUKU}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn min-h-9 shrink-0 px-3.5 text-xs"
+                  >
+                    <ExternalLink size={14} aria-hidden="true" /> Tab baru
+                  </a>
+                </div>
               </header>
+
+              {tampilPdf && (
+                <div className="overflow-hidden rounded-2xl border border-garis bg-latar">
+                  <iframe
+                    key={`${topikAktif.id}-${hal || 1}`}
+                    src={hal ? `${URL_PDF_BUKU}#page=${hal}` : URL_PDF_BUKU}
+                    title={`Buku resmi Informatika Kelas X${hal ? ` halaman ${hal}` : ''}`}
+                    className="h-[34rem] w-full bg-white"
+                  />
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-garis px-3.5 py-2 text-[11px] text-redup">
+                    <span>Jika PDF tidak tampil di browser ini, gunakan tautan tab baru.</span>
+                    <a
+                      href={hal ? `${URL_PDF_BUKU}#page=${hal}` : URL_PDF_BUKU}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-aksen hover:underline"
+                    >
+                      Buka PDF tab baru <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              )}
 
               <div>
                 <h4 className="font-bold">Tujuan pembelajaran</h4>
