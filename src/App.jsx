@@ -398,7 +398,7 @@ export default function App() {
       ) : perluPersetujuan ? (
         <PersetujuanCard profil={akun} onSelesai={saatPersetujuanSelesai} />
       ) : tabAktif === 'Kuis' ? (
-        <Quiz key={profil} profil={profil} modeUji={modeUjiAktif} bunyi={bunyi} />
+        <Quiz key={profil} profil={profil} modeUji={modeUjiAktif} />
       ) : tabAktif === 'Guru' ? (
         <TeacherDashboard modeDemo={MODE_DEMO} />
       ) : layar === 'latihan' && s ? (<>
