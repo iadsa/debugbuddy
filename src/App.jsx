@@ -143,7 +143,7 @@ export default function App() {
     setHero(true)
     if (bunyi) mainkan('klik')
   }
-
+//
   const pindahLayar = l => { setLayar(l); if (bunyi) mainkan('klik') }
   const pilihKelas = id => {
     if (id !== kelasId) { setKelasId(id); setBahasaId(null); setTopikId(null) }
