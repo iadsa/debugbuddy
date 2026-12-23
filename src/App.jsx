@@ -304,7 +304,7 @@ export default function App() {
   const c = s?.bahasa === 'c'
 
   return (<div className="min-h-screen">
-    <header className="z-20 border-b border-garis bg-latar/85 backdrop-blur sm:sticky sm:top-0">
+    <header className="relative z-30 border-b border-garis bg-latar/85 backdrop-blur sm:sticky sm:top-0">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3">
         <div className="flex items-center gap-2.5">
           <span className="grid h-10 w-10 -rotate-3 place-items-center rounded-2xl bg-aksen font-mono text-sm font-bold text-aksenTeks" aria-hidden="true">&gt;_</span>

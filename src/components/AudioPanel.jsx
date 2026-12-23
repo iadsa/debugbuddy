@@ -48,7 +48,7 @@ export default function AudioPanel({ nilai, onUbah }) {
           id={panelId}
           role="group"
           aria-labelledby={judulId}
-          className="anim-pop absolute top-full right-0 z-30 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-garis bg-kartu p-4 shadow-[0_16px_36px_-26px_rgb(18_36_27/.35)]"
+          className="anim-pop absolute top-full right-0 z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-garis bg-kartu p-4 shadow-[0_18px_40px_-16px_rgb(18_36_27/.32)]"
         >
           <p id={judulId} className="text-sm font-extrabold tracking-tight">Pengaturan suara</p>
           <div className="mt-3 grid gap-3">
@@ -76,7 +76,7 @@ export default function AudioPanel({ nilai, onUbah }) {
                     {kunci !== 'utama' && (
                       <button
                         type="button"
-                        className="btn-ikon h-9 w-9 shrink-0"
+                        className="btn-ikon h-11 w-11 shrink-0"
                         aria-label={kunci === 'musik' ? 'Bisukan musik latar' : 'Bisukan efek suara'}
                         aria-pressed={bisu}
                         title={bisu ? 'Nyalakan' : 'Bisukan'}
