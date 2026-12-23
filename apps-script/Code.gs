@@ -734,11 +734,7 @@ function doPost(e) {
 
     throw new Error('action')
   } catch (err) {
-<<<<<<< HEAD
     console.error('doPost error:', err && err.message ? err.message : err)
-=======
-    console.error(err)
->>>>>>> e613970b6d855c51e871b7e5ca8ffcf9257bc21e
     return balas({ ok: false, pesan: 'Permintaan tidak dapat diproses.' })
   }
 }
