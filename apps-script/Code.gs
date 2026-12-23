@@ -40,6 +40,35 @@ function setup() {
       ss.insertSheet(n).appendRow(KOLOM[n])
     }
   }
+  rapikanSheet()
+}
+
+// Jalankan sekali dari editor Apps Script untuk merapikan tampilan sheet tanpa mengubah data.
+function rapikanSheet() {
+  const ss = buku()
+  for (const n in KOLOM) {
+    const sh = ss.getSheetByName(n)
+    if (!sh) continue
+    const jmlKolom = KOLOM[n].length
+    sh.getRange(1, 1, 1, jmlKolom)
+      .setValues([KOLOM[n]])
+      .setBackground('#1c5c3f')
+      .setFontColor('#ffffff')
+      .setFontWeight('bold')
+      .setVerticalAlignment('middle')
+    sh.setRowHeight(1, 34)
+    sh.setFrozenRows(1)
+    if (!sh.getFilter()) sh.getRange(1, 1, Math.max(2, sh.getLastRow()), jmlKolom).createFilter()
+    if (sh.getBandings().length === 0) {
+      sh.getRange(1, 1, Math.max(2, sh.getMaxRows()), jmlKolom).applyRowBanding(SpreadsheetApp.BandingTheme.LIGHT_GREY, true, false)
+    }
+    sh.autoResizeColumns(1, jmlKolom)
+  }
+  const shPengguna = ss.getSheetByName('pengguna')
+  if (shPengguna) {
+    const aturanPeran = SpreadsheetApp.newDataValidation().requireValueInList(['siswa', 'guru', 'dev'], true).setAllowInvalid(false).build()
+    shPengguna.getRange(2, 4, Math.max(100, shPengguna.getMaxRows() - 1), 1).setDataValidation(aturanPeran)
+  }
 }
 
 function balas(o) {
@@ -60,7 +89,7 @@ function bacaSheetObjek(nama) {
 }
 
 function verifikasiIdToken(idToken) {
-  const clientId = prop('GOOGLE_CLIENT_ID')
+  const clientId = (prop('GOOGLE_CLIENT_ID') || '').trim()
   if (!clientId) throw new Error('GOOGLE_CLIENT_ID belum diatur')
   if (!idToken || typeof idToken !== 'string') throw new Error('Token kosong')
   const url = 'https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(idToken)
@@ -347,7 +376,8 @@ function kumpulkanDataGuru(sesi, filter) {
 
 function doPost(e) {
   try {
-    if (!e || !e.postData || e.postData.contents.length > 10000) throw new Error('terlalu panjang')
+    if (!e || !e.postData || !e.postData.contents) throw new Error('postData kosong (jangan jalankan doPost dari editor)')
+    if (e.postData.contents.length > 16000) throw new Error('terlalu panjang: ' + e.postData.contents.length)
     const d = JSON.parse(e.postData.contents)
 
     // Endpoint masuk tidak memakai sesi_token karena menerbitkannya.
@@ -470,6 +500,7 @@ function doPost(e) {
 
     throw new Error('action')
   } catch (err) {
+    console.error('doPost error:', err && err.message ? err.message : err)
     return balas({ ok: false, pesan: 'Permintaan tidak dapat diproses.' })
   }
 }
