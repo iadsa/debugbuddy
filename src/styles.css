@@ -123,8 +123,10 @@
 
 /* Tema Dracula untuk editor kode yang diketik siswa. */
 .editor-kode { background: #282a36; border-color: #44475a; color: #f8f8f2; }
-.editor-kode textarea { color: transparent; caret-color: #f8f8f2; scrollbar-width: none; }
-.editor-kode textarea::-webkit-scrollbar { display: none; }
+.editor-gutter { background: #21222c; }
+.editor-baris-error { background: rgb(255 85 85 / .18); text-decoration: underline wavy #ff6e6e; text-underline-offset: 3px; }
+.editor-baris-tandai { background: rgb(241 250 140 / .16); }
+.editor-kode textarea { color: transparent; caret-color: #f8f8f2; scrollbar-width: thin; }
 .editor-kode textarea::selection { background: rgb(68 71 90 / .95); color: transparent; }
 .editor-kode textarea::placeholder { color: #6272a4; }
 .tok-komentar { color: #6272a4; font-style: italic; }
@@ -197,6 +199,8 @@
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }

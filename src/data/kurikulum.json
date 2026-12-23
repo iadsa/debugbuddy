@@ -23,13 +23,29 @@
       "id": "c",
       "nama": "C",
       "peran": "utama",
-      "keterangan": "Bahasa utama, sesuai Bab 2 buku Informatika Kelas X."
+      "keterangan": "Bahasa utama, sesuai Bab 2 buku Informatika Kelas X.",
+      "contoh": {
+        "tugas": "Jumlahkan 1 sampai 5, hasilnya harus 15.",
+        "kode": "#include <stdio.h>\nint main() {\n    int total = 0;\n    for (int i = 1; i < 5; i++) {\n        total += i;\n    }\n    printf(\"%d\", total);\n    return 0;\n}",
+        "barisSalah": 4,
+        "keluaran": "10",
+        "harapan": "15",
+        "tanya": "Berapa nilai i terakhir yang ikut dijumlahkan?"
+      }
     },
     {
       "id": "python",
       "nama": "Python",
       "peran": "pendamping",
-      "keterangan": "Pendamping, padanan konsep C untuk latihan tambahan."
+      "keterangan": "Pendamping, padanan konsep C untuk latihan tambahan.",
+      "contoh": {
+        "tugas": "Jumlahkan 1 sampai 5, hasilnya harus 15.",
+        "kode": "total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)",
+        "barisSalah": 2,
+        "keluaran": "10",
+        "harapan": "15",
+        "tanya": "Angka apa saja yang diambil i?"
+      }
     }
   ]
 }

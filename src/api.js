@@ -30,6 +30,19 @@ export function hapusSesi() {
   simpanSesi('', null)
 }
 
+export function bersihkanDataLokalKeluar() {
+  try { sessionStorage.removeItem(KUNCI_DRAF) } catch {}
+  try { localStorage.removeItem('db-log') } catch {}
+}
+
+export async function keluarAkun() {
+  if (!MODE_DEMO && bacaTokenSesi()) {
+    await call('keluar')
+  }
+  hapusSesi()
+  bersihkanDataLokalKeluar()
+}
+
 export function simpanDraf(soalId, kode) {
   if (!soalId) return
   try {
@@ -65,7 +78,7 @@ export async function call(action, data = {}, { tanpaToken = false, kembalikanEr
       method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify(isi),
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(25000),
     })
     const j = await r.json()
     if (!j.ok && j.kode === 'SESI_HABIS') {
@@ -95,3 +108,5 @@ export const simpanKemajuanServer = data => call('kemajuan_simpan', data)
 export const ambilStatsServer = filter => call('stats', { filter }, { kembalikanError: true })
 export const ambilDaftarSiswa = filter => call('daftar_siswa', { filter }, { kembalikanError: true })
 export const eksporServer = (jenis, filter, pemisah = ';') => call('ekspor', { jenis, filter, pemisah }, { kembalikanError: true })
+export const tanyaAiGuru = (pertanyaan, riwayat = [], filter = {}, konteksTopik = null) =>
+  call('chat_guru', { pertanyaan, riwayat, filter, konteks_topik: konteksTopik }, { kembalikanError: true })

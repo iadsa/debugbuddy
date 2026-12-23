@@ -103,14 +103,44 @@ Komponen yang sudah ditambahkan di fase 1:
 - Alur pilih kelas, bahasa, dan topik (`Belajar.jsx`): kartu topik berurutan
   dengan bar kemajuan dan daftar soal beserta level dan status.
 
-Komponen baru yang ditambahkan bertahap (detail final menyusul di fase terkait):
+Komponen fase 3 (latihan interaktif):
 
-- Carousel contoh soal di hero (slide C dan Python untuk soal yang sama), dengan
-  panah, titik penanda, geser, panah keyboard, dan berhenti saat hover atau fokus.
-- Panel audio dari ikon speaker: slider Volume utama, Musik latar, Efek, dan
-  tombol bisu.
-- Penanda baris error di editor, tampilan bandingkan keluaran, dan umpan balik
-  tebak baris.
+- Editor kode (`CodeEditor.jsx`) punya gutter nomor baris yang ikut bergulir,
+  penanda baris error (latar merah + garis gelombang), dan mode tandai baris
+  (tombol nomor baris dengan label `Tandai baris N`).
+- Hasil keluaran salah menampilkan tabel perbandingan dua kolom (Keluaranmu dan
+  Seharusnya) dengan baris berbeda disorot dan spasi/kosong ditandai.
+- Panel telusur Python (`TracePanel.jsx`) menampilkan langkah maju/mundur,
+  baris aktif, dan tabel nilai variabel; menyebut bahwa fitur ini belum ada
+  untuk C.
+
+Komponen fase 4 (audio dan hero carousel):
+
+- **Hero carousel** (`Hero.jsx`, daftar slide `SLIDE_HERO` di
+  `src/data/bahasa.js` dari `contoh` pada `kurikulum.json`): slide C dan Python
+  memakai soal yang sama (jumlahkan 1 sampai 5; keluaran 10, seharusnya 15).
+  Tiap slide punya tiga langkah bernomor yang masuk berurutan: `1 Tugas`,
+  `2 Kodemu dan hasilnya`, `3 Adsa bertanya`. Baris `for`/`range` ditandai
+  merah (border kiri `bahaya`, latar `bahaya/30`, plus teks sr-only) dan tidak
+  hanya bergantung pada warna. Label chip `Contoh soal`; label lama
+  `latihan.py`/`Contoh nyata` tidak dipakai.
+  Kontrol: tombol panah kiri/kanan, titik penanda (`aria-current`), geser
+  sentuh lewat pointer events, panah keyboard saat fokus di dalam carousel,
+  tombol jeda, dan auto-geser 8 detik yang berhenti saat hover/fokus serta mati
+  bila `prefers-reduced-motion`. Wadah memakai
+  `role="region"` + `aria-roledescription="carousel"`, tiap slide
+  `aria-roledescription="slide"` dengan label `n dari m: Bahasa`, dan perubahan
+  slide diumumkan lewat wilayah `aria-live="polite"`.
+- **Panel audio** (`AudioPanel.jsx`, logika di `src/audio.js`): tombol ikon
+  speaker di header membuka popover berisi slider 0–100 `Volume utama`,
+  `Musik latar`, dan `Efek suara` (label terhubung, `aria-valuetext`, langkah
+  5), plus tombol bisu 36×36 px untuk musik dan efek (`aria-pressed`). Nilai
+  disimpan di `localStorage['db-audio']` (fallback lama `db-bunyi`). BGM loop
+  dari `public/audio/bgm.mp3` baru diputar setelah interaksi pertama, volume
+  bawaan musik 25% dari volume utama, berhenti saat tab disembunyikan
+  (`visibilitychange`) dan lanjut saat kembali. Efek di `public/audio/sfx/*.ogg`
+  dimuat malas; bila gagal, sintesis Web Audio di `src/audio.js` menjadi
+  cadangan. Ukuran dan lisensi CC0 tiap berkas dicatat di `docs/CREDITS.md`.
 
 ## Layout dan aksesibilitas
 

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 350" width="1120" height="350" role="img" aria-label="Pembagian Peran Siswa, Guru, dan Dev">
+  <rect width="1120" height="350" rx="20" fill="#f7faf7" stroke="#d5e5dc" stroke-width="2"/>
+
+  <text x="40" y="44" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="800" fill="#12241b">Peran Pengguna &amp; Mode Akses</text>
+  <text x="40" y="68" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13.5" fill="#546a5e">Peran ditentukan oleh server dari sheet pengguna (tidak bisa diubah dari browser)</text>
+
+  <!-- SISWA -->
+  <g transform="translate(36, 94)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="332" height="224" rx="16" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+    <rect width="332" height="44" rx="14" fill="#14532d"/>
+    <rect y="28" width="332" height="16" fill="#14532d"/>
+    <text x="20" y="28" font-size="15" font-weight="800" fill="#bbf7d0">SISWA (Default saat login Google)</text>
+    <g transform="translate(20, 62)" font-size="12" fill="#334155">
+      <text y="16">• Akses tab <tspan font-weight="700" fill="#12241b">Latihan</tspan> &amp; <tspan font-weight="700" fill="#12241b">Kuis</tspan></text>
+      <text y="38">• Baca materi + <tspan font-weight="700" fill="#12241b">AnimasiAlur</tspan> langkah demi langkah</text>
+      <text y="60">• Jalankan kode C &amp; Python + <tspan font-weight="700" fill="#12241b">TracePanel</tspan></text>
+      <text y="82">• Minta petunjuk bertingkat ke <tspan font-weight="700" fill="#12241b">Adsa</tspan> (Level 1–3)</text>
+      <text y="104">• Kuis mode <tspan font-weight="700" fill="#12241b">Santai</tspan> &amp; <tspan font-weight="700" fill="#12241b">Tantangan</tspan> (nyawa, timer)</text>
+      <text y="126">• Kemajuan tersimpan lintas perangkat (Sheets)</text>
+    </g>
+    <rect x="20" y="190" width="292" height="22" rx="6" fill="#f0fdf4"/>
+    <text x="166" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Tidak dapat membuka tab Guru</text>
+  </g>
+
+  <!-- GURU -->
+  <g transform="translate(394, 94)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="332" height="224" rx="16" fill="#ffffff" stroke="#fde047" stroke-width="2"/>
+    <rect width="332" height="44" rx="14" fill="#713f12"/>
+    <rect y="28" width="332" height="16" fill="#713f12"/>
+    <text x="20" y="28" font-size="15" font-weight="800" fill="#fef08a">GURU (Ditetapkan Dev di Sheets)</text>
+    <g transform="translate(20, 62)" font-size="12" fill="#334155">
+      <text y="16">• Semua akses siswa + tab <tspan font-weight="700" fill="#12241b">Guru</tspan></text>
+      <text y="38">• Dashboard analitik &amp; grafik error per topik</text>
+      <text y="60">• Filter kelas, topik, dan rentang tanggal</text>
+      <text y="82">• <tspan font-weight="700" fill="#12241b">Ruang Mengajar</tspan> (PustakaGuru + tautan PDF)</text>
+      <text y="104">• <tspan font-weight="700" fill="#12241b">Asisten AI Guru</tspan> berbasis ringkasan anonim</text>
+      <text y="126">• Ekspor <tspan font-weight="700" fill="#12241b">3 CSV rapi</tspan> (interaksi, kuis, ringkasan)</text>
+    </g>
+    <rect x="20" y="190" width="292" height="22" rx="6" fill="#fefce8"/>
+    <text x="166" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">Hanya melihat kelas sesuai email_guru</text>
+  </g>
+
+  <!-- DEV -->
+  <g transform="translate(752, 94)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="332" height="224" rx="16" fill="#ffffff" stroke="#a5b4fc" stroke-width="2"/>
+    <rect width="332" height="44" rx="14" fill="#1e1b4b"/>
+    <rect y="28" width="332" height="16" fill="#1e1b4b"/>
+    <text x="20" y="28" font-size="15" font-weight="800" fill="#c7d2fe">DEV (Pengembang / Penguji)</text>
+    <g transform="translate(20, 62)" font-size="12" fill="#334155">
+      <text y="16">• Semua akses siswa dan guru</text>
+      <text y="38">• Dropdown <tspan font-weight="700" fill="#12241b">Profil uji P1–P6</tspan> aktif</text>
+      <text y="60">• Melihat data seluruh kelas untuk audit</text>
+      <text y="82">• Menambahkan akun guru di sheet <tspan font-family="ui-monospace, monospace" font-size="11">pengguna</tspan></text>
+      <text y="104">• Menambahkan <tspan font-family="ui-monospace, monospace" font-size="11">kode_kelas</tspan> di sheet <tspan font-family="ui-monospace, monospace" font-size="11">kelas</tspan></text>
+      <text y="126">• Menjalankan skrip uji &amp; gerbang kualitas</text>
+    </g>
+    <rect x="20" y="190" width="292" height="22" rx="6" fill="#eef2ff"/>
+    <text x="166" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730a3">Mode Demo aktif otomatis jika .env kosong</text>
+  </g>
+</svg>

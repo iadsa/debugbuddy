@@ -1,6 +1,10 @@
 import { useState } from 'react'
-import { ArrowLeft, CheckCircle2, ChevronRight, LoaderCircle, Play } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, ChevronRight, ExternalLink, LoaderCircle, Play } from 'lucide-react'
+
+const URL_PDF_BUKU = 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BS_KLS_X_Rev.pdf'
 import CodeEditor from './CodeEditor'
+import AnimasiAlur from './AnimasiAlur'
+import { animasiUntukTopik } from '../data/animasiAlur'
 import { runC } from './CodeRunner'
 import miskonsepsi from '../data/misconceptions.json'
 
@@ -65,6 +69,7 @@ function CekPaham({ cek, nomor }) {
 
 export default function Materi({ topik, bahasa, runner, onKembali, onLanjut }) {
   const m = topik.materi
+  const animasi = animasiUntukTopik(topik.id)
   return (<div className="mx-auto max-w-4xl space-y-5">
     <div className="flex flex-wrap items-center gap-3">
       <button type="button" className="btn" onClick={onKembali}><ArrowLeft size={16} aria-hidden="true" /> Kembali ke topik</button>
@@ -72,7 +77,12 @@ export default function Materi({ topik, bahasa, runner, onKembali, onLanjut }) {
     </div>
 
     <header className="kartu anim-naik p-5 sm:p-6">
-      <p className="text-xs text-redup">{topik.rujukan}</p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-redup">{topik.rujukan}</p>
+        <a href={URL_PDF_BUKU} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-aksen hover:underline">
+          Buku resmi (PDF) <ExternalLink size={13} aria-hidden="true" />
+        </a>
+      </div>
       <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">{topik.judul}</h2>
       <p className="mt-2 text-sm text-redup">Baca materi singkat ini sebelum berlatih, atau lewati bila sudah paham.</p>
     </header>
@@ -90,6 +100,16 @@ export default function Materi({ topik, bahasa, runner, onKembali, onLanjut }) {
         {m.penjelasan.map((p, i) => <p key={i}>{p}</p>)}
       </div>
     </section>
+
+    {animasi && (
+      <section className="kartu p-5 sm:p-6" aria-labelledby="animasi-materi">
+        <h3 id="animasi-materi" className="text-lg font-bold">Animasi alur kode</h3>
+        <p className="mt-1 text-sm text-redup">Lihat langkah demi langkah bagaimana komputer membaca kode, mengisi kotak memori, dan menampilkan keluaran.</p>
+        <div className="mt-3">
+          <AnimasiAlur data={animasi} />
+        </div>
+      </section>
+    )}
 
     <section className="kartu p-5 sm:p-6" aria-labelledby="contoh-materi">
       <h3 id="contoh-materi" className="text-lg font-bold">Contoh kode</h3>

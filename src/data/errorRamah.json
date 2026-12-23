@@ -1,0 +1,15 @@
+{
+  "SyntaxError": "Ada kesalahan penulisan sintaks di baris ini, seperti tanda baca yang kurang atau salah tempat.",
+  "IndentationError": "Spasi atau tab di awal baris tidak sejajar dengan struktur blok kode di atasnya.",
+  "NameError": "Nama variabel atau fungsi yang dipanggil belum dikenali. Cek ejaan, huruf besar/kecil, atau deklarasinya.",
+  "TypeError": "Jenis data yang dipakai tidak cocok dengan operasi atau format yang diminta.",
+  "ValueError": "Jenis datanya sesuai, tetapi nilainya tidak bisa diolah oleh perintah tersebut.",
+  "ZeroDivisionError": "Program mencoba membagi bilangan dengan nol.",
+  "IndexError": "Indeks yang diminta berada di luar batas jumlah elemen yang ada.",
+  "EOFError": "Program meminta masukan lagi, tetapi data masukan sudah habis.",
+  "StopIteration": "Program meminta masukan lagi, tetapi data masukan sudah habis.",
+  "InfiniteLoop": "Program berhenti karena terlalu lama berjalan. Periksa syarat dan pembaruan di perulanganmu.",
+  "CompileError": "Kode C gagal dikompilasi. Baca pesan dari compiler pada baris yang ditandai.",
+  "RuntimeError": "Program berhenti mendadak saat sedang dijalankan.",
+  "Logika": "Program berjalan tanpa error, tetapi keluarannya belum sesuai dengan yang diharapkan."
+}

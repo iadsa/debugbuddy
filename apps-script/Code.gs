@@ -17,12 +17,16 @@ const ATURAN = 'Bahasa Indonesia sederhana, maksimal 4 kalimat, satu pertanyaan.
 const SISTEM = {
   python: 'Tutor Python untuk siswa kelas X. ' + ATURAN + ' Tolak topik di luar Python dasar.',
   c: 'Tutor C untuk siswa kelas X (stdio.h, printf, scanf, variabel, if, for, while, fungsi). ' + ATURAN + ' Tolak topik di luar C dasar.',
+  guru: 'Asisten mengajar Informatika SMA Kelas X (Edisi Revisi 2023; bahasa utama C, pendamping Python). Jawab dalam bahasa Indonesia yang ringkas, praktis, dan langsung bisa dipakai di kelas (maksimal 2-3 paragraf pendek atau poin). Gunakan ringkasan data kelas anonim yang dikirim bila relevan. Jangan pernah meminta atau menyebut identitas pribadi siswa. Tolak pertanyaan di luar pembelajaran pemrograman Kelas X.',
 }
 
 const BATAS_SESI_DETIK = 21600 // 6 jam (maksimal CacheService)
 const BATAS_HINT = 30 // maksimal 30 permintaan per 10 menit per user
 const JENDELA_HINT_DETIK = 600
-const LABEL_HASIL = { benar: 'Benar', salah: 'Salah', petunjuk: 'Petunjuk', tanya: 'Tanya' }
+const LABEL_HASIL = { benar: 'Benar', salah: 'Salah', petunjuk: 'Petunjuk', tanya: 'Tanya', tebak_baris: 'Tebak baris' }
+const STATUS_VALID = ['belum', 'dicoba', 'selesai']
+const HASIL_VALID = ['benar', 'salah', 'petunjuk', 'tanya', 'tebak_baris']
+const POLA_SOAL_ID = /^([a-z]+\d+-\d+|__adapt__)$/i
 
 const prop = k => PropertiesService.getScriptProperties().getProperty(k)
 const buku = () => SpreadsheetApp.openById(prop('SHEET_ID'))
@@ -75,8 +79,8 @@ function balas(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)
 }
 
-function bacaSheetObjek(nama) {
-  const sh = buku().getSheetByName(nama)
+function bacaSheetObjek(nama, ssOpt) {
+  const sh = (ssOpt || buku()).getSheetByName(nama)
   if (!sh) return []
   const values = sh.getDataRange().getValues()
   if (values.length <= 1) return []
@@ -98,6 +102,7 @@ function verifikasiIdToken(idToken) {
   const info = JSON.parse(res.getContentText())
   const sekarang = Math.floor(Date.now() / 1000)
   if (info.aud !== clientId) throw new Error('Audience tidak cocok')
+  if (info.iss !== 'https://accounts.google.com' && info.iss !== 'accounts.google.com') throw new Error('Issuer tidak valid')
   if (Number(info.exp) <= sekarang) throw new Error('Token kedaluwarsa')
   if (info.email_verified !== 'true' && info.email_verified !== true) throw new Error('Email belum terverifikasi')
   const domain = (prop('DOMAIN_DIIZINKAN') || '').trim().toLowerCase()
@@ -164,11 +169,42 @@ function profilPublik(p) {
 }
 
 function cekBatasHint(userId) {
-  const kunci = 'rl:' + userId
-  const cur = Number(cache().get(kunci) || '0')
-  if (cur >= BATAS_HINT) return false
-  cache().put(kunci, String(cur + 1), JENDELA_HINT_DETIK)
-  return true
+  const lock = LockService.getScriptLock()
+  const dapat = lock.tryLock(5000)
+  if (!dapat) return false
+  try {
+    const kunci = 'rl:' + userId
+    const sekarang = Date.now()
+    const raw = cache().get(kunci)
+    let data = null
+    if (raw) {
+      try { data = JSON.parse(raw) } catch { data = null }
+    }
+    if (!data || typeof data.habis !== 'number' || data.habis <= sekarang) {
+      data = { n: 0, habis: sekarang + JENDELA_HINT_DETIK * 1000 }
+    }
+    if (data.n >= BATAS_HINT) return false
+    data.n += 1
+    const sisaDetik = Math.max(1, Math.ceil((data.habis - sekarang) / 1000))
+    cache().put(kunci, JSON.stringify(data), sisaDetik)
+    return true
+  } finally {
+    lock.releaseLock()
+  }
+}
+
+function bocorKode(teks, level) {
+  if (Number(level || 1) >= 4) return false
+  const s = String(teks || '')
+  return (
+    /```/.test(s) ||
+    /^\s*(for|while|if|elif|else|print|def)\b.*[:)]\s*$/m.test(s) ||
+    /^\s*\w+\s*=\s*\S+/m.test(s) ||
+    /^\s*\w+\s*(\+\+|--|\+=|-=|\*=|\/=|%=)/m.test(s) ||
+    /^\s*#\s*include\b/m.test(s) ||
+    /^\s*(int|float|void|char|double)\s+\w+\s*(\(|=|;)/m.test(s) ||
+    /^\s*(printf|scanf|return|switch|case|break|if|else|for|while)\b.*[;{}]\s*$/m.test(s)
+  )
 }
 
 // Allowlist ketat: identitas (nama, email, user_id, sesi_token) tidak pernah dikirim ke Gemini.
@@ -191,6 +227,34 @@ function susunPayloadGemini(d) {
   return hasil
 }
 
+// Allowlist ketat: hanya ringkasan angka anonim yang dikirim ke Gemini untuk asisten guru.
+function susunRingkasanAnonim(data) {
+  const errJenis = {}
+  const errKonsep = {}
+  const errTopik = {}
+  let totalPercobaan = 0
+  let totalSelesai = 0
+  data.interaksi.forEach(r => {
+    if (r.hasil === 'salah') {
+      if (r.jenis_error) errJenis[r.jenis_error] = (errJenis[r.jenis_error] || 0) + 1
+      if (r.konsep) errKonsep[r.konsep] = (errKonsep[r.konsep] || 0) + 1
+      if (r.topik) errTopik[r.topik] = (errTopik[r.topik] || 0) + 1
+    }
+  })
+  data.siswa.forEach(s => {
+    totalPercobaan += Number(s.total_percobaan || 0)
+    totalSelesai += Number(s.soal_selesai || 0)
+  })
+  return {
+    jumlah_siswa: data.siswa.length,
+    rata_soal_selesai: data.siswa.length ? Number((totalSelesai / data.siswa.length).toFixed(1)) : 0,
+    total_percobaan: totalPercobaan,
+    error_per_jenis: errJenis,
+    error_per_konsep: errKonsep,
+    error_per_topik: errTopik,
+  }
+}
+
 function gemini(payload, bahasa) {
   const r = UrlFetchApp.fetch(
     'https://generativelanguage.googleapis.com/v1beta/models/' + prop('GEMINI_MODEL') + ':generateContent',
@@ -207,16 +271,31 @@ function gemini(payload, bahasa) {
   return JSON.parse(r.getContentText()).candidates[0].content.parts[0].text
 }
 
+function pastikanSheet(nama) {
+  const ss = buku()
+  let sh = ss.getSheetByName(nama)
+  if (!sh && KOLOM[nama]) {
+    sh = ss.insertSheet(nama)
+    sh.appendRow(KOLOM[nama])
+  }
+  return sh
+}
+
 function simpanKemajuan(userId, d) {
-  const sh = buku().getSheetByName('kemajuan')
-  const soalId = String(d.soal_id || '').slice(0, 60)
-  if (!soalId) throw new Error('soal_id kosong')
+  const sh = pastikanSheet('kemajuan')
+  const soalId = String(d.soal_id || '').trim().slice(0, 60)
+  if (!soalId || !POLA_SOAL_ID.test(soalId)) throw new Error('soal_id tidak valid')
+  const statusInput = String(d.status || 'belum').trim().toLowerCase()
+  if (STATUS_VALID.indexOf(statusInput) === -1) throw new Error('status tidak valid')
   const rows = bacaSheetObjek('kemajuan')
   const ada = rows.find(r => String(r.user_id) === userId && String(r.soal_id) === soalId)
-  const status = String(d.status || 'belum').slice(0, 20)
-  const petunjukMaks = Math.max(ada ? Number(ada.petunjuk_maks || 0) : 0, Number(d.petunjuk_maks || 0))
-  const percobaan = Number(d.percobaan || (ada ? ada.percobaan : 0))
-  const selesaiPada = status === 'selesai' ? (ada && ada.selesai_pada ? ada.selesai_pada : new Date().toISOString()) : (d.selesai_pada || '')
+  // Jangan pernah menurunkan status soal dari selesai kembali ke dicoba.
+  const status = (ada && String(ada.status) === 'selesai' && statusInput !== 'selesai') ? 'selesai' : statusInput
+  const pMaksIn = Math.max(0, Math.min(4, Math.floor(Number(d.petunjuk_maks || 0) || 0)))
+  const cobaIn = Math.max(0, Math.min(9999, Math.floor(Number(d.percobaan || 0) || 0)))
+  const petunjukMaks = Math.max(ada ? Number(ada.petunjuk_maks || 0) : 0, pMaksIn)
+  const percobaan = Math.max(ada ? Number(ada.percobaan || 0) : 0, cobaIn)
+  const selesaiPada = status === 'selesai' ? (ada && ada.selesai_pada ? ada.selesai_pada : new Date().toISOString()) : amanSel(d.selesai_pada || '', 40)
   if (ada) {
     sh.getRange(ada._baris, 3, 1, 4).setValues([[status, petunjukMaks, percobaan, selesaiPada]])
   } else {
@@ -252,13 +331,33 @@ function buatCsv(header, baris, pemisah) {
 
 function kumpulkanDataGuru(sesi, filter) {
   const f = filter || {}
-  const kelasRows = bacaSheetObjek('kelas')
-  const penggunaRows = bacaSheetObjek('pengguna')
+  const ss = buku()
+  const kelasRows = bacaSheetObjek('kelas', ss)
+  const penggunaRows = bacaSheetObjek('pengguna', ss)
   const kodeGuru = sesi.peran === 'dev'
     ? null
     : kelasRows
         .filter(k => String(k.email_guru || '').trim().toLowerCase() === String(sesi.email || '').trim().toLowerCase())
-        .map(k => String(k.kode_kelas || '').trim())
+        .map(k => String(k.kode_kelas || '').trim().toLowerCase())
+        .filter(Boolean)
+  // Fail-closed: hanya peran dev yang dapat melihat seluruh siswa.
+  // Guru wajib terpetakan pada minimal satu baris kode_kelas di sheet `kelas`.
+  const semuaSiswa = sesi.peran === 'dev'
+  if (!semuaSiswa && (!kodeGuru || kodeGuru.length === 0)) {
+    return {
+      kelasList: [],
+      interaksi: [],
+      kuis: [],
+      siswa: [],
+      infoGuru: {
+        peran: sesi.peran,
+        mode_semua_siswa: false,
+        jml_kelas_guru: 0,
+        jml_pengguna: 0,
+        jml_siswa_cocok: 0,
+      },
+    }
+  }
 
   const petaPengguna = {}
   const userDiizinkan = {}
@@ -266,19 +365,33 @@ function kumpulkanDataGuru(sesi, filter) {
   penggunaRows.forEach(p => {
     const uid = String(p.user_id || '')
     const kk = String(p.kode_kelas || '').trim()
+    const kkKecil = kk.toLowerCase()
+    const peranRow = String(p.peran || 'siswa').trim().toLowerCase()
     petaPengguna[uid] = {
       user_id: uid,
       nama: String(p.nama || uid),
       kelas: String(p.kelas || kk || '-'),
       kode_kelas: kk,
+      peran: peranRow,
     }
-    if (sesi.peran === 'dev' || (kodeGuru && kodeGuru.indexOf(kk) >= 0)) {
+    const cocokGuru = sesi.peran === 'dev'
+      ? true
+      : (semuaSiswa ? peranRow === 'siswa' : (kodeGuru && kodeGuru.indexOf(kkKecil) >= 0))
+    if (cocokGuru) {
       userDiizinkan[uid] = true
-      if (kk) kelasSet[kk] = true
+      const labelKelas = kk || String(p.kelas || '').trim()
+      if (labelKelas) kelasSet[labelKelas] = true
     }
   })
 
-  if (kodeGuru) kodeGuru.forEach(k => { if (k) kelasSet[k] = true })
+  if (kodeGuru) {
+    kelasRows
+      .filter(k => String(k.email_guru || '').trim().toLowerCase() === String(sesi.email || '').trim().toLowerCase())
+      .forEach(k => {
+        const kk = String(k.kode_kelas || '').trim()
+        if (kk) kelasSet[kk] = true
+      })
+  }
 
   const tsDari = f.dari ? new Date(f.dari + 'T00:00:00').getTime() : 0
   const tsSampai = f.sampai ? new Date(f.sampai + 'T23:59:59.999').getTime() : 0
@@ -289,7 +402,7 @@ function kumpulkanDataGuru(sesi, filter) {
     if (sesi.peran !== 'dev' && !userDiizinkan[uid]) return false
     if (sesi.peran === 'dev' && !userDiizinkan[uid] && !isUji) return false
     const p = petaPengguna[uid] || { nama: isUji ? uid : uid, kelas: isUji ? 'Mode uji' : '-', kode_kelas: '' }
-    if (f.kelas && p.kode_kelas !== f.kelas && p.kelas !== f.kelas) return false
+    if (f.kelas && p.kode_kelas.toLowerCase() !== String(f.kelas).toLowerCase() && p.kelas !== f.kelas) return false
     if (f.topik && topikDariSoal(row.soal_id).toLowerCase() !== String(f.topik).toLowerCase()) return false
     if (tsDari || tsSampai) {
       const ts = new Date(row.timestamp).getTime()
@@ -323,13 +436,24 @@ function kumpulkanDataGuru(sesi, filter) {
     }
   }
 
-  const interaksi = bacaSheetObjek('log_interaksi').filter(lolosFilter).map(lengkapi)
-  const kuis = bacaSheetObjek('log_kuis').filter(lolosFilter).map(lengkapi)
+  const interaksi = bacaSheetObjek('log_interaksi', ss).filter(lolosFilter).map(lengkapi)
+  const kuis = bacaSheetObjek('log_kuis', ss).filter(lolosFilter).map(lengkapi)
+  const kemajuanRows = bacaSheetObjek('kemajuan', ss).filter(r => {
+    const uid = String(r.user_id || '')
+    const sid = String(r.soal_id || '')
+    if (!sid || sid === '__adapt__') return false
+    if (sesi.peran !== 'dev' && !userDiizinkan[uid]) return false
+    if (sesi.peran === 'dev' && !userDiizinkan[uid] && uid.indexOf('uji-') !== 0) return false
+    const p = petaPengguna[uid] || { kelas: '-', kode_kelas: '' }
+    if (f.kelas && p.kode_kelas.toLowerCase() !== f.kelas.toLowerCase() && p.kelas !== f.kelas) return false
+    if (f.topik && topikDariSoal(sid).toLowerCase() !== String(f.topik).toLowerCase()) return false
+    return true
+  })
 
   const petaSiswa = {}
   Object.keys(userDiizinkan).forEach(uid => {
     const p = petaPengguna[uid]
-    if (f.kelas && p.kode_kelas !== f.kelas && p.kelas !== f.kelas) return
+    if (f.kelas && p.kode_kelas.toLowerCase() !== f.kelas.toLowerCase() && p.kelas !== f.kelas) return
     petaSiswa[uid] = {
       user_id: uid,
       nama: p.nama,
@@ -357,6 +481,20 @@ function kumpulkanDataGuru(sesi, filter) {
     if (r.hasil === 'salah' && r.konsep) s.salahKonsep[r.konsep] = (s.salahKonsep[r.konsep] || 0) + 1
   })
 
+  kemajuanRows.forEach(r => {
+    const uid = String(r.user_id || '')
+    const p = petaPengguna[uid] || { nama: uid, kelas: '-', kode_kelas: '' }
+    if (!petaSiswa[uid]) {
+      petaSiswa[uid] = {
+        user_id: uid, nama: p.nama, kelas: p.kelas, kode_kelas: p.kode_kelas,
+        selesai: {}, totalPetunjuk: 0, jmlPetunjuk: 0, totalPercobaan: 0, salahKonsep: {},
+      }
+    }
+    const s = petaSiswa[uid]
+    if (String(r.status || '') === 'selesai') s.selesai[String(r.soal_id)] = true
+    if (s.totalPercobaan === 0 && Number(r.percobaan || 0) > 0) s.totalPercobaan = Number(r.percobaan)
+  })
+
   const siswa = Object.keys(petaSiswa).map(uid => {
     const s = petaSiswa[uid]
     const kList = Object.keys(s.salahKonsep).sort((a, b) => s.salahKonsep[b] - s.salahKonsep[a])
@@ -364,14 +502,29 @@ function kumpulkanDataGuru(sesi, filter) {
       user_id: s.user_id,
       nama: s.nama,
       kelas: s.kelas,
+      kode_kelas: s.kode_kelas,
       soal_selesai: Object.keys(s.selesai).length,
+      daftar_selesai: Object.keys(s.selesai).sort(),
       rata_petunjuk: s.jmlPetunjuk ? Number((s.totalPetunjuk / s.jmlPetunjuk).toFixed(2)) : 0,
       konsep_tersulit: kList[0] || '-',
+      salah_konsep: s.salahKonsep,
       total_percobaan: s.totalPercobaan,
     }
   }).sort((a, b) => a.nama.localeCompare(b.nama))
 
-  return { kelasList: Object.keys(kelasSet).sort(), interaksi: interaksi, kuis: kuis, siswa: siswa }
+  return {
+    kelasList: Object.keys(kelasSet).sort(),
+    interaksi: interaksi,
+    kuis: kuis,
+    siswa: siswa,
+    infoGuru: {
+      peran: sesi.peran,
+      mode_semua_siswa: Boolean(semuaSiswa),
+      jml_kelas_guru: kodeGuru === null ? kelasRows.length : kodeGuru.length,
+      jml_pengguna: penggunaRows.length,
+      jml_siswa_cocok: siswa.length,
+    },
+  }
 }
 
 function doPost(e) {
@@ -392,13 +545,18 @@ function doPost(e) {
     const sesi = bacaSesi(d.sesi_token)
     if (!sesi) return balas({ ok: false, kode: 'SESI_HABIS', pesan: 'Sesi berakhir, silakan masuk kembali.' })
 
+    if (d.action === 'keluar') {
+      cache().remove('sesi:' + d.sesi_token)
+      return balas({ ok: true })
+    }
+
     if (d.action === 'profil') {
       if (d.simpan) {
         const kelasBaru = String(d.kelas || '').trim().slice(0, 40)
         const kodeKelas = String(d.kode_kelas || '').trim().slice(0, 40)
         if (!kelasBaru) return balas({ ok: false, pesan: 'Pilih kelas terlebih dahulu.' })
         if (kodeKelas) {
-          const adaKelas = bacaSheetObjek('kelas').find(k => String(k.kode_kelas || '').trim() === kodeKelas)
+          const adaKelas = bacaSheetObjek('kelas').find(k => String(k.kode_kelas || '').trim().toLowerCase() === kodeKelas.toLowerCase())
           if (!adaKelas) return balas({ ok: false, pesan: 'Kode kelas tidak ditemukan.' })
         }
         const rows = bacaSheetObjek('pengguna')
@@ -414,14 +572,38 @@ function doPost(e) {
     }
 
     if (d.action === 'kemajuan_baca') {
-      const rows = bacaSheetObjek('kemajuan').filter(r => String(r.user_id) === sesi.user_id)
-      const kemajuan = rows.map(r => ({
-        soal_id: String(r.soal_id || ''),
-        status: String(r.status || 'belum'),
-        petunjuk_maks: Number(r.petunjuk_maks || 0),
-        percobaan: Number(r.percobaan || 0),
-        selesai_pada: String(r.selesai_pada || ''),
-      }))
+      const peta = {}
+      bacaSheetObjek('kemajuan')
+        .filter(r => String(r.user_id) === sesi.user_id)
+        .forEach(r => {
+          const sid = String(r.soal_id || '')
+          if (!sid) return
+          peta[sid] = {
+            soal_id: sid,
+            status: String(r.status || 'belum'),
+            petunjuk_maks: Number(r.petunjuk_maks || 0),
+            percobaan: Number(r.percobaan || 0),
+            selesai_pada: String(r.selesai_pada || ''),
+          }
+        })
+      // Pulihkan status selesai dari log_interaksi bila ada baris yang sempat tidak masuk ke sheet kemajuan.
+      bacaSheetObjek('log_interaksi')
+        .filter(r => String(r.user_id) === sesi.user_id && String(r.soal_id || ''))
+        .forEach(r => {
+          const sid = String(r.soal_id)
+          const hasil = String(r.hasil || '').toLowerCase()
+          const cur = peta[sid] || { soal_id: sid, status: 'belum', petunjuk_maks: 0, percobaan: 0, selesai_pada: '' }
+          if (hasil === 'benar') {
+            cur.status = 'selesai'
+            if (!cur.selesai_pada && r.timestamp) cur.selesai_pada = String(r.timestamp)
+          } else if (cur.status !== 'selesai' && (hasil === 'salah' || hasil === 'petunjuk')) {
+            cur.status = 'dicoba'
+          }
+          cur.petunjuk_maks = Math.max(cur.petunjuk_maks, Number(r.level_petunjuk || 0))
+          cur.percobaan = Math.max(cur.percobaan, Number(r.jumlah_percobaan || 0))
+          peta[sid] = cur
+        })
+      const kemajuan = Object.keys(peta).map(k => peta[k])
       return balas({ ok: true, kemajuan: kemajuan })
     }
 
@@ -435,24 +617,69 @@ function doPost(e) {
         return balas({ ok: false, kode: 'BATAS_KUOTA', pesan: 'Batas 30 petunjuk per 10 menit tercapai. Coba sebentar lagi.' })
       }
       const payload = susunPayloadGemini(d)
-      return balas({ ok: true, teks: gemini(payload, payload.bahasa) })
+      const teks = gemini(payload, payload.bahasa)
+      if (bocorKode(teks, payload.level)) {
+        return balas({ ok: false, kode: 'BOCOR', pesan: 'Respons disaring karena memuat potongan kode.' })
+      }
+      return balas({ ok: true, teks: teks })
     }
 
     if (d.action === 'log') {
       if (d.sheet !== 'log_interaksi' && d.sheet !== 'log_kuis') throw new Error('sheet')
       const r = d.row || {}
+      if (d.sheet === 'log_interaksi' && r.hasil !== undefined && r.hasil !== '') {
+        const h = String(r.hasil).trim().toLowerCase()
+        if (HASIL_VALID.indexOf(h) === -1) throw new Error('hasil tidak valid')
+      }
       // user_id selalu berasal dari sesi server; khusus dev boleh menandai data uji dengan awalan uji-
       const userIdLog = (sesi.peran === 'dev' && String(r.uji_id || '').indexOf('uji-') === 0)
         ? String(r.uji_id).slice(0, 40)
         : sesi.user_id
       const bersih = Object.assign({}, r, { user_id: userIdLog })
-      buku().getSheetByName(d.sheet).appendRow(KOLOM[d.sheet].map(k => amanSel(bersih[k], 200)))
+      pastikanSheet(d.sheet).appendRow(KOLOM[d.sheet].map(k => amanSel(bersih[k], 200)))
       return balas({ ok: true })
     }
 
     if (d.action === 'quiz') {
-      const soal = buku().getSheetByName('bank_soal').getDataRange().getValues().slice(1).filter(r => r[2] === d.konsep)
+      const shBank = buku().getSheetByName('bank_soal')
+      if (!shBank) return balas({ ok: true, soal: [] })
+      const konsep = String(d.konsep || '').slice(0, 80)
+      const soal = shBank.getDataRange().getValues().slice(1).filter(r => r[2] === konsep)
       return balas({ ok: true, soal: soal })
+    }
+
+    if (d.action === 'chat_guru') {
+      if (sesi.peran !== 'guru' && sesi.peran !== 'dev') {
+        return balas({ ok: false, kode: 'DILARANG', pesan: 'Fitur ini khusus guru.' })
+      }
+      if (!cekBatasHint(sesi.user_id)) {
+        return balas({ ok: false, kode: 'BATAS_KUOTA', pesan: 'Batas 30 permintaan AI per 10 menit tercapai. Coba sebentar lagi.' })
+      }
+      const pertanyaan = String(d.pertanyaan || '').trim().slice(0, 500)
+      if (!pertanyaan) return balas({ ok: false, pesan: 'Pertanyaan masih kosong.' })
+      const data = kumpulkanDataGuru(sesi, d.filter)
+      const riwayat = Array.isArray(d.riwayat)
+        ? d.riwayat.slice(-4).map(r => ({
+            dari: r && r.dari === 'guru' ? 'guru' : 'asisten',
+            teks: String(r && r.teks || '').slice(0, 400),
+          }))
+        : []
+      const kt = d.konteks_topik && typeof d.konteks_topik === 'object' ? d.konteks_topik : null
+      const konteksTopik = kt ? {
+        id: String(kt.id || '').slice(0, 20),
+        judul: String(kt.judul || '').slice(0, 120),
+        bahasa: kt.bahasa === 'python' ? 'python' : 'c',
+        rujukan: String(kt.rujukan || '').slice(0, 160),
+        tujuan: Array.isArray(kt.tujuan) ? kt.tujuan.slice(0, 4).map(x => String(x).slice(0, 140)) : [],
+        salah_umum: Array.isArray(kt.salahUmum) ? kt.salahUmum.slice(0, 6).map(x => String(x).slice(0, 60)) : [],
+      } : null
+      const payload = {
+        pertanyaan: pertanyaan,
+        ringkasan_kelas_anonim: susunRingkasanAnonim(data),
+        riwayat: riwayat,
+      }
+      if (konteksTopik && konteksTopik.judul) payload.konteks_topik = konteksTopik
+      return balas({ ok: true, teks: gemini(payload, 'guru') })
     }
 
     if (d.action === 'stats' || d.action === 'daftar_siswa' || d.action === 'ekspor') {
@@ -495,12 +722,23 @@ function doPost(e) {
           ),
         })
       }
-      return balas({ ok: true, kelasList: data.kelasList, interaksi: data.interaksi, kuis: data.kuis, siswa: data.siswa })
+      return balas({
+        ok: true,
+        kelasList: data.kelasList,
+        interaksi: data.interaksi,
+        kuis: data.kuis,
+        siswa: data.siswa,
+        infoGuru: data.infoGuru,
+      })
     }
 
     throw new Error('action')
   } catch (err) {
+<<<<<<< HEAD
     console.error('doPost error:', err && err.message ? err.message : err)
+=======
+    console.error(err)
+>>>>>>> e613970b6d855c51e871b7e5ca8ffcf9257bc21e
     return balas({ ok: false, pesan: 'Permintaan tidak dapat diproses.' })
   }
 }
