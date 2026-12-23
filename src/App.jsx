@@ -37,6 +37,7 @@ import {
   hapusSesi,
   simpanDraf,
   simpanKemajuanServer,
+  simpanProfilAkun,
   simpanSesi,
 } from './api'
 import { bacaPreferensi, mainkan, pasangAudio, terapkanPreferensi } from './audio'
@@ -50,6 +51,11 @@ export default function App() {
   const [hero, setHero] = useState(true)
   const [akun, setAkun] = useState(() => (MODE_DEMO ? null : (bacaTokenSesi() ? bacaProfilSesi() : null)))
   const [pesanSesi, setPesanSesi] = useState('')
+  const [bukaKodeKelas, setBukaKodeKelas] = useState(false)
+  const [inputKodeKelas, setInputKodeKelas] = useState('')
+  const [pesanKodeKelas, setPesanKodeKelas] = useState('')
+  const [sibukKodeKelas, setSibukKodeKelas] = useState(false)
+  const [galatSimpan, setGalatSimpan] = useState('')
   const [tujuanTab, setTujuanTab] = useState('Latihan')
   const [layar, setLayar] = useState('kelas')
   const [kelasId, setKelasId] = useState(null)
@@ -119,7 +125,7 @@ export default function App() {
     catat('log_interaksi', { ...idUji, soal_id: s.id, jenis_error: jenis || '', konsep: s.konsep, level_petunjuk: level, jumlah_percobaan: h.gagal, hasil: hasilLog })
   }
 
-  const simpanStatusSoal = (id, statusBaru, petunjukMaks, percobaan, adaptLevel) => {
+  const simpanStatusSoal = async (id, statusBaru, petunjukMaks, percobaan, adaptLevel) => {
     setKemajuan(prev => {
       if (prev[id] === 'selesai' && statusBaru !== 'selesai') return prev
       const next = { ...prev, [id]: statusBaru }
@@ -127,9 +133,27 @@ export default function App() {
       return next
     })
     if (!MODE_DEMO && bacaTokenSesi()) {
-      simpanKemajuanServer({ soal_id: id, status: statusBaru, petunjuk_maks: petunjukMaks, percobaan })
+      const r1 = await simpanKemajuanServer({ soal_id: id, status: statusBaru, petunjuk_maks: petunjukMaks, percobaan })
+      setGalatSimpan(r1 ? '' : 'Progres belum tersimpan ke server. Periksa koneksi internetmu.')
       if (adaptLevel) simpanKemajuanServer({ soal_id: '__adapt__', status: `level-${adaptLevel}`, petunjuk_maks: adaptLevel, percobaan: 0 })
     }
+  }
+
+  const simpanUbahKodeKelas = async e => {
+    e.preventDefault()
+    if (!akun) return
+    setSibukKodeKelas(true)
+    setPesanKodeKelas('')
+    const j = await simpanProfilAkun({ kelas: akun.kelas || 'Kelas X', kode_kelas: inputKodeKelas.trim() })
+    setSibukKodeKelas(false)
+    if (!j?.ok) {
+      setPesanKodeKelas(j?.pesan || 'Gagal memperbarui kode kelas.')
+      return
+    }
+    simpanSesi(bacaTokenSesi(), j.profil)
+    setAkun(j.profil)
+    setBukaKodeKelas(false)
+    setPesanKodeKelas('')
   }
 
   const saatMasuk = (token, profilBaru) => {
@@ -313,6 +337,16 @@ export default function App() {
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-aksenLembut text-xs font-bold text-aksen" aria-hidden="true">{(akun.nama || 'S').slice(0, 1).toUpperCase()}</span>
               )}
               <span className="hidden max-w-28 truncate text-xs font-semibold sm:inline">{akun.nama}</span>
+              {akun.peran === 'siswa' && (
+                <button
+                  type="button"
+                  onClick={() => { setInputKodeKelas(akun.kode_kelas || ''); setPesanKodeKelas(''); setBukaKodeKelas(v => !v) }}
+                  className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold transition ${akun.kode_kelas ? 'bg-aksenLembut text-aksen' : 'bg-kuning text-kuningTeks'}`}
+                  title="Atur kode kelas dari guru"
+                >
+                  {akun.kode_kelas || 'Isi kode kelas'}
+                </button>
+              )}
               <button type="button" className="btn-ikon h-8 w-8 border-0" aria-label="Keluar dari akun" title="Keluar" onClick={keluar}>
                 <LogOut size={15} aria-hidden="true" />
               </button>
@@ -323,6 +357,34 @@ export default function App() {
         </div>
       </div>
     </header>
+
+    {bukaKodeKelas && akun?.peran === 'siswa' && (
+      <div className="border-b border-garis bg-kartu px-4 py-3">
+        <form onSubmit={simpanUbahKodeKelas} className="mx-auto flex max-w-6xl flex-wrap items-center gap-2.5 text-sm">
+          <label htmlFor="ubah-kode-kelas" className="font-semibold">Kode kelas dari guru:</label>
+          <input
+            id="ubah-kode-kelas"
+            type="text"
+            className="pilih min-h-9 w-44 py-1 font-mono text-xs"
+            placeholder="Mis. X-IPA-1"
+            maxLength={40}
+            value={inputKodeKelas}
+            onChange={e => setInputKodeKelas(e.target.value)}
+          />
+          <button type="submit" className="btn btn-utama min-h-9 px-4 text-xs" disabled={sibukKodeKelas}>
+            {sibukKodeKelas ? 'Menyimpan...' : 'Simpan'}
+          </button>
+          <button type="button" className="btn min-h-9 px-3 text-xs" onClick={() => setBukaKodeKelas(false)}>Tutup</button>
+          {pesanKodeKelas && <span role="alert" className="text-xs font-semibold text-bahaya">{pesanKodeKelas}</span>}
+        </form>
+      </div>
+    )}
+
+    {galatSimpan && (
+      <div role="alert" className="border-b border-bahaya/30 bg-bahayaLembut px-4 py-2 text-center text-xs text-bahaya">
+        {galatSimpan}
+      </div>
+    )}
 
     {MODE_DEMO && (
       <div className="border-b border-garis bg-aksenLembut/60 px-4 py-2 text-center text-xs text-teks">
