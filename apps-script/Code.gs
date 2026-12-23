@@ -50,29 +50,66 @@ function setup() {
 // Jalankan sekali dari editor Apps Script untuk merapikan tampilan sheet tanpa mengubah data.
 function rapikanSheet() {
   const ss = buku()
+  const lebar = {
+    user_id: 220, email: 220, nama: 180, peran: 100, kelas: 110, kode_kelas: 120,
+    dibuat: 180, terakhir_masuk: 180, nama_kelas: 180, email_guru: 220,
+    soal_id: 110, status: 100, petunjuk_maks: 120, percobaan: 100, selesai_pada: 180,
+    timestamp: 180, session_id: 180, jenis_error: 150, konsep: 140,
+    level_petunjuk: 120, jumlah_percobaan: 130, hasil: 120,
+    jawaban: 160, benar: 90, miskonsepsi_terpetakan: 210,
+    level: 90, teks_soal: 280, kode_awal: 260, kunci: 160, pengecoh_dan_miskonsepsi: 240,
+  }
+  const warnaTab = {
+    pengguna: '#1c5c3f', kelas: '#1c5c3f', kemajuan: '#1c5c3f',
+    log_interaksi: '#2b6cb0', log_kuis: '#2b6cb0', bank_soal: '#b7791f',
+  }
   for (const n in KOLOM) {
     const sh = ss.getSheetByName(n)
     if (!sh) continue
-    const jmlKolom = KOLOM[n].length
+    const kolom = KOLOM[n]
+    const jmlKolom = kolom.length
+    const maxBaris = Math.max(2, sh.getMaxRows())
+    const akhirIsi = Math.max(2, sh.getLastRow())
+
+    sh.getBandings().forEach(b => b.remove())
+    sh.getRange(1, 1, maxBaris, jmlKolom)
+      .applyRowBanding(SpreadsheetApp.BandingTheme.LIGHT_GREY, true, false)
+      .setHeaderRowColor('#1c5c3f')
+      .setFirstRowColor('#ffffff')
+      .setSecondRowColor('#f3f7f5')
+
     sh.getRange(1, 1, 1, jmlKolom)
-      .setValues([KOLOM[n]])
+      .setValues([kolom])
       .setBackground('#1c5c3f')
       .setFontColor('#ffffff')
       .setFontWeight('bold')
       .setVerticalAlignment('middle')
-    sh.setRowHeight(1, 34)
+      .setHorizontalAlignment('left')
+      .setWrap(true)
+
+    sh.getRange(1, 1, akhirIsi, jmlKolom)
+      .setBorder(true, true, true, true, true, true, '#d7e2dc', SpreadsheetApp.BorderStyle.SOLID)
+
+    sh.setRowHeight(1, 38)
     sh.setFrozenRows(1)
-    if (!sh.getFilter()) sh.getRange(1, 1, Math.max(2, sh.getLastRow()), jmlKolom).createFilter()
-    if (sh.getBandings().length === 0) {
-      sh.getRange(1, 1, Math.max(2, sh.getMaxRows()), jmlKolom).applyRowBanding(SpreadsheetApp.BandingTheme.LIGHT_GREY, true, false)
+    sh.setTabColor(warnaTab[n] || '#1c5c3f')
+    if (!sh.getFilter()) sh.getRange(1, 1, akhirIsi, jmlKolom).createFilter()
+    for (let i = 0; i < jmlKolom; i++) {
+      sh.setColumnWidth(i + 1, lebar[kolom[i]] || 140)
     }
-    sh.autoResizeColumns(1, jmlKolom)
   }
-  const shPengguna = ss.getSheetByName('pengguna')
-  if (shPengguna) {
-    const aturanPeran = SpreadsheetApp.newDataValidation().requireValueInList(['siswa', 'guru', 'dev'], true).setAllowInvalid(false).build()
-    shPengguna.getRange(2, 4, Math.max(100, shPengguna.getMaxRows() - 1), 1).setDataValidation(aturanPeran)
-  }
+
+  const aturan = [
+    ['pengguna', 4, ['siswa', 'guru', 'dev']],
+    ['kemajuan', 3, STATUS_VALID],
+    ['log_interaksi', 9, HASIL_VALID],
+  ]
+  aturan.forEach(item => {
+    const sh = ss.getSheetByName(item[0])
+    if (!sh) return
+    const val = SpreadsheetApp.newDataValidation().requireValueInList(item[2], true).setAllowInvalid(false).build()
+    sh.getRange(2, item[1], Math.max(100, sh.getMaxRows() - 1), 1).setDataValidation(val)
+  })
 }
 
 function balas(o) {
