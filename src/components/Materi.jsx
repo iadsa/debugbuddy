@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { ArrowLeft, CheckCircle2, ChevronRight, LoaderCircle, Play } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, ChevronRight, ExternalLink, LoaderCircle, Play } from 'lucide-react'
+
+const URL_PDF_BUKU = 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BS_KLS_X_Rev.pdf'
 import CodeEditor from './CodeEditor'
 import { runC } from './CodeRunner'
 import miskonsepsi from '../data/misconceptions.json'
@@ -72,7 +74,12 @@ export default function Materi({ topik, bahasa, runner, onKembali, onLanjut }) {
     </div>
 
     <header className="kartu anim-naik p-5 sm:p-6">
-      <p className="text-xs text-redup">{topik.rujukan}</p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-redup">{topik.rujukan}</p>
+        <a href={URL_PDF_BUKU} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-aksen hover:underline">
+          Buku resmi (PDF) <ExternalLink size={13} aria-hidden="true" />
+        </a>
+      </div>
       <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">{topik.judul}</h2>
       <p className="mt-2 text-sm text-redup">Baca materi singkat ini sebelum berlatih, atau lewati bila sudah paham.</p>
     </header>

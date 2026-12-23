@@ -95,3 +95,5 @@ export const simpanKemajuanServer = data => call('kemajuan_simpan', data)
 export const ambilStatsServer = filter => call('stats', { filter }, { kembalikanError: true })
 export const ambilDaftarSiswa = filter => call('daftar_siswa', { filter }, { kembalikanError: true })
 export const eksporServer = (jenis, filter, pemisah = ';') => call('ekspor', { jenis, filter, pemisah }, { kembalikanError: true })
+export const tanyaAiGuru = (pertanyaan, riwayat = [], filter = {}, konteksTopik = null) =>
+  call('chat_guru', { pertanyaan, riwayat, filter, konteks_topik: konteksTopik }, { kembalikanError: true })

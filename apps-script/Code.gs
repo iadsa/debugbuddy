@@ -17,6 +17,7 @@ const ATURAN = 'Bahasa Indonesia sederhana, maksimal 4 kalimat, satu pertanyaan.
 const SISTEM = {
   python: 'Tutor Python untuk siswa kelas X. ' + ATURAN + ' Tolak topik di luar Python dasar.',
   c: 'Tutor C untuk siswa kelas X (stdio.h, printf, scanf, variabel, if, for, while, fungsi). ' + ATURAN + ' Tolak topik di luar C dasar.',
+  guru: 'Asisten mengajar Informatika SMA Kelas X (Edisi Revisi 2023; bahasa utama C, pendamping Python). Jawab dalam bahasa Indonesia yang ringkas, praktis, dan langsung bisa dipakai di kelas (maksimal 2-3 paragraf pendek atau poin). Gunakan ringkasan data kelas anonim yang dikirim bila relevan. Jangan pernah meminta atau menyebut identitas pribadi siswa. Tolak pertanyaan di luar pembelajaran pemrograman Kelas X.',
 }
 
 const BATAS_SESI_DETIK = 21600 // 6 jam (maksimal CacheService)
@@ -160,6 +161,34 @@ function susunPayloadGemini(d) {
     }))
   }
   return hasil
+}
+
+// Allowlist ketat: hanya ringkasan angka anonim yang dikirim ke Gemini untuk asisten guru.
+function susunRingkasanAnonim(data) {
+  const errJenis = {}
+  const errKonsep = {}
+  const errTopik = {}
+  let totalPercobaan = 0
+  let totalSelesai = 0
+  data.interaksi.forEach(r => {
+    if (r.hasil === 'salah') {
+      if (r.jenis_error) errJenis[r.jenis_error] = (errJenis[r.jenis_error] || 0) + 1
+      if (r.konsep) errKonsep[r.konsep] = (errKonsep[r.konsep] || 0) + 1
+      if (r.topik) errTopik[r.topik] = (errTopik[r.topik] || 0) + 1
+    }
+  })
+  data.siswa.forEach(s => {
+    totalPercobaan += Number(s.total_percobaan || 0)
+    totalSelesai += Number(s.soal_selesai || 0)
+  })
+  return {
+    jumlah_siswa: data.siswa.length,
+    rata_soal_selesai: data.siswa.length ? Number((totalSelesai / data.siswa.length).toFixed(1)) : 0,
+    total_percobaan: totalPercobaan,
+    error_per_jenis: errJenis,
+    error_per_konsep: errKonsep,
+    error_per_topik: errTopik,
+  }
 }
 
 function gemini(payload, bahasa) {
@@ -517,6 +546,40 @@ function doPost(e) {
     if (d.action === 'quiz') {
       const soal = buku().getSheetByName('bank_soal').getDataRange().getValues().slice(1).filter(r => r[2] === d.konsep)
       return balas({ ok: true, soal: soal })
+    }
+
+    if (d.action === 'chat_guru') {
+      if (sesi.peran !== 'guru' && sesi.peran !== 'dev') {
+        return balas({ ok: false, kode: 'DILARANG', pesan: 'Fitur ini khusus guru.' })
+      }
+      if (!cekBatasHint(sesi.user_id)) {
+        return balas({ ok: false, kode: 'BATAS_KUOTA', pesan: 'Batas 30 permintaan AI per 10 menit tercapai. Coba sebentar lagi.' })
+      }
+      const pertanyaan = String(d.pertanyaan || '').trim().slice(0, 500)
+      if (!pertanyaan) return balas({ ok: false, pesan: 'Pertanyaan masih kosong.' })
+      const data = kumpulkanDataGuru(sesi, d.filter)
+      const riwayat = Array.isArray(d.riwayat)
+        ? d.riwayat.slice(-4).map(r => ({
+            dari: r && r.dari === 'guru' ? 'guru' : 'asisten',
+            teks: String(r && r.teks || '').slice(0, 400),
+          }))
+        : []
+      const kt = d.konteks_topik && typeof d.konteks_topik === 'object' ? d.konteks_topik : null
+      const konteksTopik = kt ? {
+        id: String(kt.id || '').slice(0, 20),
+        judul: String(kt.judul || '').slice(0, 120),
+        bahasa: kt.bahasa === 'python' ? 'python' : 'c',
+        rujukan: String(kt.rujukan || '').slice(0, 160),
+        tujuan: Array.isArray(kt.tujuan) ? kt.tujuan.slice(0, 4).map(x => String(x).slice(0, 140)) : [],
+        salah_umum: Array.isArray(kt.salahUmum) ? kt.salahUmum.slice(0, 6).map(x => String(x).slice(0, 60)) : [],
+      } : null
+      const payload = {
+        pertanyaan: pertanyaan,
+        ringkasan_kelas_anonim: susunRingkasanAnonim(data),
+        riwayat: riwayat,
+      }
+      if (konteksTopik && konteksTopik.judul) payload.konteks_topik = konteksTopik
+      return balas({ ok: true, teks: gemini(payload, 'guru') })
     }
 
     if (d.action === 'stats' || d.action === 'daftar_siswa' || d.action === 'ekspor') {

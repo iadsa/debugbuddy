@@ -95,6 +95,7 @@ export default function TeacherDashboard({ modeDemo = MODE_DEMO }) {
   const salah = inter.filter(r => r.hasil === 'salah')
   const sulit = hitung(salah, 'konsep')
   const topikSulit = hitung(salah.map(r => ({ topik: r.topik || topikDariSoal(r.soal_id) })), 'topik')
+  const salahPerTopik = useMemo(() => Object.fromEntries(topikSulit.map(([k, v]) => [String(k).toUpperCase(), v])), [topikSulit])
   const petunjukUser = hitung(
     inter.filter(r => r.hasil === 'petunjuk').map(r => ({ label: r.nama || r.user_id || r.profil_id })),
     'label'
@@ -146,11 +147,11 @@ export default function TeacherDashboard({ modeDemo = MODE_DEMO }) {
           <button
             type="button"
             role="tab"
-            aria-selected={subTab === 'pustaka'}
-            className={`tab gap-1.5 ${subTab === 'pustaka' ? 'tab-aktif' : ''}`}
-            onClick={() => setSubTab('pustaka')}
+            aria-selected={subTab === 'ruang'}
+            className={`tab gap-1.5 ${subTab === 'ruang' ? 'tab-aktif' : ''}`}
+            onClick={() => setSubTab('ruang')}
           >
-            <BookOpen size={15} aria-hidden="true" /> Pustaka materi
+            <BookOpen size={15} aria-hidden="true" /> Ruang mengajar
           </button>
         </div>
 
@@ -173,8 +174,8 @@ export default function TeacherDashboard({ modeDemo = MODE_DEMO }) {
         )}
       </div>
 
-      {subTab === 'pustaka' ? (
-        <PustakaGuru />
+      {subTab === 'ruang' ? (
+        <PustakaGuru modeDemo={modeDemo} filter={filter} salahPerTopik={salahPerTopik} />
       ) : (
         <>
           {modeDemo && (
