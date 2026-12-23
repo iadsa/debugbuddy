@@ -65,7 +65,7 @@ export async function call(action, data = {}, { tanpaToken = false, kembalikanEr
       method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify(isi),
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(25000),
     })
     const j = await r.json()
     if (!j.ok && j.kode === 'SESI_HABIS') {

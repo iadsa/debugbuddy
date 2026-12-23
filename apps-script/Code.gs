@@ -46,8 +46,8 @@ function balas(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)
 }
 
-function bacaSheetObjek(nama) {
-  const sh = buku().getSheetByName(nama)
+function bacaSheetObjek(nama, ssOpt) {
+  const sh = (ssOpt || buku()).getSheetByName(nama)
   if (!sh) return []
   const values = sh.getDataRange().getValues()
   if (values.length <= 1) return []
@@ -235,14 +235,17 @@ function buatCsv(header, baris, pemisah) {
 
 function kumpulkanDataGuru(sesi, filter) {
   const f = filter || {}
-  const kelasRows = bacaSheetObjek('kelas')
-  const penggunaRows = bacaSheetObjek('pengguna')
+  const ss = buku()
+  const kelasRows = bacaSheetObjek('kelas', ss)
+  const penggunaRows = bacaSheetObjek('pengguna', ss)
   const kodeGuru = sesi.peran === 'dev'
     ? null
     : kelasRows
         .filter(k => String(k.email_guru || '').trim().toLowerCase() === String(sesi.email || '').trim().toLowerCase())
         .map(k => String(k.kode_kelas || '').trim().toLowerCase())
         .filter(Boolean)
+  // Jika guru belum mengatur kode_kelas di sheet `kelas`, tampilkan semua siswa (non-uji).
+  const semuaSiswa = sesi.peran === 'dev' || (kodeGuru && kodeGuru.length === 0)
 
   const petaPengguna = {}
   const userDiizinkan = {}
@@ -251,15 +254,21 @@ function kumpulkanDataGuru(sesi, filter) {
     const uid = String(p.user_id || '')
     const kk = String(p.kode_kelas || '').trim()
     const kkKecil = kk.toLowerCase()
+    const peranRow = String(p.peran || 'siswa').trim().toLowerCase()
     petaPengguna[uid] = {
       user_id: uid,
       nama: String(p.nama || uid),
       kelas: String(p.kelas || kk || '-'),
       kode_kelas: kk,
+      peran: peranRow,
     }
-    if (sesi.peran === 'dev' || (kodeGuru && kodeGuru.indexOf(kkKecil) >= 0)) {
+    const cocokGuru = sesi.peran === 'dev'
+      ? true
+      : (semuaSiswa ? peranRow === 'siswa' : (kodeGuru && kodeGuru.indexOf(kkKecil) >= 0))
+    if (cocokGuru) {
       userDiizinkan[uid] = true
-      if (kk) kelasSet[kk] = true
+      const labelKelas = kk || String(p.kelas || '').trim()
+      if (labelKelas) kelasSet[labelKelas] = true
     }
   })
 
@@ -315,9 +324,9 @@ function kumpulkanDataGuru(sesi, filter) {
     }
   }
 
-  const interaksi = bacaSheetObjek('log_interaksi').filter(lolosFilter).map(lengkapi)
-  const kuis = bacaSheetObjek('log_kuis').filter(lolosFilter).map(lengkapi)
-  const kemajuanRows = bacaSheetObjek('kemajuan').filter(r => {
+  const interaksi = bacaSheetObjek('log_interaksi', ss).filter(lolosFilter).map(lengkapi)
+  const kuis = bacaSheetObjek('log_kuis', ss).filter(lolosFilter).map(lengkapi)
+  const kemajuanRows = bacaSheetObjek('kemajuan', ss).filter(r => {
     const uid = String(r.user_id || '')
     const sid = String(r.soal_id || '')
     if (!sid || sid === '__adapt__') return false
@@ -391,7 +400,19 @@ function kumpulkanDataGuru(sesi, filter) {
     }
   }).sort((a, b) => a.nama.localeCompare(b.nama))
 
-  return { kelasList: Object.keys(kelasSet).sort(), interaksi: interaksi, kuis: kuis, siswa: siswa }
+  return {
+    kelasList: Object.keys(kelasSet).sort(),
+    interaksi: interaksi,
+    kuis: kuis,
+    siswa: siswa,
+    infoGuru: {
+      peran: sesi.peran,
+      mode_semua_siswa: Boolean(semuaSiswa),
+      jml_kelas_guru: kodeGuru === null ? kelasRows.length : kodeGuru.length,
+      jml_pengguna: penggunaRows.length,
+      jml_siswa_cocok: siswa.length,
+    },
+  }
 }
 
 function doPost(e) {
@@ -538,11 +559,19 @@ function doPost(e) {
           ),
         })
       }
-      return balas({ ok: true, kelasList: data.kelasList, interaksi: data.interaksi, kuis: data.kuis, siswa: data.siswa })
+      return balas({
+        ok: true,
+        kelasList: data.kelasList,
+        interaksi: data.interaksi,
+        kuis: data.kuis,
+        siswa: data.siswa,
+        infoGuru: data.infoGuru,
+      })
     }
 
     throw new Error('action')
   } catch (err) {
-    return balas({ ok: false, pesan: 'Permintaan tidak dapat diproses.' })
+    console.error(err)
+    return balas({ ok: false, pesan: 'Permintaan tidak dapat diproses: ' + String(err && err.message ? err.message : err).slice(0, 120) })
   }
 }

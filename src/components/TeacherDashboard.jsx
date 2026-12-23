@@ -49,7 +49,7 @@ export default function TeacherDashboard({ modeDemo = MODE_DEMO }) {
   const [eksporSibuk, setEksporSibuk] = useState('')
   const [salinKode, setSalinKode] = useState('')
   const [siswaAktif, setSiswaAktif] = useState(null)
-  const [dataServer, setDataServer] = useState({ kelasList: [], interaksi: [], kuis: [], siswa: [] })
+  const [dataServer, setDataServer] = useState({ kelasList: [], interaksi: [], kuis: [], siswa: [], infoGuru: null })
 
   const muatData = useCallback(async () => {
     if (modeDemo) return
@@ -66,6 +66,7 @@ export default function TeacherDashboard({ modeDemo = MODE_DEMO }) {
       interaksi: j.interaksi || [],
       kuis: j.kuis || [],
       siswa: j.siswa || [],
+      infoGuru: j.infoGuru || null,
     })
   }, [modeDemo, filter])
 
@@ -298,9 +299,23 @@ export default function TeacherDashboard({ modeDemo = MODE_DEMO }) {
                     </table>
                   </div>
                 ) : (
-                  <p className="text-sm text-redup">
-                    Belum ada siswa yang tercatat sesuai filter ini. Pastikan email guru terdaftar di sheet <code>kelas</code> dan siswa sudah memasukkan <code>kode_kelas</code> yang sama.
-                  </p>
+                  <div className="space-y-2 rounded-2xl border-l-4 border-l-kuningGaris bg-kuningLembut/70 p-3.5 text-sm">
+                    <p className="font-semibold">Belum ada siswa yang tercatat sesuai filter ini.</p>
+                    {!modeDemo && dataServer.infoGuru && (
+                      <ul className="list-disc space-y-1 pl-5 text-xs">
+                        {dataServer.infoGuru.peran !== 'dev' && !dataServer.infoGuru.mode_semua_siswa && dataServer.infoGuru.jml_kelas_guru > 0 && dataServer.infoGuru.jml_siswa_cocok === 0 && (
+                          <li>Kelas Anda sudah terdaftar ({opsiKelas.join(', ') || `${dataServer.infoGuru.jml_kelas_guru} kelas`}), tetapi belum ada siswa di sheet <code>pengguna</code> yang memakai <code>kode_kelas</code> tersebut. Minta siswa menekan tombol <b>Isi kode kelas</b> di header.</li>
+                        )}
+                        {dataServer.infoGuru.mode_semua_siswa && dataServer.infoGuru.jml_siswa_cocok === 0 && (
+                          <li>Belum ada akun berperan <code>siswa</code> di sheet <code>pengguna</code> yang cocok dengan filter aktif.</li>
+                        )}
+                        <li>Total baris di sheet <code>pengguna</code>: <b>{dataServer.infoGuru.jml_pengguna}</b> · Peran aktif: <b>{dataServer.infoGuru.peran}</b>.</li>
+                      </ul>
+                    )}
+                    {!modeDemo && !dataServer.infoGuru && (
+                      <p className="text-xs">Pastikan email guru terdaftar di sheet <code>kelas</code>, siswa sudah memasukkan <code>kode_kelas</code> yang sama, dan versi terbaru <code>apps-script/Code.gs</code> sudah di-deploy.</p>
+                    )}
+                  </div>
                 )}
 
                 {siswaAktif && (
