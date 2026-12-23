@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Banner DebugBuddy - Tutor Debugging Adaptif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1711"/>
+      <stop offset="60%" stop-color="#11241b"/>
+      <stop offset="100%" stop-color="#143023"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="85%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#76e0a5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#76e0a5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#76e0a5"/>
+      <stop offset="100%" stop-color="#a7f3c9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="24" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="23" fill="none" stroke="#254234" stroke-width="2"/>
+
+  <!-- Dekorasi grid titik halus -->
+  <g fill="#76e0a5" opacity="0.12">
+    <circle cx="960" cy="60" r="2.5"/><circle cx="990" cy="60" r="2.5"/><circle cx="1020" cy="60" r="2.5"/><circle cx="1050" cy="60" r="2.5"/><circle cx="1080" cy="60" r="2.5"/><circle cx="1110" cy="60" r="2.5"/>
+    <circle cx="960" cy="90" r="2.5"/><circle cx="990" cy="90" r="2.5"/><circle cx="1020" cy="90" r="2.5"/><circle cx="1050" cy="90" r="2.5"/><circle cx="1080" cy="90" r="2.5"/><circle cx="1110" cy="90" r="2.5"/>
+    <circle cx="960" cy="230" r="2.5"/><circle cx="990" cy="230" r="2.5"/><circle cx="1020" cy="230" r="2.5"/><circle cx="1050" cy="230" r="2.5"/><circle cx="1080" cy="230" r="2.5"/><circle cx="1110" cy="230" r="2.5"/>
+  </g>
+
+  <!-- Logo ikon terminal -->
+  <rect x="64" y="56" width="68" height="68" rx="20" fill="#76e0a5"/>
+  <path d="M84 82 L97 91 L84 100" fill="none" stroke="#0b1711" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="101" y1="100" x2="114" y2="100" stroke="#0b1711" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Judul -->
+  <text x="150" y="92" font-family="Plus Jakarta Sans, system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#f3faf5" letter-spacing="-1">DebugBuddy</text>
+  <text x="150" y="122" font-family="Plus Jakarta Sans, system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#76e0a5">Tutor debugging adaptif yang sabar — temukan sendiri salah di kodemu</text>
+
+  <!-- Deskripsi singkat -->
+  <text x="64" y="182" font-family="Plus Jakarta Sans, system-ui, -apple-system, sans-serif" font-size="20" font-weight="500" fill="#c7dbd0">
+    Aplikasi web belajar debugging <tspan font-weight="700" fill="#f3faf5">bahasa C (utama)</tspan> dan <tspan font-weight="700" fill="#f3faf5">Python (pendamping)</tspan>
+  </text>
+  <text x="64" y="212" font-family="Plus Jakarta Sans, system-ui, -apple-system, sans-serif" font-size="18" fill="#9cb5a7">
+    Sesuai buku Informatika SMA/SMK Kelas X Edisi Revisi 2023 • Petunjuk bertingkat • AI Gemini + Aturan Adaptasi JS
+  </text>
+
+  <!-- Pill statistik -->
+  <g transform="translate(64, 240)" font-family="Plus Jakarta Sans, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">
+    <rect x="0" y="0" width="128" height="36" rx="18" fill="#1b3a2b" stroke="#2f6349"/>
+    <text x="64" y="23" text-anchor="middle" fill="#a7f3c9">15 Topik Aktif</text>
+
+    <rect x="142" y="0" width="138" height="36" rx="18" fill="#1b3a2b" stroke="#2f6349"/>
+    <text x="211" y="23" text-anchor="middle" fill="#a7f3c9">72 Soal Latihan</text>
+
+    <rect x="294" y="0" width="154" height="36" rx="18" fill="#2d2914" stroke="#66581b"/>
+    <text x="371" y="23" text-anchor="middle" fill="#fde047">39 C • 33 Python</text>
+
+    <rect x="462" y="0" width="176" height="36" rx="18" fill="#1b3a2b" stroke="#2f6349"/>
+    <text x="550" y="23" text-anchor="middle" fill="#a7f3c9">Petunjuk Level 1–3</text>
+
+    <rect x="652" y="0" width="180" height="36" rx="18" fill="#1b3a2b" stroke="#2f6349"/>
+    <text x="742" y="23" text-anchor="middle" fill="#a7f3c9">Siswa • Guru • Dev</text>
+  </g>
+
+  <!-- Kartu preview kode mini di kanan -->
+  <g transform="translate(918, 92)">
+    <rect width="220" height="162" rx="16" fill="#0d1b14" stroke="#2b4c3b" stroke-width="1.5"/>
+    <circle cx="22" cy="20" r="4.5" fill="#f87171"/>
+    <circle cx="38" cy="20" r="4.5" fill="#facc15"/>
+    <circle cx="54" cy="20" r="4.5" fill="#76e0a5"/>
+    <text x="72" y="24" font-family="ui-monospace, monospace" font-size="11" fill="#7e9c8c">main.c</text>
+
+    <text x="18" y="54" font-family="ui-monospace, monospace" font-size="12" fill="#9cb5a7">1</text>
+    <text x="34" y="54" font-family="ui-monospace, monospace" font-size="12" fill="#76e0a5">int</text>
+    <text x="62" y="54" font-family="ui-monospace, monospace" font-size="12" fill="#e5f3eb">total = 0;</text>
+
+    <text x="18" y="76" font-family="ui-monospace, monospace" font-size="12" fill="#facc15">▸</text>
+    <text x="34" y="76" font-family="ui-monospace, monospace" font-size="12" fill="#facc15">for (i=1; i&lt;5; i++)</text>
+
+    <text x="18" y="98" font-family="ui-monospace, monospace" font-size="12" fill="#9cb5a7">3</text>
+    <text x="44" y="98" font-family="ui-monospace, monospace" font-size="12" fill="#e5f3eb">total += i;</text>
+
+    <rect x="16" y="114" width="188" height="34" rx="10" fill="#2d2914" stroke="#66581b"/>
+    <text x="28" y="135" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#fde047">💡 Cek batas akhir i!</text>
+  </g>
+</svg>

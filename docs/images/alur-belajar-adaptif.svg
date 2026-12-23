@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-label="Diagram Alur Belajar dan Tangga Petunjuk Adaptif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrY" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#ca8a04"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="460" rx="20" fill="#f7faf7" stroke="#d5e5dc" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="40" y="44" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="800" fill="#12241b">Alur Belajar Siswa &amp; Tangga Petunjuk Adaptif</text>
+  <text x="40" y="68" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13.5" fill="#546a5e">Siswa tidak langsung diberi jawaban jadi — diarahkan bertahap lewat klasifikasi error dan aturan A1–A6</text>
+
+  <!-- Baris 1: 5 langkah utama -->
+  <g transform="translate(36, 94)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <!-- Step 1 -->
+    <rect x="0" y="0" width="184" height="114" rx="14" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+    <circle cx="28" cy="28" r="14" fill="#16a34a"/>
+    <text x="28" y="33" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">1</text>
+    <text x="50" y="33" font-size="13.5" font-weight="800" fill="#12241b">Pilih Topik</text>
+    <text x="16" y="60" font-size="11.5" fill="#475569">Pilih Kelas X, bahasa</text>
+    <text x="16" y="77" font-size="11.5" fill="#475569">C atau Python, lalu baca</text>
+    <text x="16" y="94" font-size="11.5" fill="#475569">materi &amp; AnimasiAlur.</text>
+
+    <line x1="186" y1="57" x2="210" y2="57" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arr)"/>
+
+    <!-- Step 2 -->
+    <rect x="216" y="0" width="184" height="114" rx="14" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+    <circle cx="244" cy="28" r="14" fill="#16a34a"/>
+    <text x="244" y="33" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">2</text>
+    <text x="266" y="33" font-size="13.5" font-weight="800" fill="#12241b">Jalankan Kode</text>
+    <text x="232" y="60" font-size="11.5" fill="#475569">Pyodide (Python) atau</text>
+    <text x="232" y="77" font-size="11.5" fill="#475569">Wandbox gcc-head-c (C).</text>
+    <text x="232" y="94" font-size="11.5" fill="#475569">Bandingkan 2 kolom output.</text>
+
+    <line x1="402" y1="57" x2="426" y2="57" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arr)"/>
+
+    <!-- Step 3 -->
+    <rect x="432" y="0" width="184" height="114" rx="14" fill="#ffffff" stroke="#fde047" stroke-width="2"/>
+    <circle cx="460" cy="28" r="14" fill="#ca8a04"/>
+    <text x="460" y="33" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">3</text>
+    <text x="482" y="33" font-size="13.5" font-weight="800" fill="#12241b">Deteksi Error</text>
+    <text x="448" y="60" font-size="11.5" fill="#475569">classifyError.js + tanda</text>
+    <text x="448" y="77" font-size="11.5" fill="#475569">baris error + pesan ramah</text>
+    <text x="448" y="94" font-size="11.5" fill="#475569">dari errorRamah.json.</text>
+
+    <line x1="618" y1="57" x2="642" y2="57" stroke="#ca8a04" stroke-width="2.5" marker-end="url(#arrY)"/>
+
+    <!-- Step 4 -->
+    <rect x="648" y="0" width="184" height="114" rx="14" fill="#ffffff" stroke="#fde047" stroke-width="2"/>
+    <circle cx="676" cy="28" r="14" fill="#ca8a04"/>
+    <text x="676" y="33" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">4</text>
+    <text x="698" y="33" font-size="13.5" font-weight="800" fill="#12241b">Minta Petunjuk</text>
+    <text x="664" y="60" font-size="11.5" fill="#475569">Adsa memberi petunjuk</text>
+    <text x="664" y="77" font-size="11.5" fill="#475569">Level 1 → 2 → 3 sesuai</text>
+    <text x="664" y="94" font-size="11.5" fill="#475569">hasil eksekusi nyata.</text>
+
+    <line x1="834" y1="57" x2="858" y2="57" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arr)"/>
+
+    <!-- Step 5 -->
+    <rect x="864" y="0" width="184" height="114" rx="14" fill="#0f2318" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="892" cy="28" r="14" fill="#76e0a5"/>
+    <text x="892" y="33" text-anchor="middle" font-size="13" font-weight="800" fill="#0f2318">5</text>
+    <text x="914" y="33" font-size="13.5" font-weight="800" fill="#f3faf5">Perbaiki &amp; Lolos</text>
+    <text x="880" y="60" font-size="11.5" fill="#cbd5e1">Ringkasan lolos tampil,</text>
+    <text x="880" y="77" font-size="11.5" fill="#cbd5e1">kemajuan disimpan, dan</text>
+    <text x="880" y="94" font-size="11.5" fill="#cbd5e1">adaptasi level berjalan.</text>
+  </g>
+
+  <!-- Baris 2: Kiri Tangga Petunjuk, Kanan Aturan Adaptasi A1-A6 -->
+  <!-- Tangga Petunjuk -->
+  <g transform="translate(36, 236)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="510" height="192" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="20" y="30" font-size="15" font-weight="800" fill="#12241b">Tangga Petunjuk (hintLadder.js)</text>
+    <text x="20" y="48" font-size="11.5" fill="#64748b">Dijaga fungsi bocor() agar jawaban lengkap tidak pernah bocor</text>
+
+    <rect x="20" y="64" width="146" height="62" rx="10" fill="#ecfdf5" stroke="#86efac"/>
+    <text x="32" y="84" font-size="12" font-weight="800" fill="#14532d">Level 1 — Arah</text>
+    <text x="32" y="102" font-size="10.5" fill="#166534">Arahkan ke area/baris</text>
+    <text x="32" y="116" font-size="10.5" fill="#166534">yang perlu diperiksa.</text>
+
+    <rect x="180" y="64" width="146" height="62" rx="10" fill="#fefce8" stroke="#fde047"/>
+    <text x="192" y="84" font-size="12" font-weight="800" fill="#854d0e">Level 2 — Konsep</text>
+    <text x="192" y="102" font-size="10.5" fill="#713f12">Sebut konsep/aturan</text>
+    <text x="192" y="116" font-size="10.5" fill="#713f12">yang sedang dilanggar.</text>
+
+    <rect x="340" y="64" width="150" height="62" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="352" y="84" font-size="12" font-weight="800" fill="#9a3412">Level 3 — Strategi</text>
+    <text x="352" y="102" font-size="10.5" fill="#9a3412">Langkah spesifik tanpa</text>
+    <text x="352" y="116" font-size="10.5" fill="#9a3412">memberi kode jawaban.</text>
+
+    <rect x="20" y="140" width="470" height="36" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="34" y="162" font-size="11.5" font-weight="700" fill="#991b1b">Minta jawaban jadi? → DITOLAK otomatis (A6) + diarahkan kembali ke petunjuk</text>
+  </g>
+
+  <!-- Aturan Adaptasi A1-A6 -->
+  <g transform="translate(570, 236)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="514" height="192" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="20" y="30" font-size="15" font-weight="800" fill="#12241b">Aturan Adaptasi (adaptRules.js)</text>
+    <text x="20" y="48" font-size="11.5" fill="#64748b">Dihitung deterministik oleh JavaScript — bukan oleh Gemini</text>
+
+    <g transform="translate(20, 64)" font-size="11">
+      <rect width="230" height="32" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="10" y="20"><tspan font-weight="800" fill="#15803d">A1</tspan>  <tspan fill="#334155">Error sama? Naik level hint</tspan></text>
+
+      <rect x="242" width="232" height="32" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="252" y="20"><tspan font-weight="800" fill="#15803d">A2</tspan>  <tspan fill="#334155">Mentok Level 3 → tetap di L3</tspan></text>
+
+      <rect y="40" width="230" height="32" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="10" y="60"><tspan font-weight="800" fill="#ca8a04">A3</tspan>  <tspan fill="#334155">Salah berulang → kartu materi</tspan></text>
+
+      <rect x="242" y="40" width="232" height="32" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="252" y="60"><tspan font-weight="800" fill="#ca8a04">A4</tspan>  <tspan fill="#334155">Benar cepat → naik level soal</tspan></text>
+
+      <rect y="80" width="230" height="32" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="10" y="100"><tspan font-weight="800" fill="#dc2626">A5</tspan>  <tspan fill="#334155">Skor kuis rendah → remedial</tspan></text>
+
+      <rect x="242" y="80" width="232" height="32" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+      <text x="252" y="100"><tspan font-weight="800" fill="#dc2626">A6</tspan>  <tspan fill="#991b1b">Tanya kunci → tolak &amp; pandu</tspan></text>
+    </g>
+  </g>
+</svg>
