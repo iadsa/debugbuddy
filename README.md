@@ -34,7 +34,7 @@
 9. [Panduan Menjalankan Proyek](#9-panduan-menjalankan-proyek)
 10. [Setup Login Google, Apps Script, dan Sheets](#10-setup-login-google-apps-script-dan-sheets)
 11. [Kontrak Backend (API Endpoint)](#11-kontrak-backend-api-endpoint)
-12. [Penyimpanan Data & Privasi](#12-penyimpanan-data--privasi)
+12. [Penyimpanan Data, Privasi & Keamanan](#12-penyimpanan-data-privasi--keamanan)
 13. [Deploy ke Netlify](#13-deploy-ke-netlify)
 14. [Pengujian & Gerbang Kualitas](#14-pengujian--gerbang-kualitas)
 15. [Aturan Inti & Batasan Proyek](#15-aturan-inti--batasan-proyek)
@@ -397,14 +397,15 @@ Front-end selalu mengirim `POST` ke `VITE_GAS_URL` dengan `Content-Type: text/pl
 
 | `action` | Memerlukan Token? | Peran | Fungsi |
 | --- | :---: | --- | --- |
-| `masuk` | Tidak (`id_token`) | Semua | Verifikasi ID token Google, buat/baca user, kembalikan `sesi_token` & `profil` |
+| `masuk` | Tidak (`id_token`) | Semua | Verifikasi ID token Google (`aud`, `iss`, `exp`, `email_verified`), kembalikan `sesi_token` & `profil` |
+| `keluar` | Ya | Semua | Cabut `sesi_token` dari `CacheService` di server |
 | `profil` | Ya | Semua | Simpan `kelas` & `kode_kelas` setelah persetujuan awal |
 | `kemajuan_baca` | Ya | Semua | Ambil progres soal user dari sheet `kemajuan` |
-| `kemajuan_simpan` | Ya | Semua | Simpan progres soal user ke sheet `kemajuan` |
-| `hint` | Ya | Semua | Minta petunjuk bertingkat ke Gemini (terkena `cekBatasHint` & filter privasi) |
-| `feedback` | Ya | Semua | Minta umpan balik AI atas keluaran kode nyata |
-| `log` | Ya | Semua | Tambah baris ke `log_interaksi` atau `log_kuis` |
-| `quiz` | Ya | Semua | Baca cadangan soal dari `bank_soal` |
+| `kemajuan_simpan` | Ya | Semua | Simpan progres soal user ke sheet `kemajuan` (allowlist `status`, `soal_id`, batas angka) |
+| `hint` | Ya | Semua | Minta petunjuk bertingkat ke Gemini (`cekBatasHint` + `LockService`, filter privasi, `bocorKode`) |
+| `feedback` | Ya | Semua | Minta umpan balik AI atas keluaran kode nyata (`bocorKode` server-side) |
+| `log` | Ya | Semua | Tambah baris ke `log_interaksi` atau `log_kuis` (allowlist `hasil`) |
+| `quiz` | Ya | Semua | Baca cadangan soal dari `bank_soal` (null-safe jika sheet belum ada) |
 | `chat_guru` | Ya | `guru` / `dev` | Asisten AI Guru memakai ringkasan error kelas **anonim** + konteks topik |
 | `stats` | Ya | `guru` / `dev` | Agregasi data kelas untuk grafik Dashboard Guru |
 | `daftar_siswa` | Ya | `guru` / `dev` | Daftar kemajuan siswa dalam kelas guru terkait |
@@ -412,7 +413,7 @@ Front-end selalu mengirim `POST` ke `VITE_GAS_URL` dengan `Content-Type: text/pl
 
 ---
 
-## 12. Penyimpanan Data & Privasi
+## 12. Penyimpanan Data, Privasi & Keamanan
 
 ### Penyimpanan di Browser
 
@@ -431,6 +432,34 @@ Front-end selalu mengirim `POST` ke `VITE_GAS_URL` dengan `Content-Type: text/pl
 - Di Google Sheets, nama dan email **hanya** tersimpan di sheet `pengguna`. Sheet `kemajuan`, `log_interaksi`, dan `log_kuis` hanya memakai `user_id` acak.
 - Asisten AI Guru (`chat_guru`) hanya menerima agregat/ringkasan anonim kelas.
 - Siswa tetap diimbau tidak menuliskan nama asli atau data pribadi di dalam isi kode atau pertanyaan chat.
+
+### Pengamanan yang Sudah Diterapkan
+
+![Lapisan Keamanan dan Status Audit DebugBuddy](docs/images/keamanan-debugbuddy.svg)
+
+- **Akses guru *fail-closed*:** hanya peran `dev` yang dapat melihat seluruh siswa. Akun `guru` tanpa pemetaan `kode_kelas` di sheet `kelas` otomatis menerima daftar kosong (`kumpulkanDataGuru()` di `apps-script/Code.gs`).
+- **Validasi token Google ketat:** `verifikasiIdToken()` memeriksa `aud`, `iss` (`accounts.google.com`), `exp`, `email_verified`, serta opsional `DOMAIN_DIIZINKAN`.
+- **Pencabutan sesi & pembersihan lokal:** tombol **Keluar** memanggil `action: 'keluar'` untuk menghapus token di `CacheService` (`src/api.js`), sekaligus membersihkan `db-draf-kode` dan `db-log` dari browser.
+- **Rate limit tahan *race condition*:** `cekBatasHint()` memakai `LockService.getScriptLock()` dengan jendela tetap (maks. 30 permintaan AI / 10 menit per user).
+- **Penjaga kebocoran AI di server & klien:** `bocorKode()` di `Code.gs` dan `bocor()` di `src/logic/hintLadder.js` menyaring potongan kode pada petunjuk tingkat 1–3.
+- **Validasi allowlist & error generik:** `simpanKemajuan()` dan `log` memvalidasi `status`, `hasil`, pola `soal_id`, serta batas angka; endpoint `quiz` *null-safe*; blok `catch` mengembalikan pesan error generik tanpa membocorkan detail internal.
+- **Anti *formula injection* & XSS:** `amanSel()` (`Code.gs`) dan `lindungiRumus()` (`src/logic/csv.js`) mengamankan ekspor CSV/Sheets; tidak ada `dangerouslySetInnerHTML`, `eval()`, atau `new Function()` di `src/` maupun `public/`.
+
+### Hal Keamanan yang Masih Perlu Diperhatikan
+
+| Prioritas | Area | Catatan Tindak Lanjut |
+| --- | --- | --- |
+| Tinggi (jika publik) | `docs/panduan-guru.md` & `tools/solusi/` | Pastikan repo GitHub **private** dan pindahkan panduan guru ke Google Docs privat. |
+| Sedang | `netlify.toml` | Tambahkan *security headers* (`Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`). |
+| Sedang | `log`, `kemajuan_simpan`, `profil` | Tambahkan *rate limit* untuk mencegah spam baris Sheets atau tebak `kode_kelas`. |
+| Sedang | Pencabutan peran | Sesi cache berlaku 6 jam; penurunan peran `guru → siswa` baru berlaku setelah sesi habis atau logout. |
+| Rendah | `py-worker.js` & `runC` | Pyodide dimuat dari CDN jsDelivr tanpa SRI; kode C dikirim ke `wandbox.org`. |
+
+### Skill Keamanan Proyek (`.agents/skills/`)
+
+Repositori ini juga menyertakan **39 skill keamanan siber** (`01-recon-osint` hingga `39-security-report-qa`) dari `Masriyan/Claude-Code-CyberSecurity-Skill` di dalam `.agents/skills/`. Skill yang paling relevan untuk audit DebugBuddy antara lain: `09-web-security`, `16-ai-llm-security`, `28-identity-access-review`, `29-secret-rotation-review`, `36-data-retention-audit`, dan `38-threat-model-review`.
+
+> **Penting:** setelah mengubah `apps-script/Code.gs`, selalu lakukan **Deploy → Manage deployments → Edit → New version** agar perbaikan aktif di server.
 
 ---
 

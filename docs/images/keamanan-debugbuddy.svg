@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-label="Diagram Lapisan Keamanan dan Status Audit DebugBuddy">
+  <rect width="1120" height="470" rx="20" fill="#f7faf7" stroke="#d5e5dc" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="40" y="44" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="800" fill="#12241b">Lapisan Keamanan &amp; Status Audit DebugBuddy</text>
+  <text x="40" y="68" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13.5" fill="#546a5e">Hasil penguatan berbasis skill 09-web-security, 16-ai-llm-security, dan 28-identity-access-review</text>
+
+  <!-- 4 Kolom Lapisan Pertahanan -->
+  <!-- Lapis 1 -->
+  <g transform="translate(36, 94)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="246" height="218" rx="16" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+    <rect width="246" height="42" rx="14" fill="#14532d"/>
+    <rect y="26" width="246" height="16" fill="#14532d"/>
+    <text x="16" y="27" font-size="13.5" font-weight="800" fill="#bbf7d0">1. Autentikasi &amp; Sesi</text>
+    <g transform="translate(16, 58)" font-size="11.5" fill="#334155">
+      <text y="14" font-weight="700" fill="#15803d">✓ Verifikasi ID Token</text>
+      <text y="30" font-size="10.5" fill="#475569">aud, iss, exp, email_verified</text>
+
+      <text y="56" font-weight="700" fill="#15803d">✓ Endpoint keluar</text>
+      <text y="72" font-size="10.5" fill="#475569">Cabut sesi_token di server</text>
+
+      <text y="98" font-weight="700" fill="#15803d">✓ Bersihkan data lokal</text>
+      <text y="114" font-size="10.5" fill="#475569">Hapus db-log &amp; draf saat logout</text>
+
+      <text y="140" font-weight="700" fill="#15803d">✓ Peran dari server</text>
+      <text y="156" font-size="10.5" fill="#475569">Tidak bisa diubah dari browser</text>
+    </g>
+  </g>
+
+  <!-- Lapis 2 -->
+  <g transform="translate(302, 94)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="246" height="218" rx="16" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+    <rect width="246" height="42" rx="14" fill="#14532d"/>
+    <rect y="26" width="246" height="16" fill="#14532d"/>
+    <text x="16" y="27" font-size="13.5" font-weight="800" fill="#bbf7d0">2. Otorisasi &amp; API</text>
+    <g transform="translate(16, 58)" font-size="11.5" fill="#334155">
+      <text y="14" font-weight="700" fill="#15803d">✓ Guru fail-closed</text>
+      <text y="30" font-size="10.5" fill="#475569">Tanpa kode_kelas = 0 siswa</text>
+
+      <text y="56" font-weight="700" fill="#15803d">✓ LockService rate limit</text>
+      <text y="72" font-size="10.5" fill="#475569">30 req / 10 menit (fixed window)</text>
+
+      <text y="98" font-weight="700" fill="#15803d">✓ Validasi allowlist</text>
+      <text y="114" font-size="10.5" fill="#475569">status, hasil, soal_id, batas angka</text>
+
+      <text y="140" font-weight="700" fill="#15803d">✓ Error generik &amp; null-safe</text>
+      <text y="156" font-size="10.5" fill="#475569">Tanpa bocor err.message mentah</text>
+    </g>
+  </g>
+
+  <!-- Lapis 3 -->
+  <g transform="translate(568, 94)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="246" height="218" rx="16" fill="#ffffff" stroke="#fde047" stroke-width="2"/>
+    <rect width="246" height="42" rx="14" fill="#713f12"/>
+    <rect y="26" width="246" height="16" fill="#713f12"/>
+    <text x="16" y="27" font-size="13.5" font-weight="800" fill="#fef08a">3. Keamanan AI (Gemini)</text>
+    <g transform="translate(16, 58)" font-size="11.5" fill="#334155">
+      <text y="14" font-weight="700" fill="#a16207">✓ Allowlist bebas PII</text>
+      <text y="30" font-size="10.5" fill="#475569">Tanpa nama, email, user_id, token</text>
+
+      <text y="56" font-weight="700" fill="#a16207">✓ bocorKode() server + klien</text>
+      <text y="72" font-size="10.5" fill="#475569">Saring kode di petunjuk level 1–3</text>
+
+      <text y="98" font-weight="700" fill="#a16207">✓ Ringkasan guru anonim</text>
+      <text y="114" font-size="10.5" fill="#475569">Hanya agregat angka per topik</text>
+
+      <text y="140" font-weight="700" fill="#a16207">✓ API Key di server</text>
+      <text y="156" font-size="10.5" fill="#475569">Tersimpan di Script Properties</text>
+    </g>
+  </g>
+
+  <!-- Lapis 4 -->
+  <g transform="translate(834, 94)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="250" height="218" rx="16" fill="#ffffff" stroke="#a5b4fc" stroke-width="2"/>
+    <rect width="250" height="42" rx="14" fill="#1e1b4b"/>
+    <rect y="26" width="250" height="16" fill="#1e1b4b"/>
+    <text x="16" y="27" font-size="13.5" font-weight="800" fill="#c7d2fe">4. Data &amp; Browser</text>
+    <g transform="translate(16, 58)" font-size="11.5" fill="#334155">
+      <text y="14" font-weight="700" fill="#4338ca">✓ Anti formula injection</text>
+      <text y="30" font-size="10.5" fill="#475569">amanSel() &amp; lindungiRumus() CSV</text>
+
+      <text y="56" font-weight="700" fill="#4338ca">✓ Bebas sink XSS</text>
+      <text y="72" font-size="10.5" fill="#475569">Tanpa eval / dangerouslySetInnerHTML</text>
+
+      <text y="98" font-weight="700" fill="#4338ca">✓ Isolasi identitas Sheets</text>
+      <text y="114" font-size="10.5" fill="#475569">Email hanya di sheet pengguna</text>
+
+      <text y="140" font-weight="700" fill="#4338ca">✓ .env di .gitignore</text>
+      <text y="156" font-size="10.5" fill="#475569">Konfigurasi rahasia tidak ter-commit</text>
+    </g>
+  </g>
+
+  <!-- Panel bawah: Tindak Lanjut -->
+  <g transform="translate(36, 336)" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+    <rect width="1048" height="104" rx="16" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+    <text x="22" y="28" font-size="13.5" font-weight="800" fill="#92400e">Tindak Lanjut yang Disarankan</text>
+
+    <g transform="translate(22, 42)" font-size="11.5">
+      <rect width="240" height="44" rx="10" fill="#ffffff" stroke="#fde68a"/>
+      <text x="12" y="19" font-weight="700" fill="#991b1b">Repo Private &amp; Panduan Guru</text>
+      <text x="12" y="34" font-size="10.5" fill="#64748b">Pindah panduan-guru.md ke Docs</text>
+
+      <rect x="256" width="240" height="44" rx="10" fill="#ffffff" stroke="#fde68a"/>
+      <text x="268" y="19" font-weight="700" fill="#92400e">Security Headers Netlify</text>
+      <text x="268" y="34" font-size="10.5" fill="#64748b">CSP, X-Frame-Options, nosniff</text>
+
+      <rect x="512" width="240" height="44" rx="10" fill="#ffffff" stroke="#fde68a"/>
+      <text x="524" y="19" font-weight="700" fill="#92400e">Rate Limit log &amp; profil</text>
+      <text x="524" y="34" font-size="10.5" fill="#64748b">Cegah spam &amp; tebak kode_kelas</text>
+
+      <rect x="768" width="236" height="44" rx="10" fill="#ffffff" stroke="#fde68a"/>
+      <text x="780" y="19" font-weight="700" fill="#334155">Deploy Ulang Apps Script</text>
+      <text x="780" y="34" font-size="10.5" fill="#64748b">Buat New version agar aktif</text>
+    </g>
+  </g>
+</svg>
