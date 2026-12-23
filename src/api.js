@@ -30,6 +30,19 @@ export function hapusSesi() {
   simpanSesi('', null)
 }
 
+export function bersihkanDataLokalKeluar() {
+  try { sessionStorage.removeItem(KUNCI_DRAF) } catch {}
+  try { localStorage.removeItem('db-log') } catch {}
+}
+
+export async function keluarAkun() {
+  if (!MODE_DEMO && bacaTokenSesi()) {
+    await call('keluar')
+  }
+  hapusSesi()
+  bersihkanDataLokalKeluar()
+}
+
 export function simpanDraf(soalId, kode) {
   if (!soalId) return
   try {

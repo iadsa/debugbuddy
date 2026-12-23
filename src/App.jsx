@@ -34,7 +34,7 @@ import {
   bacaTokenSesi,
   call,
   catat,
-  hapusSesi,
+  keluarAkun,
   simpanDraf,
   simpanKemajuanServer,
   simpanProfilAkun,
@@ -170,8 +170,8 @@ export default function App() {
     setAkun(profilBaru)
   }
 
-  const keluar = () => {
-    hapusSesi()
+  const keluar = async () => {
+    await keluarAkun()
     setAkun(null)
     setKemajuan({})
     setTab('Latihan')
