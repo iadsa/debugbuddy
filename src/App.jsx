@@ -134,8 +134,10 @@ export default function App() {
     })
     if (!MODE_DEMO && bacaTokenSesi()) {
       const r1 = await simpanKemajuanServer({ soal_id: id, status: statusBaru, petunjuk_maks: petunjukMaks, percobaan })
-      setGalatSimpan(r1 ? '' : 'Progres belum tersimpan ke server. Periksa koneksi internetmu.')
-      if (adaptLevel) simpanKemajuanServer({ soal_id: '__adapt__', status: `level-${adaptLevel}`, petunjuk_maks: adaptLevel, percobaan: 0 })
+      const r2 = r1 && adaptLevel
+        ? await simpanKemajuanServer({ soal_id: '__adapt__', status: `level-${adaptLevel}`, petunjuk_maks: adaptLevel, percobaan: 0 })
+        : { ok: true }
+      setGalatSimpan(r1 && r2 ? '' : 'Progres belum tersimpan ke server. Periksa koneksi internetmu.')
     }
   }
 
@@ -232,8 +234,13 @@ export default function App() {
       mainkan('benar')
       if (a.naik) setTimeout(() => mainkan('naik'), 450)
     } else {
-      const cErr = classifyError(kode, r, s), a = salah(ad, cErr.miskonsepsi)
-      const lokasi = parseLokasiError(c ? 'c' : 'python', r)
+      const cErr = classifyError(kode, r, s), lokasi = parseLokasiError(c ? 'c' : 'python', r)
+      if (cErr.sistem) {
+        setHasil({ ...r, ...cErr }); setLokasiError(null); setModeTandai(false); setTebakBaris(null)
+        mainkan('klik')
+        return
+      }
+      const a = salah(ad, cErr.miskonsepsi)
       setAd(a.state); setH({ ...h, gagal: h.gagal + 1 }); setHasil({ ...r, ...cErr }); log('salah', cErr.jenis)
       setLokasiError(lokasi)
       setTebakBaris(null)

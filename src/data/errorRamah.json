@@ -10,6 +10,8 @@
   "StopIteration": "Program meminta masukan lagi, tetapi data masukan sudah habis.",
   "InfiniteLoop": "Program berhenti karena terlalu lama berjalan. Periksa syarat dan pembaruan di perulanganmu.",
   "CompileError": "Kode C gagal dikompilasi. Baca pesan dari compiler pada baris yang ditandai.",
+  "RuntimeError": "Program C berhenti mendadak saat dijalankan, misalnya karena mengakses memori di luar batas.",
+  "Jaringan": "Tidak dapat terhubung ke server kompilasi C. Periksa koneksi internetmu, lalu tekan Jalankan lagi.",
   "RuntimeError": "Program berhenti mendadak saat sedang dijalankan.",
   "Logika": "Program berjalan tanpa error, tetapi keluarannya belum sesuai dengan yang diharapkan."
 }

@@ -17,7 +17,8 @@
   <a href="#6-alur-belajar--logika-pedagogis">Alur Belajar</a> •
   <a href="#7-kurikulum-dan-daftar-soal">Kurikulum (72 Soal)</a> •
   <a href="#9-skema-google-sheets--rapikansheet">Skema Sheets</a> •
-  <a href="#12-setup-login-google-apps-script-dan-sheets">Setup Backend</a>
+  <a href="#12-setup-login-google-apps-script-dan-sheets">Setup Backend</a> •
+  <a href="#19-alur-pengembangan-prompt-utama--alat-ai">Alur &amp; Alat AI</a>
 </p>
 
 ---
@@ -42,7 +43,8 @@
 16. [Pengujian & Gerbang Kualitas](#16-pengujian--gerbang-kualitas)
 17. [Aturan Inti & Batasan Proyek](#17-aturan-inti--batasan-proyek)
 18. [Tanya Jawab & Pemecahan Masalah](#18-tanya-jawab--pemecahan-masalah)
-19. [Kredit Aset & Istilah](#19-kredit-aset--istilah)
+19. [Alur Pengembangan, Prompt Utama & Alat AI](#19-alur-pengembangan-prompt-utama--alat-ai)
+20. [Kredit Aset & Istilah](#20-kredit-aset--istilah)
 
 ---
 
@@ -97,6 +99,7 @@ Ringkasan perubahan penting terakhir di repositori ini:
 | **Keamanan & Privasi Lanjutan** | Akses guru *fail-closed* (wajib punya `kode_kelas` di sheet `kelas`), validasi `iss` token Google, pencabutan sesi di `CacheService` saat logout (`keluar`), rate limit tahan *race condition* dengan `LockService`, penyaringan kode bocor di server (`bocorKode()`) dan klien (`bocor()`), serta pemulihan `kemajuan_baca` dari `log_interaksi`. | `apps-script/Code.gs`, `src/api.js`, `src/App.jsx` |
 | **Ruang Mengajar & Asisten AI Guru** | Panel baca materi per topik dengan lencana jumlah error kelas, tautan langsung ke **PDF buku resmi Kemendikdasmen** dan **Katalog SIBI**, pratinjau halaman buku, serta chatbot AI khusus guru berbasis ringkasan error **anonim**. | `PustakaGuru.jsx`, `AsistenGuru.jsx`, `TeacherDashboard.jsx` |
 | **Kuis Interaktif & Animasi Alur Kode** | Kuis dengan mode **Santai** & **Tantangan** (timer 20 detik, 3 nyawa, streak ×2, bantuan eliminasi 1 opsi salah, skor tertinggi tersimpan lokal), ditambah simulasi eksekusi langkah demi langkah (`AnimasiAlur`) lengkap dengan kotak memori variabel dan layar keluaran. | `Quiz.jsx`, `AnimasiAlur.jsx`, `src/data/animasiAlur.js` |
+| **Perbaikan UI Mobile (`AudioPanel` & Header)** | Menambahkan `relative z-30` pada `<header>` agar popover **Pengaturan suara** dan dropdown profil uji tidak lagi tertutup teks Hero di layar HP (`<640px`), menaikkan `z-index` popover ke `z-50`, serta membesarkan tombol bisu musik/efek ke `44×44 px` (`h-11 w-11`). | `src/App.jsx`, `src/components/AudioPanel.jsx` |
 | **Dokumentasi & Galeri Mode Siang/Malam** | Penambahan tangkapan layar nyata untuk seluruh alur aplikasi dalam **Mode Siang (Terang)** dan **Mode Malam (Gelap)** serta diagram skema 6 sheet Google Sheets. | `README.md`, `docs/images/*` |
 
 > **Peringatan keamanan Script Properties:** di `apps-script/Code.gs`, fungsi `prop('...')` wajib menerima **nama kunci** (`'SHEET_ID'`, `'GOOGLE_CLIENT_ID'`, `'GEMINI_MODEL'`, `'GEMINI_KEY'`), **bukan** nilai asli. Jangan pernah menempelkan API key Gemini langsung ke dalam kode.
@@ -702,7 +705,79 @@ File tersebut hanya salinan dokumentasi. Prompt aktif berada di `apps-script/Cod
 
 ---
 
-## 19. Kredit Aset & Istilah
+## 19. Alur Pengembangan, Prompt Utama & Alat AI
+
+Proyek ini dikembangkan dengan pendekatan **terstruktur berbasis dokumen spesifikasi (PRD-first)**: ide dimatangkan terlebih dahulu, dirumuskan ke dalam PRD dan Rancangan v2, lalu dieksekusi bertahap fase demi fase memakai bantuan AI agent dengan aturan penjaga yang konsisten.
+
+### Alat, Model AI, dan Infrastruktur yang Digunakan
+
+| Tahap / Peran | Alat / Platform | Model / Detail | Fungsi Utama |
+| --- | --- | --- | --- |
+| **Ide & Brainstorming** | **Claude** | Diskusi konsep & perancangan | Merumuskan masalah pembelajaran, arsitektur awal, aturan adaptasi A1–A6, dan draf PRD. |
+| **Prompt Utama (Spesifikasi)** | **PRD + Rancangan v2** | [PRD.md](PRD.md) & [docs/rancangan-v2.md](docs/rancangan-v2.md) | Menjadi sumber kebenaran fitur, batasan aturan inti, kurikulum buku resmi, dan prompt eksekusi fase 0–4. |
+| **Editor Kode** | **VS Code** | Workspace lokal | Menulis, meninjau *diff*, menjalankan build/test, dan mengelola struktur proyek. |
+| **Version Control & Remote** | **Git** (GitHub) | Branch, commit per fase, riwayat terkelola | Menyimpan riwayat perubahan, sinkronisasi antar komputer, dan pemicu deploy otomatis ke Netlify. |
+| **AI Coding Terminal** | **OpenCode** | **DeepSeek V4.1 Flash 1214 Free** | Implementasi kode, refactor cepat, pengujian otomatis, dan iterasi teknis langsung dari terminal. |
+| **AI Assistant & Pengembangan Lanjutan** | **Gemini Pro** | **Gemini Helium · medium** | Penyempurnaan fitur, audit & perbaikan UI mobile, dokumentasi `README.md`, perapian `apps-script/Code.gs`, dan verifikasi visual. |
+| **Backend & Database** | **Google Apps Script (`apps-script/Code.gs`)** | Web App + **Google Sheets** (6 sheet) | Autentikasi Google OAuth, `sesi_token`, proxy aman Gemini API, `rapikanSheet()`, pencatatan progres/log, dan ekspor CSV. |
+
+### Penyelarasan PRD Awal (v1) vs Rancangan v2
+
+Dokumen acuan yang dipakai selama pengembangan terdiri dari dua generasi yang saling melengkapi:
+
+| Aspek | PRD Awal (*PRD DebugBuddy: tutor debugging Python*, 21 Des 2026) | Rancangan v2 (*Rancangan DebugBuddy v2*, 22 Des 2026) |
+| --- | --- | --- |
+| **Bahasa & Kurikulum** | Python dasar saja (`input`/`print`, variabel, `if-elif-else`, `for`, `while`, list). | **C sebagai bahasa utama** (Bab 2 buku resmi *Informatika SMA/MA/SMK/MAK Kelas X Edisi Revisi 2023*, Mushthofa dkk.) dan **Python sebagai pendamping** (Bab 1 & padanan konsep C); C++ dihapus. |
+| **Jumlah Soal & Level** | 10 soal awal (Level 1–3). | **72 soal** (39 C + 33 Python) dengan **Level 0 Pemanasan – Level 3 Menantang**, halaman **Materi** per topik, dan gerbang uji otomatis `tests/soal.test.js`. |
+| **Akun & Data** | Tanpa login; 6 profil simulasi (`P1–P6`) untuk uji UAS (F12). | **Login Google Identity Services** + `sesi_token` server + peran (`siswa`, `guru`, `dev`) di sheet `pengguna`, **Mode Demo** otomatis jika `.env` kosong, dan `P1–P6` menjadi **Mode uji**. |
+| **Privasi** | Tidak ada identitas siswa di sistem. | Nama & email **hanya** di sheet `pengguna`; log memakai `user_id` acak dan payload ke Gemini bebas identitas. |
+| **Interaktivitas & Media** | Editor Python, chat tutor, kuis diagnostik, dashboard sederhana. | Penanda baris error otomatis, *Tebak Baris*, *Telusur Kode* Python (`sys.settrace`), **AnimasiAlur**, Kuis **Santai & Tantangan**, **Ruang Mengajar + Asisten AI Guru**, audio **BGM/SFX**, hero carousel, **Mode Siang/Malam**, dan **3 ekspor CSV rapi**. |
+| **Indikator Uji Prototipe** | Kebocoran jawaban level 1–3 = **0**, kesesuaian penjelasan ≥ **90%**, aturan adaptasi **100%**, log Sheets **100%**, respons < **10 detik**. | Tetap dipertahankan ditambah gerbang kualitas seluruh 72 soal (kode awal gagal, solusi di `tools/solusi/` lolos, petunjuk 1–3 lulus `bocor()`). |
+
+### Pola Prompt Utama (*Aturan Umum* dari Rancangan v2)
+
+Setiap sesi eksekusi fase 0–4 menggunakan blok *Aturan Umum* berikut sebagai pembuka prompt agar AI agent tetap patuh pada batasan produk:
+
+```text
+Kamu bekerja di repo debugbuddy (React 18, Vite 6, Tailwind v4, Apps Script, Gemini).
+Sebelum mulai baca AGENTS.md, PRD.md, DESIGN.md, dan README.md, lalu patuhi alur di AGENTS.md.
+Aturan inti yang tidak boleh dilanggar: petunjuk tingkat 1-3 tanpa kode perbaikan; keputusan
+adaptasi A1-A6 tetap di JavaScript src/logic; kunci API hanya di Script Properties; identitas
+siswa tidak pernah dikirim ke Gemini; solusi dan kunci jawaban tidak boleh ada di src/ atau public/.
+Jangan menambah dependensi tanpa alasan kuat dan sebutkan alasannya. Teks antarmuka berbahasa
+Indonesia, sapaan kamu.
+Setelah selesai jalankan npm test dan npm run build, perbarui README.md dan PRD.md bagian yang
+berubah, lalu laporkan file yang berubah, hal yang belum selesai, dan hal yang perlu saya uji manual.
+```
+
+### Skill Agent yang Digunakan
+
+Daftar skill aktif sesuai [AGENTS.md](AGENTS.md) yang dipakai untuk menjaga kualitas kode, tampilan, aksesibilitas, teks, dan keamanan:
+
+| Kelompok | Skill | Peran |
+| --- | --- | --- |
+| **Efisiensi & Kualitas Kode** | `ponytail` (level `full`) | Perubahan terkecil yang tuntas, tanpa *over-engineering*, selalu menyertakan cek/verifikasi. |
+| **Arah Desain & UI** | `design-taste-frontend` + `DESIGN.md` | Sumber tunggal arah visual, palet warna (Mode Siang/Malam), tipografi, dan ritme tata letak. |
+| **Anti-Slop & Poles Antarmuka** | `antislop`, `antislop-ui`, `antislop-copywriting`, `antislop-code` | Menjaga UI bersih tanpa gaya generik AI, teks Bahasa Indonesia natural (sapaan *kamu*), dan komentar kode ringkas. |
+| **Aksesibilitas & Mobile** | `antislop-human`, `wcag` (WCAG 2.2 AA), `antislop-layoutmobile` | Target kontras, fokus keyboard, area sentuh minimal `44×44 px`, *reflow* responsif tanpa horizontal scroll. |
+| **Kondisional** | `shadcn` | Hanya diaktifkan bila `components.json` tersedia (saat ini proyek memakai komponen kustom ringan). |
+| **Audit Keamanan** | `.agents/skills/01-*` s.d. `39-*` (relevan: `09-web-security`, `16-ai-llm-security`, `28-identity-access-review`, `29-secret-rotation-review`, `36-data-retention-audit`, `38-threat-model-review`) | Meninjau batas kepercayaan LLM, autentikasi, rotasi kunci, retensi data, dan pemodelan ancaman. |
+
+### Alur Kerja End-to-End Pengembangan
+
+```text
+Claude (Ide & Brainstorming)
+  → PRD.md (v1 Python) + docs/rancangan-v2.md (v2 C & Python, Fase 0–4)
+  → VS Code + OpenCode (DeepSeek V4.1 Flash 1214 Free) & Gemini Pro (Gemini Helium · medium)
+  → Skill aktif (ponytail, design-taste-frontend, antislop, wcag, audit keamanan)
+  → Google Apps Script (apps-script/Code.gs) + Google Sheets (6 sheet, rapikanSheet())
+  → Git / GitHub (commit per fase, uji npm test & npm run build)
+  → Deploy otomatis ke Netlify (front-end) & Web App Apps Script (backend)
+```
+
+---
+
+## 20. Kredit Aset & Istilah
 
 ### Kredit Audio (CC0 1.0 — Domain Publik)
 Rincian lengkap ada di [docs/CREDITS.md](docs/CREDITS.md).

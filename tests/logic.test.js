@@ -33,6 +33,16 @@ test('klasifikasi C', () => {
   assert.equal(classifyError('printf("%d", x);', {}, { bahasa: 'c', konsep: 'printf_format' }).miskonsepsi, 'printf_format')
 })
 
+test('klasifikasi gangguan jaringan dan runtime C', () => {
+  const c = { bahasa: 'c', konsep: 'perulangan' }
+  const jaringan = classifyError('', { error: 'Gagal menghubungi server kompilasi C (butuh internet).' }, c)
+  assert.equal(jaringan.jenis, 'Jaringan')
+  assert.equal(jaringan.miskonsepsi, null)
+  assert.equal(jaringan.sistem, true)
+  assert.equal(classifyError('', { error: 'Segmentation fault (core dumped)', runtime: true }, c).jenis, 'RuntimeError')
+  assert.equal(classifyError('', { error: 'Floating point exception (core dumped)', runtime: true }, c).jenis, 'ZeroDivisionError')
+})
+
 test('kemajuan topik', () => {
   const topik = { soal: [{ id: 'a' }, { id: 'b' }] }
   assert.equal(statusSoal({}, 'a'), 'belum')

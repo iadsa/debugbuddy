@@ -25,6 +25,7 @@ const BATAS_HINT = 30 // maksimal 30 permintaan per 10 menit per user
 const JENDELA_HINT_DETIK = 600
 const LABEL_HASIL = { benar: 'Benar', salah: 'Salah', petunjuk: 'Petunjuk', tanya: 'Tanya', tebak_baris: 'Tebak baris' }
 const STATUS_VALID = ['belum', 'dicoba', 'selesai']
+const STATUS_KEMAJUAN_VALID = STATUS_VALID.concat(['level-1', 'level-2', 'level-3'])
 const HASIL_VALID = ['benar', 'salah', 'petunjuk', 'tanya', 'tebak_baris']
 const POLA_SOAL_ID = /^([a-z]+\d+-\d+|__adapt__)$/i
 
@@ -101,7 +102,7 @@ function rapikanSheet() {
 
   const aturan = [
     ['pengguna', 4, ['siswa', 'guru', 'dev']],
-    ['kemajuan', 3, STATUS_VALID],
+    ['kemajuan', 3, STATUS_KEMAJUAN_VALID],
     ['log_interaksi', 9, HASIL_VALID],
   ]
   aturan.forEach(item => {
@@ -322,17 +323,19 @@ function simpanKemajuan(userId, d) {
   const sh = pastikanSheet('kemajuan')
   const soalId = String(d.soal_id || '').trim().slice(0, 60)
   if (!soalId || !POLA_SOAL_ID.test(soalId)) throw new Error('soal_id tidak valid')
+  const adapt = soalId === '__adapt__'
   const statusInput = String(d.status || 'belum').trim().toLowerCase()
-  if (STATUS_VALID.indexOf(statusInput) === -1) throw new Error('status tidak valid')
+  const levelAdapt = adapt ? statusInput.match(/^level-([123])$/) : null
+  if (adapt ? !levelAdapt : STATUS_VALID.indexOf(statusInput) === -1) throw new Error('status tidak valid')
   const rows = bacaSheetObjek('kemajuan')
   const ada = rows.find(r => String(r.user_id) === userId && String(r.soal_id) === soalId)
   // Jangan pernah menurunkan status soal dari selesai kembali ke dicoba.
   const status = (ada && String(ada.status) === 'selesai' && statusInput !== 'selesai') ? 'selesai' : statusInput
   const pMaksIn = Math.max(0, Math.min(4, Math.floor(Number(d.petunjuk_maks || 0) || 0)))
   const cobaIn = Math.max(0, Math.min(9999, Math.floor(Number(d.percobaan || 0) || 0)))
-  const petunjukMaks = Math.max(ada ? Number(ada.petunjuk_maks || 0) : 0, pMaksIn)
-  const percobaan = Math.max(ada ? Number(ada.percobaan || 0) : 0, cobaIn)
-  const selesaiPada = status === 'selesai' ? (ada && ada.selesai_pada ? ada.selesai_pada : new Date().toISOString()) : amanSel(d.selesai_pada || '', 40)
+  const petunjukMaks = adapt ? Number(levelAdapt[1]) : Math.max(ada ? Number(ada.petunjuk_maks || 0) : 0, pMaksIn)
+  const percobaan = adapt ? 0 : Math.max(ada ? Number(ada.percobaan || 0) : 0, cobaIn)
+  const selesaiPada = adapt ? '' : status === 'selesai' ? (ada && ada.selesai_pada ? ada.selesai_pada : new Date().toISOString()) : amanSel(d.selesai_pada || '', 40)
   if (ada) {
     sh.getRange(ada._baris, 3, 1, 4).setValues([[status, petunjukMaks, percobaan, selesaiPada]])
   } else {

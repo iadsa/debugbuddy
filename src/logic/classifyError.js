@@ -1,6 +1,16 @@
 export function classifyError(kode, r, soal) {
   if (r.timeout) return { jenis: 'InfiniteLoop', miskonsepsi: 'while_tanpa_pembaruan' }
+  if (!r.runtime && /Gagal menghubungi server kompilasi|butuh internet/i.test(String(r.error || ''))) {
+    return { jenis: 'Jaringan', miskonsepsi: null, sistem: true }
+  }
   const c = soal.bahasa === 'c'
+  if (c && r.runtime) {
+    const pesan = String(r.error || '')
+    if (/division by zero|Floating point exception|SIGFPE/i.test(pesan)) {
+      return { jenis: 'ZeroDivisionError', miskonsepsi: soal.konsep }
+    }
+    return { jenis: 'RuntimeError', miskonsepsi: soal.konsep }
+  }
   if (c ? /\bif\s*\(\s*[\w.[\]]+\s*=(?!=)/.test(kode) : /^\s*(if|elif|while)\s+[\w\[\]]+\s*=(?!=)/m.test(kode)) return { jenis: 'SyntaxError', miskonsepsi: 'assign_vs_banding' }
   if (r.error) {
     if (c) {

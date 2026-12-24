@@ -88,7 +88,11 @@ export default function TeacherDashboard({ modeDemo = MODE_DEMO }) {
   }, [modeDemo, rawInter, dataServer.kelasList])
 
   const opsiTopik = useMemo(() => {
-    const s = new Set(rawInter.map(r => r.topik || topikDariSoal(r.soal_id)).filter(Boolean))
+    const s = new Set(semuaTopik.map(t => t.id.toUpperCase()))
+    rawInter.forEach(r => {
+      const t = r.topik || topikDariSoal(r.soal_id)
+      if (t) s.add(String(t).toUpperCase())
+    })
     return [...s].sort()
   }, [rawInter])
 

@@ -40,7 +40,9 @@ export async function runC(kode, stdin) {
       })
       const j = await r.json(), ce = j.compiler_error || ''
       if (/OCI runtime|Resource temporarily/.test(ce)) throw new Error('sibuk')
-      return { output: j.program_output || '', error: /error:/.test(ce) ? ce : (j.program_error || '') }
+      const errKompilasi = /error:/.test(ce) ? ce : ''
+      const errJalan = j.program_error || ''
+      return { output: j.program_output || '', error: errKompilasi || errJalan, runtime: !errKompilasi && Boolean(errJalan) }
     } catch (e) {
       if (e.name === 'TimeoutError') return { timeout: true, output: '', error: 'Waktu eksekusi habis (12 detik). Perulangan mungkin tidak berhenti.' }
       if (coba === 2) return { output: '', error: 'Gagal menghubungi server kompilasi C (butuh internet).' }
